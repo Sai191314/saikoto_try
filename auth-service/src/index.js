@@ -89,8 +89,8 @@ app.use((err, req, res, next) => {
   });
 });
 
-const server = app.listen(config.PORT, config.HOST, () => {
-  console.log(`[auth-service] listening on http://${config.HOST}:${config.PORT}`);
+const server = app.listen(config.PORT, '0.0.0.0' , () => {
+  console.log(`[auth-service] listening on port ${config.PORT}`);
   store.pruneRefreshTokens();
   store.pruneBlacklist();
   setInterval(() => {
