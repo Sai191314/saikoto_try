@@ -1,0 +1,945 @@
+/* =========================================================
+   SAIKOTO PINTEREST-INSPIRED ONBOARDING EXPERIENCE
+   Identity: Japanese Editorial Aesthetic
+   Surface: Warm Cream (#FAF7F2), Vermilion (#D94A38),
+            Sumi Ink (#1F1B24), Gold (#C89B3C), Pale Rose (#F4A7B9)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600;700;800&display=swap');
+
+:root {
+  --sk-onb-bg: #FAF7F2;
+  --sk-onb-surface: #FFFFFF;
+  --sk-onb-surface-warm: #F4EFEB;
+  --sk-onb-ink: #1F1B24;
+  --sk-onb-ink-light: #524B57;
+  --sk-onb-ink-muted: #807785;
+  --sk-onb-vermilion: #D94A38;
+  --sk-onb-vermilion-hover: #BF3B2A;
+  --sk-onb-vermilion-soft: rgba(217, 74, 56, 0.09);
+  --sk-onb-vermilion-border: rgba(217, 74, 56, 0.28);
+  --sk-onb-gold: #C89B3C;
+  --sk-onb-gold-soft: rgba(200, 155, 60, 0.12);
+  --sk-onb-border: #E8E0D5;
+  --sk-onb-border-subtle: #F0EAE1;
+  --sk-onb-radius-sm: 8px;
+  --sk-onb-radius-md: 14px;
+  --sk-onb-radius-lg: 20px;
+  --sk-onb-radius-pill: 9999px;
+  --sk-onb-shadow: 0 20px 60px rgba(31, 27, 36, 0.28), 0 8px 24px rgba(31, 27, 36, 0.14);
+  --sk-onb-shadow-card: 0 4px 14px rgba(31, 27, 36, 0.05);
+  --sk-onb-shadow-card-hover: 0 10px 24px rgba(31, 27, 36, 0.12);
+  --sk-font-editorial: 'Shippori Mincho', 'Cormorant Garamond', serif;
+  --sk-font-sans: 'DM Sans', 'Noto Sans JP', -apple-system, sans-serif;
+}
+
+/* ── MODAL OVERLAY ─────────────────────────────────────── */
+.sk-onb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 11, 18, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.32s;
+}
+
+.sk-onb-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── MODAL CONTAINER ───────────────────────────────────── */
+.sk-onb-container {
+  width: min(840px, 100%);
+  max-height: min(92vh, 880px);
+  background: var(--sk-onb-bg);
+  border-radius: var(--sk-onb-radius-lg);
+  border: 1px solid var(--sk-onb-border);
+  box-shadow: var(--sk-onb-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  transform: translateY(22px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sk-onb-overlay.is-open .sk-onb-container {
+  transform: translateY(0) scale(1);
+}
+
+/* Japanese Washi Paper Texture Subtle Scrim */
+.sk-onb-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 12% 10%, rgba(217, 74, 56, 0.03) 0%, transparent 40%),
+                    radial-gradient(circle at 88% 90%, rgba(200, 155, 60, 0.04) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HEADER ────────────────────────────────────────────── */
+.sk-onb-header {
+  position: relative;
+  z-index: 2;
+  padding: 20px 28px 16px;
+  background: var(--sk-onb-surface);
+  border-bottom: 1px solid var(--sk-onb-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.sk-onb-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sk-onb-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sk-onb-ink);
+  font-family: var(--sk-font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.sk-onb-brand-seal {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 8px rgba(200, 155, 60, 0.25);
+}
+
+.sk-onb-step-tag {
+  font-family: var(--sk-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sk-onb-vermilion);
+  text-transform: uppercase;
+  background: var(--sk-onb-vermilion-soft);
+  padding: 4px 10px;
+  border-radius: var(--sk-onb-radius-pill);
+}
+
+.sk-onb-skip-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--sk-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sk-onb-ink-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--sk-onb-radius-sm);
+  transition: color 0.18s, background 0.18s;
+  letter-spacing: 0.04em;
+}
+
+.sk-onb-skip-btn:hover {
+  color: var(--sk-onb-vermilion);
+  background: var(--sk-onb-vermilion-soft);
+}
+
+/* Progress track */
+.sk-onb-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--sk-onb-border-subtle);
+  border-radius: var(--sk-onb-radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.sk-onb-progress-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--sk-onb-vermilion), #E57365);
+  border-radius: var(--sk-onb-radius-pill);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── BODY / VIEWPORT ───────────────────────────────────── */
+.sk-onb-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+.sk-onb-body::-webkit-scrollbar {
+  width: 6px;
+}
+.sk-onb-body::-webkit-scrollbar-thumb {
+  background: rgba(31, 27, 36, 0.16);
+  border-radius: 999px;
+}
+.sk-onb-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── STEP PANELS ───────────────────────────────────────── */
+.sk-onb-step {
+  display: none;
+  animation: skOnbFadeIn 0.3s ease-out;
+}
+
+.sk-onb-step.is-active {
+  display: block;
+}
+
+@keyframes skOnbFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Step Header */
+.sk-onb-step-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.sk-onb-step-kicker {
+  font-family: var(--sk-font-editorial);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--sk-onb-vermilion);
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.sk-onb-step-title {
+  font-family: var(--sk-font-editorial);
+  font-size: clamp(23px, 3.4vw, 30px);
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+  line-height: 1.25;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.sk-onb-step-subtitle {
+  font-family: var(--sk-font-sans);
+  font-size: 13.5px;
+  color: var(--sk-onb-ink-light);
+  margin: 0 auto;
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+.sk-onb-selection-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sk-onb-gold);
+  background: var(--sk-onb-gold-soft);
+  padding: 4px 12px;
+  border-radius: var(--sk-onb-radius-pill);
+  margin-top: 10px;
+}
+
+/* =========================================================
+   STEP 1: PINTEREST-INSPIRED INTEREST CARDS
+   ========================================================= */
+.sk-onb-interests-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.sk-onb-card {
+  position: relative;
+  border-radius: var(--sk-onb-radius-md);
+  overflow: hidden;
+  background: var(--sk-onb-surface);
+  border: 1.5px solid var(--sk-onb-border);
+  box-shadow: var(--sk-onb-shadow-card);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s,
+              border-color 0.22s;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-onb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sk-onb-shadow-card-hover);
+  border-color: rgba(217, 74, 56, 0.45);
+}
+
+.sk-onb-card.is-selected {
+  border-color: var(--sk-onb-vermilion);
+  box-shadow: 0 0 0 2px var(--sk-onb-vermilion), 0 8px 22px rgba(217, 74, 56, 0.22);
+  transform: translateY(-2px);
+}
+
+.sk-onb-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sk-onb-surface-warm);
+}
+
+.sk-onb-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+  display: block;
+}
+
+.sk-onb-card:hover .sk-onb-card-img {
+  transform: scale(1.06);
+}
+
+/* Subtle dark gradient overlay over image bottom */
+.sk-onb-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31, 27, 36, 0.6) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Checkmark indicator badge */
+.sk-onb-card-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(31, 27, 36, 0.2);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+.sk-onb-card.is-selected .sk-onb-card-check {
+  background: var(--sk-onb-vermilion);
+  border-color: var(--sk-onb-vermilion);
+  color: #FFFFFF;
+  transform: scale(1.08);
+}
+
+.sk-onb-card-meta {
+  padding: 10px 12px 12px;
+  background: var(--sk-onb-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+}
+
+.sk-onb-card-label-jp {
+  font-family: var(--sk-font-editorial);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sk-onb-vermilion);
+  letter-spacing: 0.08em;
+}
+
+.sk-onb-card-label-en {
+  font-family: var(--sk-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+  line-height: 1.25;
+}
+
+/* =========================================================
+   STEP 2: LEARNING GOALS
+   ========================================================= */
+.sk-onb-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.sk-onb-goal-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--sk-onb-surface);
+  border: 1.5px solid var(--sk-onb-border);
+  border-radius: var(--sk-onb-radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  box-shadow: var(--sk-onb-shadow-card);
+}
+
+.sk-onb-goal-card:hover {
+  border-color: rgba(217, 74, 56, 0.45);
+  transform: translateY(-2px);
+  box-shadow: var(--sk-onb-shadow-card-hover);
+}
+
+.sk-onb-goal-card.is-selected {
+  border-color: var(--sk-onb-vermilion);
+  background: #FFFDFC;
+  box-shadow: 0 0 0 1.5px var(--sk-onb-vermilion), 0 6px 18px rgba(217, 74, 56, 0.15);
+}
+
+.sk-onb-goal-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--sk-onb-surface-warm);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.sk-onb-goal-card.is-selected .sk-onb-goal-icon {
+  background: var(--sk-onb-vermilion-soft);
+}
+
+.sk-onb-goal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sk-onb-goal-title {
+  font-family: var(--sk-font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+  line-height: 1.3;
+}
+
+.sk-onb-goal-sub {
+  font-family: var(--sk-font-editorial);
+  font-size: 11px;
+  color: var(--sk-onb-ink-muted);
+}
+
+.sk-onb-goal-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(31, 27, 36, 0.25);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.sk-onb-goal-card.is-selected .sk-onb-goal-box {
+  background: var(--sk-onb-vermilion);
+  border-color: var(--sk-onb-vermilion);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   STEP 3: CURRENT JAPANESE LEVEL (GAUGE)
+   ========================================================= */
+.sk-onb-levels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.sk-onb-level-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 18px;
+  background: var(--sk-onb-surface);
+  border: 1.5px solid var(--sk-onb-border);
+  border-radius: var(--sk-onb-radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  box-shadow: var(--sk-onb-shadow-card);
+}
+
+.sk-onb-level-card:hover {
+  border-color: rgba(217, 74, 56, 0.45);
+  transform: translateX(3px);
+  box-shadow: var(--sk-onb-shadow-card-hover);
+}
+
+.sk-onb-level-card.is-selected {
+  border-color: var(--sk-onb-vermilion);
+  background: #FFFDFC;
+  box-shadow: 0 0 0 1.5px var(--sk-onb-vermilion), 0 6px 18px rgba(217, 74, 56, 0.14);
+}
+
+.sk-onb-level-badge {
+  font-family: var(--sk-font-editorial);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sk-onb-vermilion);
+  background: var(--sk-onb-vermilion-soft);
+  min-width: 52px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: center;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.sk-onb-level-card.is-selected .sk-onb-level-badge {
+  background: var(--sk-onb-vermilion);
+  color: #FFFFFF;
+}
+
+.sk-onb-level-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sk-onb-level-name {
+  font-family: var(--sk-font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+}
+
+.sk-onb-level-desc {
+  font-family: var(--sk-font-sans);
+  font-size: 12px;
+  color: var(--sk-onb-ink-muted);
+}
+
+.sk-onb-level-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(31, 27, 36, 0.3);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.sk-onb-level-radio::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sk-onb-vermilion);
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sk-onb-level-card.is-selected .sk-onb-level-radio {
+  border-color: var(--sk-onb-vermilion);
+}
+
+.sk-onb-level-card.is-selected .sk-onb-level-radio::after {
+  transform: scale(1);
+}
+
+/* =========================================================
+   STEP 4: LEARNING PREFERENCES
+   ========================================================= */
+.sk-onb-prefs-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.sk-onb-pref-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sk-onb-pref-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sk-font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+  letter-spacing: 0.04em;
+}
+
+.sk-onb-pref-label span {
+  color: var(--sk-onb-vermilion);
+  font-size: 12px;
+}
+
+.sk-onb-pill-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sk-onb-pill-btn {
+  flex: 1;
+  min-width: 110px;
+  padding: 12px 14px;
+  background: var(--sk-onb-surface);
+  border: 1.5px solid var(--sk-onb-border);
+  border-radius: var(--sk-onb-radius-md);
+  cursor: pointer;
+  font-family: var(--sk-font-sans);
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: var(--sk-onb-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sk-onb-pill-btn:hover {
+  border-color: rgba(217, 74, 56, 0.45);
+  transform: translateY(-2px);
+}
+
+.sk-onb-pill-btn.is-selected {
+  border-color: var(--sk-onb-vermilion);
+  background: #FFFDFC;
+  box-shadow: 0 0 0 1.5px var(--sk-onb-vermilion), 0 4px 14px rgba(217, 74, 56, 0.15);
+}
+
+.sk-onb-pill-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+}
+
+.sk-onb-pill-sub {
+  font-size: 11px;
+  color: var(--sk-onb-ink-muted);
+}
+
+/* =========================================================
+   STEP 5: WELCOME TO SAIKOTO (PERSONALIZED DASHBOARD)
+   ========================================================= */
+.sk-onb-welcome-wrap {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.sk-onb-crest-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--sk-onb-gold), var(--sk-onb-vermilion));
+  box-shadow: 0 10px 28px rgba(217, 74, 56, 0.25);
+  display: grid;
+  place-items: center;
+}
+
+.sk-onb-crest-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.sk-onb-welcome-headline {
+  font-family: var(--sk-font-editorial);
+  font-size: clamp(26px, 3.8vw, 34px);
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.sk-onb-welcome-lead {
+  font-family: var(--sk-font-sans);
+  font-size: 14px;
+  color: var(--sk-onb-ink-light);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Summary Card with Japanese Editorial layout */
+.sk-onb-plan-card {
+  width: 100%;
+  background: var(--sk-onb-surface);
+  border: 1px solid var(--sk-onb-border);
+  border-radius: var(--sk-onb-radius-md);
+  padding: 18px 22px;
+  text-align: left;
+  box-shadow: var(--sk-onb-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.sk-onb-plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sk-onb-border-subtle);
+  padding-bottom: 10px;
+}
+
+.sk-onb-plan-title {
+  font-family: var(--sk-font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sk-onb-vermilion);
+  letter-spacing: 0.06em;
+}
+
+.sk-onb-plan-badge {
+  font-family: var(--sk-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sk-onb-gold);
+  background: var(--sk-onb-gold-soft);
+  padding: 3px 10px;
+  border-radius: var(--sk-onb-radius-pill);
+}
+
+.sk-onb-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sk-onb-plan-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sk-onb-plan-item-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sk-onb-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sk-onb-plan-item-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+}
+
+/* Recommended First Step Banner */
+.sk-onb-recom-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--sk-onb-surface-warm);
+  border: 1px dashed var(--sk-onb-vermilion-border);
+  border-radius: var(--sk-onb-radius-md);
+  padding: 12px 16px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.sk-onb-recom-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.sk-onb-recom-info {
+  flex: 1;
+}
+
+.sk-onb-recom-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sk-onb-vermilion);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.sk-onb-recom-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sk-onb-ink);
+  margin-top: 1px;
+}
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.sk-onb-footer {
+  position: relative;
+  z-index: 2;
+  padding: 16px 28px;
+  background: var(--sk-onb-surface);
+  border-top: 1px solid var(--sk-onb-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sk-onb-btn-back {
+  background: transparent;
+  border: 1.5px solid var(--sk-onb-border);
+  font-family: var(--sk-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sk-onb-ink-light);
+  padding: 10px 18px;
+  border-radius: var(--sk-onb-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sk-onb-btn-back:hover:not(:disabled) {
+  border-color: var(--sk-onb-ink);
+  color: var(--sk-onb-ink);
+}
+
+.sk-onb-btn-back:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.sk-onb-btn-next {
+  background: var(--sk-onb-vermilion);
+  border: 1.5px solid var(--sk-onb-vermilion);
+  color: #FFFFFF;
+  font-family: var(--sk-font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: var(--sk-onb-radius-sm);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(217, 74, 56, 0.28);
+}
+
+.sk-onb-btn-next:hover {
+  background: var(--sk-onb-vermilion-hover);
+  border-color: var(--sk-onb-vermilion-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(217, 74, 56, 0.36);
+}
+
+.sk-onb-btn-next:active {
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE BREAKPOINTS ────────────────────────────── */
+@media (max-width: 768px) {
+  .sk-onb-interests-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .sk-onb-goals-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sk-onb-body {
+    padding: 22px 20px;
+  }
+  .sk-onb-header,
+  .sk-onb-footer {
+    padding: 14px 20px;
+  }
+  .sk-onb-plan-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sk-onb-pill-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .sk-onb-overlay {
+    padding: 8px;
+  }
+  .sk-onb-container {
+    max-height: 96vh;
+    border-radius: var(--sk-onb-radius-md);
+  }
+  .sk-onb-interests-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .sk-onb-card-meta {
+    padding: 8px 10px;
+  }
+  .sk-onb-card-label-en {
+    font-size: 12px;
+  }
+  .sk-onb-card-label-jp {
+    font-size: 10px;
+  }
+  .sk-onb-step-title {
+    font-size: 20px;
+  }
+  .sk-onb-step-subtitle {
+    font-size: 12px;
+  }
+  .sk-onb-btn-next,
+  .sk-onb-btn-back {
+    padding: 9px 16px;
+    font-size: 12.5px;
+  }
+}

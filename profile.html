@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A0E">
+    <title>Profile • SaiKoto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <style>
+        /* Profile page specific tweaks — all shared components live in assets/styles.css */
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ── Admin User Management table (retained from Profile 2.0) ── */
+        .admin-users-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .admin-users-table th,
+        .admin-users-table td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .admin-users-table th {
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .admin-users-table tr:hover {
+            background: var(--bg-card-hover);
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .role-admin { background: var(--vermilion-bg); color: var(--vermilion); border: 1px solid var(--border-vermilion); }
+        .role-moderator { background: rgba(229, 185, 90, 0.12); color: var(--japanese-gold); border: 1px solid var(--border-gold); }
+        .role-user { background: rgba(94, 229, 158, 0.12); color: #5ee59e; border: 1px solid rgba(94, 229, 158, 0.3); }
+        .status-active { color: #5ee59e; font-weight: 700; }
+        .status-inactive { color: var(--vermilion); font-weight: 700; }
+        .admin-users-table button {
+            padding: 4px 10px;
+            font-size: 12px;
+            margin-right: 4px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        .admin-users-table button:hover {
+            border-color: var(--sakura-pink);
+        }
+        .admin-users-table button.danger {
+            color: #c62828;
+            border-color: #ffcdd2;
+        }
+        .admin-users-table button.danger:hover {
+            background: #ffcdd2;
+        }
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="mainNavbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto" class="logo-img">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+        <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html" class="active">PROFILE</a>
+    </div>
+
+    <div class="nav-user-area" id="navUserArea">
+        <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+            🔊
+        </button>
+        <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+            🌸
+        </button>
+
+        <div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+            <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+            <div class="user-pill-info">
+                <span class="user-pill-name" id="userPillName">Guest</span>
+                <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+            </div>
+        </div>
+        <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+            <span id="mobileAvatarIcon">🦊</span>
+        </button>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<main class="page dash-editorial reveal" id="profile-page">
+    <!-- Masthead -->
+    <header class="dash-masthead reveal reveal-delay-1">
+        <div class="dash-eyebrow">Your Learner Identity</div>
+        <h1>Profile <em>先生</em></h1>
+        <p>Your Japanese-learning journey, progress, and achievements in one place.</p>
+    </header>
+
+    <!-- Bento Grid Dashboard -->
+    <div class="profile-bento" id="profileBento">
+
+        <!-- ── 1. PROFILE HERO ── -->
+        <section class="bento-card bento-hero profile-hero reveal reveal-delay-1">
+            <div class="hero-content">
+                <div class="hero-kicker">旅の記録</div>
+                <div class="hero-eyebrow">Japanese Journey Passport</div>
+                <h1 class="hero-title"><span id="heroUsername">Guest Traveler</span> <em id="heroPersona">日本の学習者</em></h1>
+                <p class="hero-subtitle" id="heroSubtitle">Begin your odyssey into Japanese language and culture.</p>
+
+                <div class="hero-info">
+                    <div class="hero-badges">
+                        <div class="hero-badge">
+                            <span class="hero-badge-icon">⛩️</span>
+                            <div>
+                                <span class="hero-badge-value" id="heroLevel">1</span>
+                                <span class="hero-badge-label">Level</span>
+                            </div>
+                        </div>
+                        <div class="hero-badge">
+                            <span class="hero-badge-icon">⭐</span>
+                            <div>
+                                <span class="hero-badge-value" id="heroXP">0</span>
+                                <span class="hero-badge-label">XP</span>
+                            </div>
+                        </div>
+                        <div class="hero-badge">
+                            <span class="hero-badge-icon">🔥</span>
+                            <div>
+                                <span class="hero-badge-value" id="heroStreak">0</span>
+                                <span class="hero-badge-label">Day Streak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button class="btn-hero primary" id="btnEditProfile" onclick="if(window.saiKotoAuth){saiKotoAuth.closeProfileModal();saiKotoAuth.reopenOnboarding();}">
+                            Edit Preferences
+                        </button>
+                        <button class="btn-hero ghost" id="btnAccountActions" onclick="if(window.saiKotoAuth)saiKotoAuth.openProfileModal()">
+                            Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-avatar" id="heroAvatar" aria-label="Your persona avatar">🦊</div>
+        </section>
+
+        <!-- ── 2. ACHIEVEMENTS ── -->
+        <section class="bento-card bento-achievements achievements-section reveal reveal-delay-2">
+            <div class="section-header-bento">
+                <div>
+                    <h2 class="section-title-bento">Achievements</h2>
+                    <p class="section-subtitle-bento">Collectible milestones earned on your Japanese journey.</p>
+                </div>
+            </div>
+            <div class="achievement-stats-bar" id="pfAchievementStats"></div>
+            <div class="achievements-grid" id="pfAchievementsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore 🗾</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+        </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/saikoto.official19?lqvp=MXdzZWh5N244cmZwcA==" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0-184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6-42.6 11.7-29.5 9-99.5 9-132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+        </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/auth-client.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script>
+    // ── Premium Profile Data Population ──
+    const AVATARS = [
+        { id: 'ninja', name: 'Sakura Shinobi', icon: '🌸', title: 'Shadow of the Cherry Blossom' },
+        { id: 'kitsune', name: 'Kitsune Spirit', icon: '🦊', title: 'Guardian of Inari' },
+        { id: 'samurai', name: 'Ronin Blade', icon: '⚔️', title: 'Wandering Swordsman' },
+        { id: 'miko', name: 'Shrine Maiden', icon: '⛩️', title: 'Keeper of Sacred Whispers' },
+        { id: 'sensei', name: 'Dojo Sensei', icon: '🥋', title: 'Master of the Script' },
+        { id: 'shogun', name: 'Imperial Shogun', icon: '🏯', title: 'Ruler of Kanji Realms' }
+    ];
+
+    function populateProfile() {
+        if (!window.saiKotoAuth || !window.saiKotoAuth.currentUser) return;
+        const u = window.saiKotoAuth.currentUser;
+        const isGuest = u.isGuest === true;
+        const onb = u.onboarding || {};
+
+        // ── Hero ──
+        document.getElementById('heroUsername').textContent = u.username || 'Guest';
+        document.getElementById('heroPersona').textContent = u.title || 'Japanese Apprentice';
+        document.getElementById('heroSubtitle').textContent = isGuest
+            ? 'Exploring as a Guest. Create an account to save your journey.'
+            : 'Your personalized Japanese learning path.';
+
+        const heroAvatar = document.getElementById('heroAvatar');
+        heroAvatar.textContent = u.avatarIcon || '🦊';
+        if (isGuest) heroAvatar.classList.add('is-guest');
+        else heroAvatar.classList.remove('is-guest');
+
+        document.getElementById('heroLevel').textContent = u.level || 1;
+        document.getElementById('heroXP').textContent = u.xp || 0;
+        document.getElementById('heroStreak').textContent = u.dayStreak || 1;
+
+        // ── Achievements (image-ready gallery) ──
+        const achievementsGrid = document.getElementById('pfAchievementsGrid');
+        const userAchievements = window.saiKotoAuth.getUserAchievements();
+        const unlockedCount = window.saiKotoAuth.getUnlockedCount();
+        const totalCount = window.SaiKotoAchievements.ACHIEVEMENTS.length;
+        const completionPct = totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0;
+
+        // Collection stats bar
+        const statsBar = document.getElementById('pfAchievementStats');
+        if (statsBar) {
+            statsBar.innerHTML = `
+                <div class="achievement-stat">
+                    <div class="achievement-stat-value">${unlockedCount}</div>
+                    <div class="achievement-stat-label">Unlocked</div>
+                </div>
+                <div class="achievement-stat">
+                    <div class="achievement-stat-value">${totalCount}</div>
+                    <div class="achievement-stat-label">Total</div>
+                </div>
+                <div class="achievement-stat">
+                    <div class="achievement-stat-value">${completionPct}%</div>
+                    <div class="achievement-stat-label">Collection</div>
+                </div>
+            `;
+        }
+
+        achievementsGrid.innerHTML = userAchievements.map(ach => {
+            const rarityStyle = window.SaiKotoAchievements.getRarityStyle(ach.rarity);
+            return `
+                <div class="achievement-card ${ach.unlocked ? 'unlocked' : 'locked'}"
+                     onclick="window.saiKotoAuth.showAchievementDetail('${ach.id}')"
+                     title="${ach.unlocked ? 'Unlocked — ' + ach.name : 'Locked — ' + ach.unlockText}">
+                    ${!ach.unlocked ? '<div class="achievement-locked-tag">LOCKED</div>' : ''}
+                    <div class="achievement-badge-image">
+                        <img src="${ach.image}" alt="${ach.name}" class="achievement-badge-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="achievement-badge-placeholder" style="display:none; font-size:28px;">🏅</span>
+                    </div>
+                    <div class="achievement-info">
+                        <div class="achievement-title ${ach.unlocked ? 'unlocked-title' : 'locked-title'}">${ach.name}</div>
+                        <div class="achievement-rarity" style="color:${rarityStyle.color}; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">${ach.rarity}</div>
+                        <div class="achievement-desc" style="font-size:11px; color:#9595A6; line-height:1.4; margin-top:4px;">${ach.description}</div>
+                        ${ach.unlocked ? `
+                            <div class="achievement-unlocked-at" style="font-size:10px; color:${rarityStyle.color}; font-weight:700; margin-top:6px;">
+                                Unlocked ${new Date(ach.unlockedAt).toLocaleDateString()}
+                            </div>
+                        ` : `
+                            <div class="achievement-requirement" style="font-size:10px; color:#6a6a7c; font-weight:600; margin-top:6px;">${ach.unlockText}</div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // ── Navbar pill ──
+        const nameEl = document.getElementById('userPillName');
+        const levelEl = document.getElementById('userPillLevel');
+        const avatarEl = document.getElementById('userPillAvatar');
+        if (nameEl) nameEl.textContent = u.username;
+        if (levelEl) levelEl.textContent = `Lv.${u.level || 1} • 🔥 ${u.dayStreak || 0}`;
+        if (avatarEl) avatarEl.textContent = u.avatarIcon || '🦊';
+
+        const userPill = document.getElementById('userPill');
+        if (userPill) {
+            if (isGuest) {
+                userPill.classList.remove('registered-pill');
+                userPill.classList.add('guest-pill');
+            } else {
+                userPill.classList.remove('guest-pill');
+                userPill.classList.add('registered-pill');
+            }
+        }
+
+        const mobileAvatar = document.getElementById('mobileAvatarIcon');
+        if (mobileAvatar) mobileAvatar.textContent = u.avatarIcon || '🦊';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            if (window.saiKotoAuth) {
+                window.saiKotoAuth.renderAuthUI();
+                populateProfile();
+            }
+            if (window.saiKotoAuthClient) {
+                window.saiKotoAuthClient.restoreSession();
+            }
+        }, 100);
+    });
+</script>
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "saikoto!",
+  "version": "1.0.0",
+  "description": "A modern, high-performance Japanese learning web platform infused with traditional Japanese aesthetics, drifting Sakura blossom animations, native voice synthesis, and a multi-user authentication system.",
+  "main": "auth-service/src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node auth-service/src/index.js",
+    "dev": "nodemon auth-service/src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

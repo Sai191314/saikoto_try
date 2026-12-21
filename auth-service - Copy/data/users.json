@@ -1,0 +1,69 @@
+{
+  "32e1514f-28c3-441e-886c-0cbb5e5eb6d7": {
+    "id": "32e1514f-28c3-441e-886c-0cbb5e5eb6d7",
+    "username": "sakura_learner",
+    "fullName": "sakura_learner",
+    "email": "sakura@example.com",
+    "role": "admin",
+    "passwordHash": "argon2id$m=19456,t=2,p=1$747683feaa55aa4d3a0c476c53d63e4f$71f9136e2df5a5160f042afa73ad6377afe78c121ee6cdd352da33d0fac6d3fb",
+    "isActive": false,
+    "createdAt": "2026-12-10T20:03:58.700Z",
+    "updatedAt": "2026-12-10T20:03:58.918Z",
+    "lastLoginAt": "2026-12-10T20:03:58.744Z",
+    "learningProgress": {
+      "xp": 0,
+      "level": 1,
+      "dayStreak": 1,
+      "hiraganaMastered": 0,
+      "katakanaMastered": 0,
+      "kanjiMastered": 0,
+      "vocabMastered": 0,
+      "totalQuizzesTaken": 0,
+      "totalStudySessions": 0,
+      "perfectMockTests": 0,
+      "recoveryStreakCount": 0,
+      "n5CurriculumCompleted": 0
+    },
+    "achievements": {},
+    "migratedGuestSessions": []
+  },
+  "78904111-2d18-44be-ab9c-55e14269cc69": {
+    "id": "78904111-2d18-44be-ab9c-55e14269cc69",
+    "username": "saikoto_admin",
+    "email": "admin@example.com",
+    "role": "admin",
+    "passwordHash": "argon2id$m=19456,t=2,p=1$6c9bde8ec677305bd793a90bbe7d4cc6$98ca7d0d9af1590182d73738a03ade00c7e796c07c79b21658f51aca08d99eb2",
+    "isActive": true,
+    "createdAt": "2026-12-10T20:03:58.819Z",
+    "updatedAt": "2026-12-10T20:03:58.819Z",
+    "lastLoginAt": null
+  },
+  "bd450748-4294-4429-bbfa-9cdea0467aa0": {
+    "id": "bd450748-4294-4429-bbfa-9cdea0467aa0",
+    "username": "moderator_mio",
+    "fullName": "moderator_mio",
+    "email": "mio@example.com",
+    "role": "moderator",
+    "passwordHash": "argon2id$m=19456,t=2,p=1$ba0d61bfb3c127402a9b3954e53a292b$592a788108a359d6f6462709cfa67805fa8f9fa0dfe7e63006955cf821597f32",
+    "isActive": true,
+    "createdAt": "2026-12-10T20:03:58.852Z",
+    "updatedAt": "2026-12-10T20:03:58.886Z",
+    "lastLoginAt": "2026-12-10T20:03:58.885Z",
+    "learningProgress": {
+      "xp": 0,
+      "level": 1,
+      "dayStreak": 1,
+      "hiraganaMastered": 0,
+      "katakanaMastered": 0,
+      "kanjiMastered": 0,
+      "vocabMastered": 0,
+      "totalQuizzesTaken": 0,
+      "totalStudySessions": 0,
+      "perfectMockTests": 0,
+      "recoveryStreakCount": 0,
+      "n5CurriculumCompleted": 0
+    },
+    "achievements": {},
+    "migratedGuestSessions": []
+  }
+}

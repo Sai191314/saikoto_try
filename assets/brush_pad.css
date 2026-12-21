@@ -1,0 +1,372 @@
+/* ==========================================================================
+   SAIKOTO UNIVERSAL HANDWRITING BRUSH PAD
+   Theme: Obsidian Lacquer & Sakura Glow
+   ========================================================================== */
+
+.sai-brush-pad {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ── STAGE / CANVAS CONTAINER ────────────────────────────────────────────── */
+.sai-brush-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 380px;
+    background: radial-gradient(circle at 50% 50%, #100e18 0%, #08070d 100%);
+    border: 1.5px solid rgba(255, 107, 157, 0.25);
+    border-radius: 18px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(255, 107, 157, 0.05);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.sai-brush-stage:focus-within,
+.sai-brush-stage.active {
+    border-color: var(--sakura-pink, #ff6b9d);
+    box-shadow: 
+        0 12px 35px rgba(255, 107, 157, 0.15),
+        inset 0 0 25px rgba(255, 107, 157, 0.08);
+}
+
+/* ── WATERMARK REFERENCE CHARACTER ───────────────────────────────────────── */
+.sai-brush-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(120px, 32vw, 220px);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--sakura-pale, #ffd1dc);
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.2s ease;
+    font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    transform: translateY(-2%);
+}
+
+/* ── 4-QUADRANT GUIDELINE GRID (TRADITIONAL JAPANESE TIAN/田 GRID) ────────── */
+.sai-brush-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+.sai-brush-grid::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    border-top: 1px dashed rgba(229, 185, 90, 0.35);
+}
+
+.sai-brush-grid::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    bottom: 8%;
+    width: 1px;
+    border-left: 1px dashed rgba(229, 185, 90, 0.35);
+}
+
+.sai-brush-grid-diag {
+    position: absolute;
+    inset: 8%;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* ── DRAWING CANVAS ──────────────────────────────────────────────────────── */
+.sai-brush-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none; /* CRITICAL: Prevents page scrolling ONLY while writing */
+    cursor: crosshair;
+    z-index: 3;
+}
+
+/* ── TOP BADGES OVERLAY ─────────────────────────────────────────────────── */
+.sai-brush-header-bar {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.sai-brush-char-badge {
+    background: rgba(18, 14, 24, 0.85);
+    border: 1px solid rgba(229, 185, 90, 0.35);
+    color: var(--gold-light, #f7d688);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+}
+
+.sai-brush-stroke-count-pill {
+    background: rgba(25, 20, 32, 0.85);
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    color: var(--sakura-pale, #ffd1dc);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    pointer-events: auto;
+}
+
+/* ── TOOLBAR / CONTROLS ──────────────────────────────────────────────────── */
+.sai-brush-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sai-brush-btn-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.sai-brush-btn {
+    background: rgba(22, 19, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e5e5eb;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 38px;
+}
+
+.sai-brush-btn:hover:not(:disabled) {
+    background: rgba(36, 28, 48, 0.9);
+    border-color: var(--sakura-pink, #ff6b9d);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.sai-brush-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.sai-brush-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.sai-brush-btn.active {
+    background: rgba(255, 107, 157, 0.2);
+    border-color: var(--sakura-pink, #ff6b9d);
+    color: #ffffff;
+}
+
+.sai-brush-btn-primary {
+    background: linear-gradient(135deg, var(--sakura-pink, #ff6b9d), #d63f78);
+    border: 1px solid rgba(255, 107, 157, 0.6);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+    padding: 8px 16px;
+}
+
+.sai-brush-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ff82ad, #e04782);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.45);
+    transform: translateY(-2px);
+}
+
+/* ── OPACITY TOGGLE SLIDER ───────────────────────────────────────────────── */
+.sai-brush-opacity-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted, #9595a6);
+}
+
+/* ── RECOGNITION FEEDBACK CARD ───────────────────────────────────────────── */
+.sai-brush-feedback {
+    background: linear-gradient(145deg, rgba(22, 18, 30, 0.95), rgba(14, 11, 20, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: saiFadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes saiFadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sai-brush-feedback.high {
+    border-color: rgba(94, 229, 158, 0.4);
+    box-shadow: 0 0 20px rgba(94, 229, 158, 0.12);
+}
+
+.sai-brush-feedback.medium {
+    border-color: rgba(229, 185, 90, 0.4);
+    box-shadow: 0 0 20px rgba(229, 185, 90, 0.12);
+}
+
+.sai-brush-feedback.low {
+    border-color: rgba(255, 111, 138, 0.35);
+    box-shadow: 0 0 20px rgba(255, 111, 138, 0.1);
+}
+
+.sai-fb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sai-fb-badge {
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sai-brush-feedback.high .sai-fb-badge { color: #5ee59e; }
+.sai-brush-feedback.medium .sai-fb-badge { color: #f7d688; }
+.sai-brush-feedback.low .sai-fb-badge { color: #ff6f8a; }
+
+.sai-fb-score-pill {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.sai-fb-message {
+    font-size: 12.5px;
+    color: #e5e5eb;
+    line-height: 1.5;
+}
+
+.sai-fb-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sai-fb-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.sai-fb-metric-label {
+    font-size: 9.5px;
+    color: var(--text-muted, #9595a6);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.sai-fb-metric-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* ── RESPONSIVE MOBILE STYLES ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .sai-brush-pad {
+        max-width: 100%;
+    }
+    
+    .sai-brush-stage {
+        aspect-ratio: 1 / 1;
+        max-height: 310px;
+    }
+
+    .sai-brush-watermark {
+        font-size: clamp(110px, 35vw, 180px);
+    }
+
+    .sai-brush-toolbar {
+        gap: 6px;
+    }
+
+    .sai-brush-btn {
+        padding: 7px 10px;
+        font-size: 11.5px;
+        min-height: 36px;
+    }
+
+    .sai-brush-btn-primary {
+        padding: 7px 14px;
+    }
+
+    .sai-fb-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+    
+    .sai-fb-metric {
+        padding: 4px;
+    }
+}

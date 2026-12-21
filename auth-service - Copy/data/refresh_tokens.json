@@ -1,0 +1,26 @@
+[
+  {
+    "jti": "7147f3aa-bd89-43c5-8810-049d687ca05d",
+    "userId": "32e1514f-28c3-441e-886c-0cbb5e5eb6d7",
+    "tokenHash": "04a5b5181df37d6f98041944184827690ffc9766ab2e7a95d12f9e2982b4b064",
+    "expiresAt": "2026-12-17T20:03:58.748Z",
+    "createdAt": "2026-12-10T20:03:58.748Z",
+    "revokedAt": "2026-12-10T20:03:58.910Z"
+  },
+  {
+    "jti": "52d73daa-d8cd-42ff-922a-ea1843f06ede",
+    "userId": "bd450748-4294-4429-bbfa-9cdea0467aa0",
+    "tokenHash": "0aed72885706b9131e6a873d87f9a8f40f8b7310999e0d8b24f0cd1c5ef6766a",
+    "expiresAt": "2026-12-17T20:03:58.889Z",
+    "createdAt": "2026-12-10T20:03:58.889Z",
+    "revokedAt": null
+  },
+  {
+    "jti": "9de6bc1a-7238-47ae-b6db-c040e845a4ab",
+    "userId": "32e1514f-28c3-441e-886c-0cbb5e5eb6d7",
+    "tokenHash": "b27bf92d3669ee0c0980847506f8c61f77f7c8c48d126638a403edd1e2136348",
+    "expiresAt": "2026-12-17T20:03:58.912Z",
+    "createdAt": "2026-12-10T20:03:58.912Z",
+    "revokedAt": "2026-12-10T20:03:58.919Z"
+  }
+]

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaiKoto | JLPT N5 Learning Journey & Curriculum</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <link rel="stylesheet" href="assets/curriculum_styles.css">
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto Emblem">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html" class="active">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+        <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<main class="page">
+
+    <!-- HERO SECTION -->
+    <header class="curriculum-hero">
+        <div class="curriculum-hero-header">
+            <div>
+                <div class="curriculum-title-tag">
+                    <span>⛩️ JLPT N5 OFFICIAL CURRICULUM ARCHITECTURE</span>
+                </div>
+                <h1>SaiKoto Japanese Learning Journey</h1>
+                <p class="subtitle">
+                    33 Core Lessons spanning 6 Progressive Levels. Combining real-world task-based communication with structured grammar foundations and official JLPT N5 exam readiness.
+                </p>
+            </div>
+        </div>
+
+        <!-- STATS & READINESS GAUGE -->
+        <div class="curriculum-stats-shelf">
+            <div class="readiness-gauge-card">
+                <div class="gauge-label">JLPT N5 Readiness Gauge</div>
+                <div class="gauge-score-value" id="statReadinessScore">0%</div>
+                <div class="gauge-progress-track">
+                    <div class="gauge-progress-fill" id="statReadinessBar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-item-box">
+                <div class="stat-label">Lessons Learned</div>
+                <div class="stat-val" id="statCompletedCount">0 / 33</div>
+            </div>
+
+            <div class="stat-item-box">
+                <div class="stat-label">JLPT Drills Passed</div>
+                <div class="stat-val" id="statDrillsCount">0 / 33</div>
+            </div>
+
+            <div class="stat-item-box rescue-box">
+                <div class="stat-label">Mistake Vault</div>
+                <div class="stat-val" id="statMistakesCount">0</div>
+                <button class="btn-launch-rescue" id="launchRescueBtn">
+                    <span>🚨 Launch Rescue Mission</span>
+                    <span class="badge-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SKILLS RADAR BAR -->
+        <div class="skills-radar-bar-grid">
+            <div class="radar-item">
+                <div class="radar-label-row">
+                    <span>📖 Vocabulary</span>
+                    <span id="radar-val-vocabulary">10%</span>
+                </div>
+                <div class="radar-track"><div class="radar-fill" id="radar-vocabulary" style="width: 10%;"></div></div>
+            </div>
+            <div class="radar-item">
+                <div class="radar-label-row">
+                    <span>🧩 Grammar</span>
+                    <span id="radar-val-grammar">10%</span>
+                </div>
+                <div class="radar-track"><div class="radar-fill" id="radar-grammar" style="width: 10%;"></div></div>
+            </div>
+            <div class="radar-item">
+                <div class="radar-label-row">
+                    <span>✍️ Kanji</span>
+                    <span id="radar-val-kanji">10%</span>
+                </div>
+                <div class="radar-track"><div class="radar-fill" id="radar-kanji" style="width: 10%;"></div></div>
+            </div>
+            <div class="radar-item">
+                <div class="radar-label-row">
+                    <span>📜 Reading</span>
+                    <span id="radar-val-reading">10%</span>
+                </div>
+                <div class="radar-track"><div class="radar-fill" id="radar-reading" style="width: 10%;"></div></div>
+            </div>
+            <div class="radar-item">
+                <div class="radar-label-row">
+                    <span>🎧 Listening</span>
+                    <span id="radar-val-listening">10%</span>
+                </div>
+                <div class="radar-track"><div class="radar-fill" id="radar-listening" style="width: 10%;"></div></div>
+            </div>
+            <div class="radar-item">
+                <div class="radar-label-row">
+                    <span>⚡ Production</span>
+                    <span id="radar-val-production">10%</span>
+                </div>
+                <div class="radar-track"><div class="radar-fill" id="radar-production" style="width: 10%;"></div></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STICKY TOOLBAR -->
+    <section class="curriculum-toolbar">
+        <div class="curriculum-mode-tabs">
+            <button class="curriculum-mode-tab active" data-mode="learn">🗾 Learn Mode (10 Steps)</button>
+            <button class="curriculum-mode-tab" data-mode="jlpt">🎯 JLPT Mode (Exam Drills)</button>
+        </div>
+
+        <div class="curriculum-filters-group">
+            <button class="curriculum-level-pill active" data-level="all">All Levels</button>
+            <button class="curriculum-level-pill" data-level="1">L1: Encounters</button>
+            <button class="curriculum-level-pill" data-level="2">L2: Movement</button>
+            <button class="curriculum-level-pill" data-level="3">L3: Descript & Past</button>
+            <button class="curriculum-level-pill" data-level="4">L4: Te-Form</button>
+            <button class="curriculum-level-pill" data-level="5">L5: Daily Reality</button>
+            <button class="curriculum-level-pill" data-level="6">L6: JLPT Crucible</button>
+        </div>
+
+        <div class="curriculum-search-box">
+            <input type="text" id="curriculumSearchInput" placeholder="Search lessons, grammar..." autocomplete="off">
+        </div>
+    </section>
+
+    <!-- ROADMAP GRID CONTAINER -->
+    <main class="curriculum-roadmap-container" id="curriculumRoadmapGrid">
+        <!-- Rendered dynamically by curriculum_engine.js -->
+    </main>
+
+</main>
+
+<!-- ==========================================
+     MODAL: 10-STEP LESSON PLAYER
+========================================== -->
+<div class="curriculum-modal" id="curriculumPlayerModal">
+    <div class="curriculum-modal-dialog">
+        <div class="player-top-bar">
+            <div class="player-lesson-title" id="playerLessonTitle">
+                <!-- Lesson ID, Title Ja, Title En -->
+            </div>
+            <button class="btn-modal-close modal-close-curriculum" aria-label="Close Lesson Player">✕</button>
+        </div>
+
+        <div class="player-cando-banner" id="playerCanDoBox">
+            <!-- Can-Do objective and setting -->
+        </div>
+
+        <div class="player-step-nav-bar" id="playerStepNav">
+            <!-- 10 Steps Tabs -->
+        </div>
+
+        <div class="player-step-body" id="playerStepContent">
+            <!-- Active Step Content -->
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     MODAL: JLPT DRILL VIEW
+========================================== -->
+<div class="curriculum-modal" id="curriculumDrillModal">
+    <div class="curriculum-modal-dialog">
+        <div class="player-top-bar">
+            <div class="player-lesson-title">
+                <span class="player-lid">TARGETED DRILL</span>
+                <span class="player-ja">JLPT N5 実戦問題</span>
+            </div>
+            <button class="btn-modal-close modal-close-curriculum" aria-label="Close Drill">✕</button>
+        </div>
+
+        <div class="player-step-body" id="drillModalContent">
+            <!-- Drill Questions, Scorecard, Error Analysis -->
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     MODAL: MISTAKE RESCUE MISSION
+========================================== -->
+<div class="curriculum-modal" id="curriculumRescueModal">
+    <div class="curriculum-modal-dialog">
+        <div class="player-top-bar">
+            <div class="player-lesson-title">
+                <span class="player-lid" style="color:var(--danger); border-color:var(--danger);">RESCUE</span>
+                <span class="player-ja">Mistake Vault Rescue Mission</span>
+            </div>
+            <button class="btn-modal-close modal-close-curriculum" aria-label="Close Rescue">✕</button>
+        </div>
+
+        <div class="player-step-body" id="rescueModalContent">
+            <!-- Targeted Contrast Questions -->
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way • JLPT N5 Official Architecture</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore 🗾</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script src="assets/curriculum_data.js"></script>
+<script src="assets/curriculum_engine.js"></script>
+
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

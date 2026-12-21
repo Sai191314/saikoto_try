@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070d">
+    <title>SaiKoto — Administrator Review Moderation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        body {
+            background: #07070b;
+            color: #f8f8fa;
+            font-family: "DM Sans", -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .admin-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 107, 157, 0.15);
+            margin-bottom: 32px;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+        }
+
+        .admin-brand h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .admin-brand span {
+            font-size: 11px;
+            color: var(--sakura-pink);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .admin-user-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-badge {
+            font-size: 11px;
+            background: rgba(229, 185, 90, 0.12);
+            border: 1px solid rgba(229, 185, 90, 0.35);
+            color: var(--gold);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .btn-signout {
+            background: rgba(255, 111, 138, 0.12);
+            border: 1px solid rgba(255, 111, 138, 0.3);
+            color: #ff9fb2;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-signout:hover {
+            background: rgba(255, 111, 138, 0.25);
+            color: #ffffff;
+        }
+
+        /* Login Card */
+        .admin-auth-card {
+            background: rgba(18, 17, 24, 0.75);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            padding: 36px;
+            max-width: 440px;
+            margin: 60px auto;
+            text-align: center;
+            backdrop-filter: blur(14px);
+        }
+
+        .auth-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .auth-desc {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .admin-form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .admin-form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #c8b8c2;
+            margin-bottom: 6px;
+        }
+
+        .admin-form-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 13.5px;
+            box-sizing: border-box;
+        }
+
+        .admin-form-input:focus {
+            outline: none;
+            border-color: var(--sakura-pink);
+            background: rgba(255, 107, 157, 0.05);
+        }
+
+        .btn-admin-login {
+            width: 100%;
+            background: linear-gradient(135deg, var(--sakura-pink), #e0447a);
+            border: none;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-admin-login:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(255, 107, 157, 0.35);
+        }
+
+        .auth-error {
+            background: rgba(255, 111, 138, 0.12);
+            border: 1px solid rgba(255, 111, 138, 0.3);
+            color: #ff9fb2;
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 14px;
+            display: none;
+        }
+
+        /* Moderation Tabs */
+        .moderation-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .mod-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mod-tab.active {
+            background: rgba(255, 107, 157, 0.15);
+            border-color: var(--sakura-pink);
+            color: #ffffff;
+        }
+
+        /* Review Item Card */
+        .mod-review-card {
+            background: rgba(18, 17, 24, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .mod-review-content {
+            flex-grow: 1;
+        }
+
+        .mod-review-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .mod-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .mod-stars {
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .mod-date {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .mod-text {
+            color: #e4e2ea;
+            font-size: 13.5px;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .mod-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-approve {
+            background: rgba(94, 229, 158, 0.15);
+            border: 1px solid rgba(94, 229, 158, 0.4);
+            color: #5ee59e;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-approve:hover {
+            background: rgba(94, 229, 158, 0.3);
+            color: #ffffff;
+        }
+
+        .btn-reject {
+            background: rgba(255, 111, 138, 0.12);
+            border: 1px solid rgba(255, 111, 138, 0.3);
+            color: #ff9fb2;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-reject:hover {
+            background: rgba(255, 111, 138, 0.25);
+            color: #ffffff;
+        }
+
+        .status-badge {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .status-pending { background: rgba(229, 185, 90, 0.15); color: var(--gold); border: 1px solid rgba(229, 185, 90, 0.4); }
+        .status-approved { background: rgba(94, 229, 158, 0.15); color: var(--success); border: 1px solid rgba(94, 229, 158, 0.4); }
+        .status-rejected { background: rgba(255, 111, 138, 0.15); color: var(--danger); border: 1px solid rgba(255, 111, 138, 0.4); }
+
+        .empty-mod-list {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-muted);
+            background: rgba(18, 17, 24, 0.4);
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/supabase.js"></script>
+</head>
+<body>
+
+<div class="admin-wrap">
+
+    <!-- ADMIN HEADER -->
+    <header class="admin-header">
+        <div class="admin-brand">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+            <div>
+                <h1>SaiKoto <span>Moderation Dojo</span></h1>
+            </div>
+        </div>
+        <div class="admin-user-bar" id="adminUserBar" style="display: none;">
+            <span class="admin-badge" id="adminEmailBadge">admin@saikoto.xyz</span>
+            <button class="btn-signout" onclick="signOutAdmin()">Sign Out</button>
+            <a href="index.html" style="color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 700; margin-left: 8px;">View Homepage ↗</a>
+        </div>
+    </header>
+
+    <!-- AUTHENTICATION FORM (SUPABASE AUTH) -->
+    <div class="admin-auth-card" id="adminAuthCard">
+        <div style="font-size: 34px; margin-bottom: 12px;">⛩️</div>
+        <h2 class="auth-title">Administrator Login</h2>
+        <p class="auth-desc">Sign in with authorized administrator credentials. Zero service-role keys are required or exposed.</p>
+
+        <form id="adminLoginForm">
+            <div class="admin-form-group">
+                <label class="admin-form-label" for="loginEmail">Admin Email</label>
+                <input type="email" id="loginEmail" class="admin-form-input" placeholder="admin@saikoto.xyz" required autocomplete="email">
+            </div>
+            <div class="admin-form-group">
+                <label class="admin-form-label" for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="admin-form-input" placeholder="••••••••••••" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-admin-login" id="btnAdminLogin">Sign In with Supabase Auth</button>
+            <div class="auth-error" id="authErrorMsg"></div>
+        </form>
+    </div>
+
+    <!-- MODERATION DASHBOARD -->
+    <main id="adminDashboard" style="display: none;">
+        
+        <!-- Filter Tabs -->
+        <div class="moderation-tabs">
+            <button class="mod-tab active" data-tab="pending" onclick="switchModTab('pending')">Pending Review (<span id="countPending">0</span>)</button>
+            <button class="mod-tab" data-tab="approved" onclick="switchModTab('approved')">Approved Public (<span id="countApproved">0</span>)</button>
+            <button class="mod-tab" data-tab="rejected" onclick="switchModTab('rejected')">Rejected (<span id="countRejected">0</span>)</button>
+        </div>
+
+        <!-- Review List Container -->
+        <div id="reviewsListContainer">
+            <div class="empty-mod-list">Loading review data...</div>
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    // Supabase Public Configuration
+    const SUPABASE_URL = window.SAIKOTO_SUPABASE_URL || 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = window.SAIKOTO_SUPABASE_ANON_KEY || 'YOUR_SUPABASE_ANON_KEY';
+
+    let sb = null;
+    let currentAdmin = null;
+    let allReviews = [];
+    let currentTab = 'pending';
+
+    function initSupabase() {
+        if (window.supabaseClient) {
+            sb = window.supabaseClient;
+            return;
+        }
+        const url = window.SAIKOTO_SUPABASE_URL || SUPABASE_URL;
+        const key = window.SAIKOTO_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY;
+        if (window.supabase && url && !url.includes('YOUR_PROJECT_ID')) {
+            try {
+                const cleanUrl = url.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+                sb = window.supabase.createClient(cleanUrl, key);
+                window.supabaseClient = sb;
+            } catch (e) {
+                console.error('Supabase init error:', e);
+            }
+        }
+    }
+
+    async function checkAuthSession() {
+        initSupabase();
+        if (!sb) {
+            document.getElementById('authErrorMsg').textContent = 'Please configure SUPABASE_URL and SUPABASE_ANON_KEY in admin-reviews.html or via window configuration.';
+            document.getElementById('authErrorMsg').style.display = 'block';
+            return;
+        }
+
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) {
+            currentAdmin = session.user;
+            showDashboard();
+        } else {
+            showLogin();
+        }
+    }
+
+    function showLogin() {
+        document.getElementById('adminAuthCard').style.display = 'block';
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminUserBar').style.display = 'none';
+    }
+
+    function showDashboard() {
+        document.getElementById('adminAuthCard').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        document.getElementById('adminUserBar').style.display = 'flex';
+        document.getElementById('adminEmailBadge').textContent = currentAdmin.email || 'Admin';
+        loadAllReviews();
+    }
+
+    // Login Form Handler
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('authErrorMsg');
+        const btn = document.getElementById('btnAdminLogin');
+        errEl.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = 'Authenticating...';
+
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        if (!sb) {
+            errEl.textContent = 'Supabase client not configured. Set your SUPABASE_URL and SUPABASE_ANON_KEY first.';
+            errEl.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Sign In with Supabase Auth';
+            return;
+        }
+
+        try {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) {
+                errEl.textContent = error.message;
+                errEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Sign In with Supabase Auth';
+            } else {
+                currentAdmin = data.user;
+                showDashboard();
+            }
+        } catch (err) {
+            errEl.textContent = 'Network error while attempting sign-in.';
+            errEl.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Sign In with Supabase Auth';
+        }
+    });
+
+    async function signOutAdmin() {
+        if (sb) {
+            await sb.auth.signOut();
+        }
+        currentAdmin = null;
+        showLogin();
+    }
+
+    async function loadAllReviews() {
+        if (!sb) return;
+        const container = document.getElementById('reviewsListContainer');
+        container.innerHTML = '<div class="empty-mod-list">Fetching submissions...</div>';
+
+        // Admins can query allowlisted columns according to RLS policy 'admin_all'
+        const { data, error } = await sb
+            .from('saikoto_reviews')
+            .select('id, display_name, rating, review_text, status, created_at, updated_at')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('[SaiKoto Admin] Failed to load reviews:', error);
+            container.innerHTML = '<div class="empty-mod-list" style="color: var(--danger);">Unable to load reviews right now. Please verify your administrator permissions.</div>';
+            return;
+        }
+
+        allReviews = data || [];
+        updateCounts();
+        renderTab(currentTab);
+    }
+
+    function updateCounts() {
+        document.getElementById('countPending').textContent = allReviews.filter(r => r.status === 'pending').length;
+        document.getElementById('countApproved').textContent = allReviews.filter(r => r.status === 'approved').length;
+        document.getElementById('countRejected').textContent = allReviews.filter(r => r.status === 'rejected').length;
+    }
+
+    function switchModTab(tabName) {
+        currentTab = tabName;
+        document.querySelectorAll('.mod-tab').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+        });
+        renderTab(tabName);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    function renderTab(tabName) {
+        const container = document.getElementById('reviewsListContainer');
+        const filtered = allReviews.filter(r => r.status === tabName);
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="empty-mod-list">No ${tabName} reviews found.</div>`;
+            return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'mod-review-card';
+
+            const contentBlock = document.createElement('div');
+            contentBlock.className = 'mod-review-content';
+
+            // Top row: Name, Stars, Date, Status
+            const topRow = document.createElement('div');
+            topRow.className = 'mod-review-top';
+
+            const name = document.createElement('span');
+            name.className = 'mod-name';
+            name.textContent = r.display_name;
+
+            const stars = document.createElement('span');
+            stars.className = 'mod-stars';
+            stars.textContent = '★'.repeat(r.rating || 5);
+
+            const date = document.createElement('span');
+            date.className = 'mod-date';
+            date.textContent = new Date(r.created_at).toLocaleString();
+
+            const statusBadge = document.createElement('span');
+            statusBadge.className = `status-badge status-${r.status}`;
+            statusBadge.textContent = r.status;
+
+            topRow.appendChild(name);
+            topRow.appendChild(stars);
+            topRow.appendChild(date);
+            topRow.appendChild(statusBadge);
+
+            const quote = document.createElement('p');
+            quote.className = 'mod-text';
+            quote.textContent = r.review_text;
+
+            contentBlock.appendChild(topRow);
+            contentBlock.appendChild(quote);
+
+            // Action buttons
+            const actionBlock = document.createElement('div');
+            actionBlock.className = 'mod-actions';
+
+            if (r.status !== 'approved') {
+                const btnApprove = document.createElement('button');
+                btnApprove.className = 'btn-approve';
+                btnApprove.textContent = '✓ Approve';
+                btnApprove.onclick = () => updateReviewStatus(r.id, 'approved');
+                actionBlock.appendChild(btnApprove);
+            }
+
+            if (r.status !== 'rejected') {
+                const btnReject = document.createElement('button');
+                btnReject.className = 'btn-reject';
+                btnReject.textContent = '✕ Reject';
+                btnReject.onclick = () => updateReviewStatus(r.id, 'rejected');
+                actionBlock.appendChild(btnReject);
+            }
+
+            card.appendChild(contentBlock);
+            card.appendChild(actionBlock);
+            container.appendChild(card);
+        });
+    }
+
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const ALLOWED_STATUSES = new Set(['pending', 'approved', 'rejected']);
+
+    async function updateReviewStatus(reviewId, newStatus) {
+        if (!sb) return;
+        if (typeof reviewId !== 'string' || !UUID_RE.test(reviewId) || !ALLOWED_STATUSES.has(newStatus)) {
+            alert('Invalid moderation request.');
+            return;
+        }
+        const { error } = await sb
+            .from('saikoto_reviews')
+            .update({ status: newStatus, updated_at: new Date().toISOString() })
+            .eq('id', reviewId);
+
+        if (error) {
+            console.error('[SaiKoto Admin] Failed to update review status:', error);
+            alert('Unable to update review status. Please try again.');
+        } else {
+            // Update local memory & re-render
+            const item = allReviews.find(r => r.id === reviewId);
+            if (item) item.status = newStatus;
+            updateCounts();
+            renderTab(currentTab);
+
+            // Broadcast status update to active homepage tabs so public display refreshes immediately
+            try {
+                if (typeof BroadcastChannel !== 'undefined') {
+                    const bc = new BroadcastChannel('saikoto_reviews_sync');
+                    bc.postMessage({ type: 'REVIEW_STATUS_CHANGED', reviewId, status: newStatus });
+                    bc.close();
+                }
+            } catch (e) {}
+            try {
+                localStorage.setItem('saikoto_reviews_updated', Date.now().toString());
+            } catch (e) {}
+        }
+    }
+
+    // Listen for live submissions from learners so admin dashboard stays synced
+    function initAdminLiveSync() {
+        if (typeof BroadcastChannel !== 'undefined') {
+            try {
+                const bc = new BroadcastChannel('saikoto_reviews_sync');
+                bc.onmessage = (msg) => {
+                    if (msg.data && msg.data.type === 'REVIEW_SUBMITTED' && currentAdmin) {
+                        loadAllReviews();
+                    }
+                };
+            } catch (e) {}
+        }
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'saikoto_reviews_updated' && currentAdmin) {
+                loadAllReviews();
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkAuthSession();
+        initAdminLiveSync();
+    });
+</script>
+
+</body>
+</html>

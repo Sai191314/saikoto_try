@@ -1,0 +1,895 @@
+/**
+ * SaiKoto Reviews & Testimonials Design System
+ * -----------------------------------------------------------------------------
+ * Premium Japanese-aesthetic layout matching SaiKoto's visual identity:
+ * - Dark black background (#07070b)
+ * - Pink accent (#ff6b9d) & glowing highlights
+ * - Gold accents (#e5b95a, #f7d688)
+ * - Glassmorphism cards with fine translucent borders
+ * - Accessible review submission modal
+ * - Reserved partner academy slots
+ */
+
+/* ==========================================================================
+   1. MAIN REVIEWS SECTION
+   ========================================================================== */
+.saikoto-reviews-section {
+    padding: 70px 24px 60px;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 107, 157, 0.05) 0%, rgba(7, 7, 11, 0) 70%),
+                var(--bg-dark);
+    position: relative;
+    border-top: 1px solid rgba(255, 107, 157, 0.12);
+}
+
+.reviews-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Area */
+.reviews-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 48px;
+}
+
+.reviews-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.08);
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.reviews-eyebrow .kanji-badge {
+    font-family: var(--font-jp);
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.reviews-main-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.reviews-subtitle {
+    color: var(--text-muted);
+    font-size: clamp(14px, 1.8vw, 16px);
+    line-height: 1.6;
+    margin: 0 auto;
+}
+
+/* Subsection Separators */
+.subsection-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.subsection-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subsection-title .title-icon {
+    font-size: 20px;
+}
+
+/* Share Review Primary CTA Button */
+.btn-share-review {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(229, 185, 90, 0.2));
+    border: 1px solid rgba(255, 107, 157, 0.4);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(255, 107, 157, 0.1);
+}
+
+.btn-share-review:hover {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.35), rgba(229, 185, 90, 0.3));
+    border-color: var(--sakura-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.25);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   2. LEARNER REVIEWS GRID & CARDS
+   ========================================================================== */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 22px;
+    margin-bottom: 60px;
+}
+
+.review-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+    position: relative;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.review-card:hover {
+    border-color: rgba(255, 107, 157, 0.4);
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 107, 157, 0.1);
+}
+
+.review-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.reviewer-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewer-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(229, 185, 90, 0.12);
+    border: 1px solid rgba(229, 185, 90, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.reviewer-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.reviewer-badge {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.review-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.review-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 14px;
+}
+
+.star-icon {
+    color: var(--gold);
+    font-size: 14px;
+    text-shadow: 0 0 6px rgba(229, 185, 90, 0.4);
+}
+
+.review-quote {
+    color: #e4e2ea;
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0;
+    flex-grow: 1;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   3. AUTHENTIC EMPTY STATE (ZERO FABRICATED CONTENT)
+   ========================================================================== */
+.reviews-empty-state {
+    grid-column: 1 / -1;
+    background: rgba(18, 17, 24, 0.6);
+    border: 1px dashed rgba(229, 185, 90, 0.3);
+    border-radius: 20px;
+    padding: 44px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.empty-state-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 10px rgba(229, 185, 90, 0.25));
+}
+
+.empty-state-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.empty-state-desc {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 20px;
+}
+
+/* Connection Status Badge (Setup mode transparency) */
+.backend-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-top: 10px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.status-dot.connected {
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+/* ==========================================================================
+   4. ACADEMY TESTIMONIALS (EXACTLY 2 RESERVED SLOTS)
+   ========================================================================== */
+.academy-section {
+    margin-top: 40px;
+    padding-top: 36px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.academy-header-block {
+    margin-bottom: 24px;
+}
+
+.academy-subheading {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.academy-subheading-tagline {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.academy-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.academy-reserved-card {
+    background: linear-gradient(145deg, rgba(18, 17, 24, 0.75), rgba(26, 21, 32, 0.55));
+    border: 1px dashed rgba(229, 185, 90, 0.35);
+    border-radius: 20px;
+    padding: 26px 24px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.academy-reserved-card:hover {
+    border-color: rgba(229, 185, 90, 0.65);
+    background: linear-gradient(145deg, rgba(22, 20, 32, 0.85), rgba(32, 25, 42, 0.65));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(229, 185, 90, 0.12);
+}
+
+/* Japanese Torii watermark motif */
+.academy-reserved-card::after {
+    content: "⛩️";
+    position: absolute;
+    bottom: -15px;
+    right: 12px;
+    font-size: 78px;
+    opacity: 0.07;
+    pointer-events: none;
+    line-height: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.academy-reserved-card:hover::after {
+    opacity: 0.12;
+    transform: scale(1.04);
+}
+
+/* Header row inside academy card: logo + metadata */
+.academy-card-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+/* Circular Institute Logo Container (approx 76-90px; 84px diameter) */
+.academy-logo-container {
+    width: 84px;
+    height: 84px;
+    min-width: 84px;
+    max-width: 84px;
+    border-radius: 50%;
+    border: 2px solid rgba(229, 185, 90, 0.45);
+    background: radial-gradient(circle at 35% 35%, rgba(229, 185, 90, 0.15) 0%, rgba(18, 17, 24, 0.95) 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(229, 185, 90, 0.12);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    flex-shrink: 0;
+}
+
+.academy-reserved-card:hover .academy-logo-container {
+    transform: scale(1.04);
+    border-color: var(--gold);
+    box-shadow: 0 6px 20px rgba(229, 185, 90, 0.22), inset 0 0 14px rgba(229, 185, 90, 0.2);
+}
+
+/* Actual image asset if provided */
+.academy-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 6px;
+    display: block;
+}
+
+/* Clean circular placeholder */
+.academy-logo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.academy-placeholder-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 1px dashed rgba(229, 185, 90, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    transition: border-color 0.3s ease;
+}
+
+.academy-reserved-card:hover .academy-placeholder-ring {
+    border-color: rgba(229, 185, 90, 0.6);
+}
+
+.academy-placeholder-icon {
+    font-size: 24px;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(229, 185, 90, 0.35));
+}
+
+.academy-placeholder-slot {
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-top: 2px;
+    font-family: var(--font-mono, monospace);
+    opacity: 0.9;
+}
+
+/* Header Content Block */
+.academy-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.academy-slot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    background: rgba(229, 185, 90, 0.1);
+    border: 1px solid rgba(229, 185, 90, 0.28);
+    padding: 3px 9px;
+    border-radius: 6px;
+    width: fit-content;
+    margin-bottom: 2px;
+}
+
+.academy-slot-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+    margin: 0;
+    word-break: break-word;
+}
+
+.academy-partner-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    opacity: 0.92;
+}
+
+/* Testimonial / Review Area: Kept completely blank for now */
+.academy-testimonial-blank-area {
+    min-height: 36px;
+    flex-grow: 1;
+}
+
+.academy-attribution-status {
+    font-size: 11px;
+    color: rgba(229, 185, 90, 0.75);
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* When an academy testimonial is verified and published */
+.academy-published-card {
+    border-style: solid;
+    border-color: rgba(229, 185, 90, 0.45);
+    background: var(--bg-card);
+}
+
+/* ==========================================================================
+   5. REVIEW SUBMISSION MODAL
+   ========================================================================== */
+.review-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(4, 3, 7, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200000;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.review-modal-backdrop.is-open {
+    display: flex;
+    opacity: 1;
+}
+
+.review-modal-dialog {
+    background: #0e0d15;
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    border-radius: 24px;
+    max-width: 540px;
+    width: 100%;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 107, 157, 0.12);
+    transform: translateY(15px);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.review-modal-backdrop.is-open .review-modal-dialog {
+    transform: translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+    background: rgba(255, 107, 157, 0.2);
+    color: #ffffff;
+    border-color: var(--sakura-pink);
+}
+
+.modal-header-block {
+    margin-bottom: 24px;
+    padding-right: 28px;
+}
+
+.modal-header-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--sakura-pink);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.modal-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.form-label .required-star {
+    color: var(--sakura-pink);
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.04);
+    box-shadow: 0 0 14px rgba(255, 107, 157, 0.2);
+}
+
+.form-textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Character Counter */
+.char-counter {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* Interactive Star Rating Selector */
+.star-rating-selector {
+    display: inline-flex;
+    gap: 8px;
+    flex-direction: row-reverse; /* For CSS hover tricks */
+    justify-content: flex-end;
+}
+
+.star-rating-selector input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.star-rating-selector label {
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-rating-selector label:hover,
+.star-rating-selector label:hover ~ label,
+.star-rating-selector input[type="radio"]:checked ~ label {
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(229, 185, 90, 0.5);
+    transform: scale(1.1);
+}
+
+/* Consent Checkbox */
+.consent-group {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+}
+
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: #e4e2ea;
+    line-height: 1.5;
+    user-select: none;
+}
+
+.consent-checkbox {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--sakura-pink);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.privacy-notice {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Error Banner */
+.form-error-banner {
+    background: rgba(255, 111, 138, 0.12);
+    border: 1px solid rgba(255, 111, 138, 0.35);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #ff9fb2;
+    font-size: 12.5px;
+    margin-bottom: 18px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-error-banner.is-visible {
+    display: flex;
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-primary-submit {
+    background: linear-gradient(135deg, var(--sakura-pink), #e0447a);
+    border: none;
+    color: #ffffff;
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
+}
+
+.btn-primary-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(255, 107, 157, 0.45);
+}
+
+.btn-primary-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Success Confirmation State */
+.modal-success-state {
+    text-align: center;
+    padding: 20px 0;
+    display: none;
+}
+
+.modal-success-state.is-visible {
+    display: block;
+}
+
+.success-seal-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 14px rgba(94, 229, 158, 0.4));
+}
+
+.success-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.success-desc {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0 auto 24px;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 860px) {
+    .academy-slots-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .saikoto-reviews-section {
+        padding: 50px 16px 40px;
+    }
+
+    .review-modal-dialog {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 560px) {
+    .academy-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .academy-reserved-card {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .subsection-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-share-review {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-secondary,
+    .btn-primary-submit {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,1021 @@
+/* ============================================================================
+   SaiKoto Practice Arena — Dashboard & Reusable Session Runner Styles
+   Preserves SaiKoto dark obsidian theme, sakura pink, purple, and gold accents.
+   ============================================================================ */
+
+/* ── Dashboard Sections & Typography ────────────────────────────────────── */
+
+.arena-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    padding-bottom: 36px;
+}
+
+.arena-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.arena-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.arena-section-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sakura-pink);
+    margin-bottom: 4px;
+}
+
+.arena-section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.arena-section-sub {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 4px 0 0;
+    line-height: 1.5;
+}
+
+/* ── SECTION 1: Featured Existing Examination ───────────────────────────── */
+
+.arena-featured-exam .exam-container {
+    max-width: 100%;
+    margin: 0;
+}
+
+.arena-featured-exam #cardStart {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    text-align: left;
+    padding: 30px 34px;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.08), rgba(179, 136, 255, 0.06) 55%, rgba(18, 17, 26, 0.94));
+    border: 1px solid rgba(255, 107, 157, 0.24);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+.arena-featured-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex: 1;
+    min-width: 0;
+}
+
+.arena-featured-icon {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 36px;
+    background: rgba(255, 107, 157, 0.12);
+    border: 1px solid rgba(255, 107, 157, 0.28);
+}
+
+.arena-featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(229, 185, 90, 0.14);
+    border: 1px solid rgba(229, 185, 90, 0.32);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.arena-featured-exam #cardStart h2 {
+    font-size: 25px;
+    margin: 0 0 6px;
+    color: var(--text-primary);
+}
+
+.arena-featured-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.58;
+    margin: 0;
+    max-width: 580px;
+}
+
+.arena-featured-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.arena-featured-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.arena-featured-exam #cardQuestion,
+.arena-featured-exam #cardResults {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ── SECTION 2: Targeted Practice Grid ──────────────────────────────────── */
+
+.arena-targeted-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.arena-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    background: rgba(18, 17, 24, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 24px 24px 22px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arena-card:hover {
+    border-color: rgba(255, 107, 157, 0.28);
+    transform: translateY(-2px);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+
+.arena-card.is-prominent {
+    background: linear-gradient(155deg, rgba(255, 107, 157, 0.07), rgba(18, 17, 25, 0.94) 48%);
+    border-color: rgba(255, 107, 157, 0.22);
+    padding: 26px 26px 24px;
+}
+
+.arena-card.is-prominent.is-dokkai {
+    background: linear-gradient(155deg, rgba(179, 136, 255, 0.08), rgba(18, 17, 25, 0.94) 48%);
+    border-color: rgba(179, 136, 255, 0.24);
+}
+
+.arena-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.arena-card-icon-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.arena-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    background: rgba(255, 107, 157, 0.12);
+    border: 1px solid rgba(255, 107, 157, 0.24);
+    color: var(--sakura-pink);
+    font-weight: 800;
+}
+
+.arena-card.is-dokkai .arena-card-icon {
+    background: rgba(179, 136, 255, 0.14);
+    border-color: rgba(179, 136, 255, 0.28);
+    color: #c6a7ff;
+}
+
+.arena-card.is-grammar .arena-card-icon {
+    background: rgba(229, 185, 90, 0.13);
+    border-color: rgba(229, 185, 90, 0.28);
+    color: var(--gold);
+}
+
+.arena-card.is-listening .arena-card-icon {
+    background: rgba(94, 229, 158, 0.12);
+    border-color: rgba(94, 229, 158, 0.26);
+    color: var(--success);
+}
+
+.arena-card-priority {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 107, 157, 0.14);
+    color: var(--sakura-pink);
+    border: 1px solid rgba(255, 107, 157, 0.28);
+}
+
+.arena-card.is-dokkai .arena-card-priority {
+    background: rgba(179, 136, 255, 0.14);
+    color: #c6a7ff;
+    border-color: rgba(179, 136, 255, 0.3);
+}
+
+.arena-card-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.arena-stat-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.arena-stat-chip.is-best {
+    color: var(--gold);
+    border-color: rgba(229, 185, 90, 0.26);
+    background: rgba(229, 185, 90, 0.09);
+}
+
+.arena-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 12px 0 6px;
+}
+
+.arena-card.is-prominent .arena-card-title {
+    font-size: 22px;
+}
+
+.arena-card-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.58;
+    margin: 0;
+}
+
+.arena-card-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.arena-highlight-tag {
+    font-size: 11.5px;
+    color: #d6d6e2;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 4px 9px;
+    border-radius: 8px;
+}
+
+.arena-card-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.arena-controls-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.arena-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.arena-mode-btn {
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+}
+
+.arena-mode-btn:hover {
+    border-color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.12);
+    color: #fff;
+}
+
+.arena-mode-btn.is-primary {
+    background: linear-gradient(135deg, #ff6b9d, #b388ff);
+    border-color: transparent;
+    color: #0b0b12;
+    font-weight: 800;
+}
+
+.arena-mode-btn.is-primary:hover {
+    filter: brightness(1.06);
+}
+
+/* ── SECTION 3: Daily Challenge Banner ──────────────────────────────────── */
+
+.arena-daily-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(229, 185, 90, 0.09), rgba(255, 107, 157, 0.06) 52%, rgba(18, 17, 25, 0.94));
+    border: 1px solid rgba(229, 185, 90, 0.25);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+.arena-daily-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.arena-daily-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.arena-daily-date {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    background: rgba(229, 185, 90, 0.12);
+    border: 1px solid rgba(229, 185, 90, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.arena-daily-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    color: #ffd7e6;
+    background: rgba(255, 107, 157, 0.14);
+    border: 1px solid rgba(255, 107, 157, 0.28);
+}
+
+.arena-daily-badge.is-done {
+    color: var(--success);
+    background: rgba(94, 229, 158, 0.12);
+    border-color: rgba(94, 229, 158, 0.3);
+}
+
+.arena-daily-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.arena-daily-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.55;
+    max-width: 620px;
+}
+
+.arena-daily-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+/* ── Reusable Session Runner (#practiceRunner) ──────────────────────────── */
+
+.arena-runner-shell {
+    max-width: 920px;
+    margin: 6px auto 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.arena-runner-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.arena-back-btn {
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+.arena-runner-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.arena-runner-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.arena-runner-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.arena-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e4e4ef;
+}
+
+.arena-pill.is-gold {
+    color: var(--gold);
+    background: rgba(229, 185, 90, 0.12);
+    border-color: rgba(229, 185, 90, 0.28);
+}
+
+.timer-badge.is-urgent {
+    color: #ff9eb5;
+    background: rgba(255, 111, 138, 0.18);
+    border-color: rgba(255, 111, 138, 0.45);
+}
+
+.arena-progress-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+
+.arena-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff6b9d, #b388ff, #e5b95a);
+    transition: width 0.25s ease;
+}
+
+.arena-question-card {
+    background: rgba(18, 17, 24, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 28px 30px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.arena-q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.arena-q-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.12);
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.arena-q-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(179, 136, 255, 0.13);
+    border: 1px solid rgba(179, 136, 255, 0.28);
+    color: #d6c2ff;
+}
+
+.arena-q-badge.is-diff-beginner {
+    color: var(--success);
+    background: rgba(94, 229, 158, 0.12);
+    border-color: rgba(94, 229, 158, 0.3);
+}
+
+.arena-q-badge.is-diff-standard {
+    color: var(--gold);
+    background: rgba(229, 185, 90, 0.12);
+    border-color: rgba(229, 185, 90, 0.3);
+}
+
+.arena-q-badge.is-diff-challenge {
+    color: #ff9eb5;
+    background: rgba(255, 111, 138, 0.14);
+    border-color: rgba(255, 111, 138, 0.32);
+}
+
+.arena-q-instruction {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+    line-height: 1.5;
+}
+
+/* ── Sentence Ordering (★) Runner UI ────────────────────────────────────── */
+
+.so-sentence-stage {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 18px;
+}
+
+.so-context-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.so-slots-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.so-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 112px;
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.22);
+    background: rgba(12, 11, 18, 0.72);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.so-slot.is-star {
+    border-color: rgba(229, 185, 90, 0.7);
+    background: rgba(229, 185, 90, 0.09);
+}
+
+.so-slot.is-filled {
+    border-style: solid;
+    border-color: rgba(255, 107, 157, 0.52);
+    background: rgba(255, 107, 157, 0.12);
+    color: #fff;
+}
+
+.so-slot.is-star.is-filled {
+    border-color: var(--gold);
+    background: rgba(229, 185, 90, 0.18);
+}
+
+.so-slot.is-correct {
+    border-style: solid;
+    border-color: var(--success) !important;
+    background: rgba(94, 229, 158, 0.16) !important;
+    color: #e9fff3;
+}
+
+.so-slot.is-wrong {
+    border-style: solid;
+    border-color: var(--danger) !important;
+    background: rgba(255, 111, 138, 0.16) !important;
+    color: #ffe8ed;
+}
+
+.so-slot-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d7d7e6;
+    flex-shrink: 0;
+}
+
+.so-slot.is-star .so-slot-num {
+    background: rgba(229, 185, 90, 0.24);
+    color: var(--gold);
+}
+
+.so-tray-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.so-tray-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.so-frag-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+}
+
+.so-frag-btn:hover:not(:disabled) {
+    border-color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.13);
+    transform: translateY(-1px);
+}
+
+.so-frag-btn.is-used {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.so-frag-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(179, 136, 255, 0.18);
+    color: #d6c2ff;
+    flex-shrink: 0;
+}
+
+.so-actions-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ── Dokkai (Reading Comprehension) Runner UI ───────────────────────────── */
+
+.dokkai-layout {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.dokkai-passage-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(179, 136, 255, 0.22);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.dokkai-passage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.dokkai-passage-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.dokkai-passage-tools,
+.grammar-tools,
+.listening-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dokkai-passage-text {
+    font-size: 17px;
+    line-height: 1.85;
+    color: #f6f6fc;
+    background: rgba(10, 10, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.dokkai-question-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dokkai-q-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.arena-mc-prompt {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+    line-height: 1.5;
+}
+
+/* ── Grammar & Listening Boxes ──────────────────────────────────────────── */
+
+.grammar-prompt-box,
+.listening-player-box {
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    margin-bottom: 18px;
+}
+
+.grammar-prompt-ja {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+.arena-mini-btn {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e9e9f4;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+}
+
+.arena-mini-btn:hover {
+    border-color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.12);
+}
+
+.arena-hint-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(229, 185, 90, 0.09);
+    border: 1px solid rgba(229, 185, 90, 0.24);
+    color: #f3dfad;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+/* ── Feedback & Results ─────────────────────────────────────────────────── */
+
+.arena-feedback-area {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.arena-feedback-area.is-correct {
+    border-color: rgba(94, 229, 158, 0.4);
+    background: rgba(94, 229, 158, 0.07);
+}
+
+.arena-feedback-area.is-wrong {
+    border-color: rgba(255, 111, 138, 0.4);
+    background: rgba(255, 111, 138, 0.07);
+}
+
+.arena-feedback-head {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.arena-feedback-answer-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(10, 10, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 12px;
+}
+
+.arena-fb-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.arena-fb-ja {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.arena-fb-row-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.arena-fb-pill {
+    font-size: 13px;
+    color: var(--gold);
+    background: rgba(229, 185, 90, 0.12);
+    border: 1px solid rgba(229, 185, 90, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.arena-fb-en {
+    font-size: 13.5px;
+    color: #d6d6e2;
+    line-height: 1.5;
+}
+
+.arena-feedback-expl {
+    font-size: 14px;
+    color: #e4e4ef;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.arena-feedback-next {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.arena-results-card {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.arena-results-tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sakura-pink);
+    background: rgba(255, 107, 157, 0.12);
+    border: 1px solid rgba(255, 107, 157, 0.24);
+}
+
+.arena-results-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+/* ── Responsive Breakpoints ─────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .arena-featured-exam #cardStart {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .arena-featured-actions {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .arena-targeted-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arena-daily-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dokkai-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .so-tray-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .arena-featured-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .arena-question-card {
+        padding: 20px 18px;
+    }
+
+    .grammar-prompt-ja {
+        font-size: 19px;
+    }
+
+    .so-tray-grid {
+        grid-template-columns: 1fr;
+    }
+}

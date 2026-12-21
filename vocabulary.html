@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT N5 Vocabulary Lab (750 Words) | SaiKoto</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <style>
+        /* Toolbar */
+        .vocab-toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: rgba(18, 16, 24, 0.9);
+            border: 1px solid rgba(255, 107, 157, 0.25);
+            border-radius: 12px;
+            padding: 12px 16px 12px 42px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--sakura-pink);
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+
+        .cat-chip {
+            background: rgba(22, 19, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .cat-chip:hover,
+        .cat-chip.active {
+            background: rgba(255, 107, 157, 0.15);
+            border-color: var(--sakura-pink);
+            color: var(--sakura-pink);
+        }
+
+        /* Vocab Grid */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .word-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            transition: 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .word-card:hover {
+            border-color: var(--sakura-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 107, 157, 0.12);
+        }
+
+        .word-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .word-number {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(229, 185, 90, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .word-kanji {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .word-kanji:hover {
+            color: var(--sakura-pink);
+        }
+
+        .word-furigana {
+            font-size: 13px;
+            color: var(--sakura-pink);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .word-romaji {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .word-meaning {
+            font-size: 14px;
+            color: #e0e0e8;
+            line-height: 1.4;
+            font-weight: 500;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+
+        .word-card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .word-cat-tag {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .audio-icon-btn {
+            background: rgba(255, 107, 157, 0.12);
+            border: 1px solid rgba(255, 107, 157, 0.25);
+            color: var(--sakura-pink);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .audio-icon-btn:hover {
+            background: var(--sakura-pink);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Pagination / Load More */
+        .load-more-wrap {
+            text-align: center;
+            margin: 25px 0 50px;
+        }
+
+        /* Flashcard View */
+        .flashcard-wrap {
+            display: none;
+            max-width: 520px;
+            margin: 30px auto;
+            perspective: 1000px;
+            text-align: center;
+        }
+
+        .flashcard {
+            background: linear-gradient(145deg, #1b1724, #100e16);
+            border: 2px solid rgba(255, 107, 157, 0.3);
+            border-radius: 24px;
+            min-height: 320px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 107, 157, 0.15);
+            transition: transform 0.4s, border-color 0.2s;
+        }
+
+        .flashcard:hover {
+            border-color: var(--sakura-pink);
+        }
+
+        .flash-kanji {
+            font-size: 64px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .flash-furigana {
+            font-size: 22px;
+            color: var(--sakura-pink);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .flash-meaning {
+            font-size: 20px;
+            color: var(--gold-light);
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        .flash-nav {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Quiz View */
+        .quiz-view-wrap {
+            display: none;
+            max-width: 600px;
+            margin: 25px auto;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<main class="page">
+    <header class="page-header">
+            <div style="display: flex; justify-content: center; margin-bottom: 14px;">
+        <nav class="jlpt-breadcrumb" aria-label="Breadcrumb" style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); background: rgba(22, 16, 28, 0.7); padding: 7px 16px; border-radius: 20px; border: 1px solid rgba(229, 185, 90, 0.25);">
+            <a href="jlpt-study.html" style="color: var(--gold); text-decoration: none;">JLPT STUDY</a>
+            <span style="opacity: 0.4;">›</span>
+            <a href="jlpt-study.html" style="color: var(--sakura-pink); text-decoration: none;">JLPT N5</a>
+            <span style="opacity: 0.4;">›</span>
+            <span style="color: #fff7ef;">VOCABULARY LAB</span>
+                <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+        </nav>
+    </div>
+    <div class="eyebrow">JLPT N5 COMPLETE VOCABULARY • 750 ESSENTIAL WORDS</div>
+        <h1>Vocabulary Lab <img src="assets/illustrations/vocabulary-book.svg" alt="Vocabulary" class="page-icon-img"></h1>
+        <p>Complete official JLPT N5 vocabulary syllabus extracted from the Professional Study Edition with native Japanese voice synthesis.</p>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <div class="stat-value">750</div>
+            <div class="stat-label">Total N5 Words</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value" id="vocabXP">0</div>
+            <div class="stat-label">Vocab XP</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-value" id="vocabMasteredCount">0</div>
+            <div class="stat-label">Words Mastered</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🔍</div>
+            <div class="stat-value" id="filteredCount">750</div>
+            <div class="stat-label">Matching Words</div>
+        </div>
+    </section>
+
+    <!-- VIEW SWITCHER -->
+    <div class="mode-bar">
+        <button class="mode-btn active" id="btnGridMode" onclick="switchVocabView('grid')">
+            🗂️ Dictionary Grid
+        </button>
+        <button class="mode-btn" id="btnFlashMode" onclick="switchVocabView('flash')">
+            🎴 Flashcard Deck
+        </button>
+        <button class="mode-btn" id="btnQuizMode" onclick="switchVocabView('quiz')">
+            🧠 Vocab Challenge Quiz
+        </button>
+    </div>
+
+    <!-- TOOLBAR (Search & Categories) -->
+    <div class="vocab-toolbar" id="vocabToolbar">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search by Kanji, Furigana, Romaji, or English..." oninput="handleSearch()">
+        </div>
+        <div class="category-scroll">
+            <button class="cat-chip active" onclick="filterCategory('All', this)">All (718)</button>
+            <button class="cat-chip" onclick="filterCategory('Verb', this)">Verbs</button>
+            <button class="cat-chip" onclick="filterCategory('Adjective', this)">Adjectives</button>
+            <button class="cat-chip" onclick="filterCategory('Noun', this)">Nouns</button>
+            <button class="cat-chip" onclick="filterCategory('Counter / Number', this)">Counters</button>
+            <button class="cat-chip" onclick="filterCategory('Adverb / Time', this)">Adverbs / Time</button>
+            <button class="cat-chip" onclick="filterCategory('Expression', this)">Expressions</button>
+        </div>
+    </div>
+
+    <!-- 1. GRID VIEW -->
+    <div id="viewGrid">
+        <div class="vocab-grid" id="vocabGrid"></div>
+        <div class="load-more-wrap" id="loadMoreWrap">
+            <button class="primary-btn" onclick="loadMoreWords()">Load More Words (+40)</button>
+        </div>
+    </div>
+
+    <!-- 2. FLASHCARD VIEW -->
+    <div class="flashcard-wrap" id="viewFlashcard">
+        <div class="flashcard" id="activeFlashcard" onclick="flipFlashcard()">
+            <div style="font-size: 11px; color: var(--gold); position: absolute; top: 16px; left: 20px;">
+                CARD <span id="flashIndex">1</span> OF 718
+            </div>
+            <div class="flash-furigana" id="flashFurigana">ああ</div>
+            <div class="flash-kanji" id="flashKanji">ああ</div>
+            <div style="color: var(--text-muted); font-size: 14px;" id="flashRomaji">aa</div>
+            
+            <div class="flash-meaning" id="flashMeaning" style="display: none;">Ah!, Oh!</div>
+            
+            <div style="font-size: 11px; color: var(--sakura-pink); margin-top: 20px;">
+                💡 Tap card to flip meaning
+            </div>
+        </div>
+
+        <div class="flash-nav">
+            <button class="secondary-btn" onclick="prevFlashcard()">← Previous</button>
+            <button class="audio-icon-btn" onclick="speakFlashcard()" title="Listen">🔊</button>
+            <button class="secondary-btn" onclick="markFlashMastered()">✓ Mastered</button>
+            <button class="primary-btn" onclick="nextFlashcard()">Next →</button>
+        </div>
+    </div>
+
+    <!-- 3. VOCAB QUIZ VIEW -->
+    <div class="quiz-view-wrap" id="viewQuiz">
+        <div class="panel">
+            <div class="panel-title" style="justify-content: center;">JLPT N5 Vocabulary Quiz</div>
+            <div class="panel-subtitle">Select the accurate English translation for the Japanese word shown.</div>
+            
+            <div style="font-size: 20px; color: var(--sakura-pink); margin-bottom: 4px;" id="quizFurigana">あう</div>
+            <div style="font-size: 55px; font-weight: 700; color: #fff; margin-bottom: 6px;" id="quizWord">会う</div>
+            <div style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;" id="quizRomaji">au</div>
+            <button class="audio-icon-btn" style="margin: 0 auto 20px;" onclick="speakQuizWord()">🔊</button>
+
+            <div class="quiz-options" id="quizOptions" style="display: grid; grid-template-columns: 1fr; gap: 10px;"></div>
+            <div class="feedback" id="quizFeedback"></div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/vocab_n5.js"></script>
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script>
+let currentCategory = 'All';
+let searchTerm = '';
+let displayedLimit = 48;
+let filteredWords = [];
+let currentFlashIndex = 0;
+let isFlashFlipped = false;
+
+// Saved mastery for vocab
+let vocabMastery = JSON.parse(localStorage.getItem('saikoto_vocab_mastery')) || {};
+
+function saveVocabMastery() {
+    localStorage.setItem('saikoto_vocab_mastery', JSON.stringify(vocabMastery));
+    const count = Object.keys(vocabMastery).length;
+    document.getElementById('vocabMasteredCount').textContent = count;
+    if (window.saiKotoAuth && window.saiKotoAuth.currentUser) {
+        window.saiKotoAuth.currentUser.stats.vocabMastered = count;
+        window.saiKotoAuth.syncUser();
+    }
+}
+
+function filterWords() {
+    filteredWords = jlptN5Vocab.filter(w => {
+        const matchesCat = (currentCategory === 'All') || (w.category === currentCategory);
+        const term = searchTerm.toLowerCase();
+        const matchesSearch = !term || 
+            w.kanji.toLowerCase().includes(term) ||
+            w.furigana.toLowerCase().includes(term) ||
+            w.romaji.toLowerCase().includes(term) ||
+            w.meaning.toLowerCase().includes(term);
+        return matchesCat && matchesSearch;
+    });
+    document.getElementById('filteredCount').textContent = filteredWords.length;
+}
+
+function renderGrid() {
+    const grid = document.getElementById('vocabGrid');
+    grid.innerHTML = '';
+    const slice = filteredWords.slice(0, displayedLimit);
+
+    slice.forEach(w => {
+        const isMastered = vocabMastery[w.id];
+        const card = document.createElement('div');
+        card.className = 'word-card';
+        card.innerHTML = `
+            <div>
+                <div class="word-card-top">
+                    <span class="word-number">#${w.id}</span>
+                    <button class="audio-icon-btn" onclick="speakWord('${w.kanji || w.furigana}')" title="Listen pronunciation">🔊</button>
+                </div>
+                <div class="word-furigana">${w.furigana !== w.kanji ? w.furigana : '&nbsp;'}</div>
+                <div class="word-kanji" onclick="speakWord('${w.kanji || w.furigana}')">${w.kanji}</div>
+                <div class="word-romaji">${w.romaji}</div>
+                <div class="word-meaning">${w.meaning}</div>
+            </div>
+            <div class="word-card-actions">
+                <span class="word-cat-tag">${w.category}</span>
+                <span style="font-size: 11px; cursor: pointer; color: ${isMastered ? 'var(--gold)' : 'var(--text-muted)'}; font-weight: 700;" onclick="toggleMastery(${w.id})">
+                    ${isMastered ? '★ Mastered' : '☆ Mark Learned'}
+                </span>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    const loadMoreBtn = document.getElementById('loadMoreWrap');
+    loadMoreBtn.style.display = displayedLimit >= filteredWords.length ? 'none' : 'block';
+}
+
+function loadMoreWords() {
+    displayedLimit += 40;
+    renderGrid();
+}
+
+function handleSearch() {
+    searchTerm = document.getElementById('searchInput').value.trim();
+    displayedLimit = 48;
+    filterWords();
+    renderGrid();
+}
+
+function filterCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    displayedLimit = 48;
+    filterWords();
+    renderGrid();
+}
+
+function toggleMastery(id) {
+    if (vocabMastery[id]) {
+        delete vocabMastery[id];
+    } else {
+        vocabMastery[id] = true;
+        if (window.saiAudio) window.saiAudio.playCorrectSound();
+        if (window.saiKotoAuth) window.saiKotoAuth.addXP(2);
+    }
+    saveVocabMastery();
+    renderGrid();
+}
+
+function speakWord(text) {
+    if (window.saiAudio) {
+        window.saiAudio.speak(text);
+    }
+}
+
+/* Flashcard Functions */
+function updateFlashcard() {
+    if (!filteredWords.length) return;
+    const w = filteredWords[currentFlashIndex];
+    document.getElementById('flashIndex').textContent = `${currentFlashIndex + 1} / ${filteredWords.length}`;
+    document.getElementById('flashKanji').textContent = w.kanji;
+    document.getElementById('flashFurigana').textContent = w.furigana !== w.kanji ? w.furigana : '';
+    document.getElementById('flashRomaji').textContent = w.romaji;
+    document.getElementById('flashMeaning').textContent = w.meaning;
+    document.getElementById('flashMeaning').style.display = 'none';
+    isFlashFlipped = false;
+}
+
+function flipFlashcard() {
+    isFlashFlipped = !isFlashFlipped;
+    document.getElementById('flashMeaning').style.display = isFlashFlipped ? 'block' : 'none';
+    if (isFlashFlipped) {
+        speakFlashcard();
+    }
+}
+
+function nextFlashcard() {
+    currentFlashIndex = (currentFlashIndex + 1) % filteredWords.length;
+    updateFlashcard();
+}
+
+function prevFlashcard() {
+    currentFlashIndex = (currentFlashIndex - 1 + filteredWords.length) % filteredWords.length;
+    updateFlashcard();
+}
+
+function speakFlashcard() {
+    const w = filteredWords[currentFlashIndex];
+    if (w) speakWord(w.kanji || w.furigana);
+}
+
+function markFlashMastered() {
+    const w = filteredWords[currentFlashIndex];
+    if (w) {
+        toggleMastery(w.id);
+        nextFlashcard();
+    }
+}
+
+/* Vocab Quiz */
+let quizTarget = null;
+function generateVocabQuiz() {
+    if (!filteredWords.length) return;
+    quizTarget = filteredWords[Math.floor(Math.random() * filteredWords.length)];
+    document.getElementById('quizWord').textContent = quizTarget.kanji;
+    document.getElementById('quizFurigana').textContent = quizTarget.furigana;
+    document.getElementById('quizRomaji').textContent = quizTarget.romaji;
+
+    let options = [quizTarget];
+    while (options.length < 4) {
+        const r = jlptN5Vocab[Math.floor(Math.random() * jlptN5Vocab.length)];
+        if (!options.includes(r)) options.push(r);
+    }
+    options.sort(() => Math.random() - 0.5);
+
+    const cont = document.getElementById('quizOptions');
+    cont.innerHTML = '';
+    options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt.meaning;
+        btn.onclick = () => {
+            const fb = document.getElementById('quizFeedback');
+            if (opt.id === quizTarget.id) {
+                fb.textContent = `✓ Correct! "${quizTarget.kanji}" = ${quizTarget.meaning} (+5 XP)`;
+                fb.className = 'feedback correct';
+                if (window.saiAudio) window.saiAudio.playCorrectSound();
+                if (window.saiKotoAuth) window.saiKotoAuth.addXP(5);
+                vocabMastery[quizTarget.id] = true;
+                saveVocabMastery();
+            } else {
+                fb.textContent = `✕ Incorrect. "${quizTarget.kanji}" means: ${quizTarget.meaning}`;
+                fb.className = 'feedback wrong';
+                if (window.saiAudio) window.saiAudio.playWrongSound();
+            }
+            setTimeout(() => {
+                fb.textContent = '';
+                generateVocabQuiz();
+            }, 900);
+        };
+        cont.appendChild(btn);
+    });
+}
+
+function speakQuizWord() {
+    if (quizTarget) speakWord(quizTarget.kanji || quizTarget.furigana);
+}
+
+/* View Switcher */
+function switchVocabView(mode) {
+    const vGrid = document.getElementById('viewGrid');
+    const vFlash = document.getElementById('viewFlashcard');
+    const vQuiz = document.getElementById('viewQuiz');
+    const bGrid = document.getElementById('btnGridMode');
+    const bFlash = document.getElementById('btnFlashMode');
+    const bQuiz = document.getElementById('btnQuizMode');
+    const tb = document.getElementById('vocabToolbar');
+
+    [bGrid, bFlash, bQuiz].forEach(b => b.classList.remove('active'));
+
+    if (mode === 'grid') {
+        vGrid.style.display = 'block';
+        vFlash.style.display = 'none';
+        vQuiz.style.display = 'none';
+        bGrid.classList.add('active');
+        tb.style.display = 'flex';
+        renderGrid();
+    } else if (mode === 'flash') {
+        vGrid.style.display = 'none';
+        vFlash.style.display = 'block';
+        vQuiz.style.display = 'none';
+        bFlash.classList.add('active');
+        tb.style.display = 'none';
+        currentFlashIndex = 0;
+        updateFlashcard();
+    } else {
+        vGrid.style.display = 'none';
+        vFlash.style.display = 'none';
+        vQuiz.style.display = 'block';
+        bQuiz.classList.add('active');
+        tb.style.display = 'none';
+        generateVocabQuiz();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    filterWords();
+    renderGrid();
+    saveVocabMastery();
+});
+</script>
+
+<!-- URL Query Parameter Handler for JLPT Categories (?category=Verb, etc.) -->
+<script>
+(function() {
+    window.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const cat = urlParams.get('category');
+        if (cat) {
+            const chips = document.querySelectorAll('.cat-chip');
+            chips.forEach(function(chip) {
+                const label = chip.textContent.trim().toLowerCase();
+                if (label.startsWith(cat.toLowerCase()) || (cat.toLowerCase() === 'verb' && label === 'verbs') || (cat.toLowerCase() === 'adjective' && label === 'adjectives')) {
+                    chip.click();
+                }
+            });
+        }
+    });
+})();
+</script>
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

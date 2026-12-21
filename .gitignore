@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Local runtime auth-service data store
+auth-service/data/*.json
+
+# Large media & archives (hosted externally, preserved locally)
+assets/kyoto-hero.mp4
+*.zip
+
+# Logs, temporary & OS artifacts
+*.log
+npm-debug.log*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

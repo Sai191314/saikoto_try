@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070d">
+    <title>SaiKoto — Find Your Voice. Discover Japan.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <link rel="stylesheet" href="assets/hero.css">
+    <link rel="stylesheet" href="assets/onboarding.css">
+    <link rel="stylesheet" href="assets/reviews.css">
+    <style>
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .lab-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 26px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: 0.25s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .lab-card:hover {
+            border-color: var(--sakura-pink);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+        }
+
+        .lab-icon {
+            font-size: 38px;
+            margin-bottom: 14px;
+        }
+
+        .lab-icon-img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 2px 8px rgba(255, 107, 157, 0.3));
+        }
+
+        .lab-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--sakura-pink);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .lab-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .lab-desc {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .lab-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 14px;
+        }
+
+        .lab-arrow {
+            color: var(--sakura-pink);
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+
+        .lab-card:hover .lab-arrow {
+            transform: translateX(4px);
+        }
+
+        .featured-vocab-banner {
+            background: linear-gradient(135deg, rgba(40, 24, 34, 0.85), rgba(20, 16, 24, 0.85));
+            border: 1px solid rgba(229, 185, 90, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .dashboard-welcome-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 107, 157, 0.12);
+        }
+
+        @media (max-width: 900px) {
+            .lab-grid { grid-template-columns: 1fr; }
+            .featured-vocab-banner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     CINEMATIC HERO SECTION
+     Responsive video background matching reference prototype
+========================================================= -->
+<section class="hero" aria-labelledby="hero-title">
+    <!-- Background Video with Poster Fallback -->
+    <div class="hero__video-wrap" id="heroVideoWrap" aria-hidden="true">
+        <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
+               poster="assets/kyoto-hero-poster.png" aria-hidden="true">
+            <source src="assets/kyoto-hero.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- CSS Atmosphere Gradient Fallback & Dark Overlay -->
+    <div class="hero__fallback" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <!-- Drifting Sakura Petals -->
+    <div class="petals" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- =========================================================
+         MAIN NAVBAR
+         Desktop: Full Navigation (Screenshot 2)
+         Mobile: Compact Icons & Hamburger (Screenshot 1)
+    ========================================================= -->
+    <nav class="navbar" id="mainNavbar">
+        <a href="index.html" class="logo">
+            <img src="assets/logo.jpg" alt="SaiKoto" class="logo-img">
+            <span class="logo-text">SaiKoto</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">HOME</a>
+            <a href="curriculum.html">CURRICULUM ⛩️</a>
+            <a href="explore.html">EXPLORE 🗾</a>
+            <a href="hiragana.html">HIRAGANA</a>
+            <a href="katakana.html">KATAKANA</a>
+            <a href="kanji.html">KANJI</a>
+                    <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+            <a href="practice.html">PRACTICE</a>
+            <a href="about.html">ABOUT</a>
+            <a href="profile.html">PROFILE</a>
+        </div>
+
+        <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill (Screenshot 2) -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button (Screenshot 1) -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle (Screenshot 1) -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="hero__content">
+        <p class="eyebrow">「日本語への旅」 — YOUR JOURNEY BEGINS HERE</p>
+        <h1 id="hero-title">Find Your Voice.<br><em>Discover Japan.</em></h1>
+        <p class="hero__description">
+            Learn Japanese through its language, culture, and traditions —
+            one character, one story, one journey at a time.
+        </p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="curriculum.html">Begin Your Journey <span aria-hidden="true">↗</span></a>
+            <a class="button button--ghost" href="#explore-saikoto">Explore the World of SaiKoto</a>
+        </div>
+        <p class="hero__footnote">
+            <a href="hiragana.html">ひらがな</a> <span>·</span>
+            <a href="katakana.html">カタカナ</a> <span>·</span>
+            <a href="kanji.html">漢字</a> <span>·</span>
+            <a href="explore.html">日本文化</a>
+        </p>
+    </div>
+
+    <!-- Bottom Indicators -->
+    <a class="scroll-cue" href="#explore-saikoto" aria-label="Scroll to discover SaiKoto features">
+        <span class="scroll-cue__line"></span> Scroll to discover
+    </a>
+    <p class="hero__edition">A personal journey into Japanese</p>
+</section>
+
+<!-- =========================================================
+     MAIN LEARNING DASHBOARD
+========================================================= -->
+<main class="page dash-editorial" id="explore-saikoto">
+    <!-- Editorial Masthead -->
+    <header class="dash-masthead reveal reveal-delay-1">
+        <div class="dash-eyebrow">Learn Japanese the Silent Way</div>
+        <h1>Your <em>Japanese Journey</em> Dashboard</h1>
+        <p>Welcome back, traveler. Pick up where you left off — or begin something new.</p>
+    </header>
+
+    <!-- Personalized Welcome Section -->
+    <section class="dash-welcome reveal reveal-delay-2">
+        <div class="welcome-greeting">
+            <div class="welcome-time" id="timeGreeting">🌸 こんばんは (Good Evening)</div>
+            <div class="welcome-name">Konnichiwa, <span id="welcomeUsername">Guest</span>!</div>
+            <p class="welcome-sub">Your Japanese learning continues here. Track your streak, grow your mastery, and explore N5 & N4 content at your own pace.</p>
+            <div class="welcome-actions">
+                <button type="button" class="secondary-btn" onclick="if(window.saiKotoOnboarding) window.saiKotoOnboarding.open(1);" style="padding: 8px 16px; font-size: 13px;">
+                    <span>⛩️</span> Personalize Journey
+                </button>
+                <a href="practice.html" class="primary-btn" style="padding: 8px 18px; font-size: 13px; white-space: nowrap;">
+                    Start Practicing →
+                </a>
+            </div>
+        </div>
+
+        <!-- Identity Card (Washi Paper Panel) -->
+        <div class="identity-card reveal reveal-delay-3">
+            <div class="identity-avatar" id="welcomeAvatar">🦊</div>
+            <div class="identity-meta">
+                <div class="identity-name" id="welcomeName">Guest Traveler</div>
+                <div class="identity-rank" id="welcomeRank">Level 1 • Apprentice</div>
+            </div>
+            <div class="identity-actions">
+                <button type="button" class="secondary-btn" onclick="saiKotoAuth.openProfileModal();" style="padding: 7px 14px; font-size: 12px; color: var(--text-on-washi); border: 1px solid rgba(26,24,20,0.25); background: rgba(255,255,255,0.6);">
+                    View Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identity Strip: XP · Level · Streak -->
+    <section class="dash-identity-strip reveal reveal-delay-4">
+        <div class="identity-stat xp-stat">
+            <div class="stat-kicker">⭐ Experience Points</div>
+            <div class="stat-value" id="homeXP">0</div>
+            <div class="stat-cap">Level up with every lesson completed</div>
+        </div>
+        <div class="identity-stat level-stat">
+            <div class="stat-kicker">🏆 Traveler Level</div>
+            <div class="stat-value" id="homeLevel">1</div>
+            <div class="stat-cap">XP ÷ 100, rounded down + 1</div>
+        </div>
+        <div class="identity-stat streak-stat">
+            <div class="stat-kicker">🔥 Daily Streak</div>
+            <div class="stat-value" id="homeStreak">1</div>
+            <div class="stat-cap">Study daily to keep the flame alive</div>
+        </div>
+    </section>
+
+    <!-- JLPT N5 & N4 Learning Paths (Asymmetric) -->
+    <section class="dash-jlpt-paths reveal reveal-delay-1">
+        <div class="section-head">
+            <h2>JLPT Learning Paths</h2>
+            <a href="jlpt-study.html" class="section-ctrl">Open JLPT Study Hub →</a>
+        </div>
+        <div class="jlpt-grid">
+            <div class="jlpt-path n5">
+                <div class="jlpt-path-head">
+                    <span class="jlpt-badge">JLPT N5</span>
+                    <h3>Foundations</h3>
+                </div>
+                <p>Essential grammar, kana, kanji, and vocabulary to build your Japanese base.</p>
+                <div class="jlpt-meta">
+                    <span>8 Categories</span>
+                    <span>~718 Words</span>
+                </div>
+                <div class="jlpt-steps">
+                    <a href="hiragana.html" class="jlpt-step">
+                        <span class="step-num">01</span>
+                        <span class="step-title">Hiragana Script</span>
+                        <span class="step-arrow">→</span>
+                    </a>
+                    <a href="katakana.html" class="jlpt-step">
+                        <span class="step-num">02</span>
+                        <span class="step-title">Katakana Script</span>
+                        <span class="step-arrow">→</span>
+                    </a>
+                    <a href="kanji.html" class="jlpt-step">
+                        <span class="step-num">03</span>
+                        <span class="step-title">Kanji N5 Core</span>
+                        <span class="step-arrow">→</span>
+                    </a>
+                    <a href="vocabulary.html" class="jlpt-step">
+                        <span class="step-num">04</span>
+                        <span class="step-title">N5 Vocabulary</span>
+                        <span class="step-arrow">→</span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="jlpt-step">
+                        <span class="step-num">05</span>
+                        <span class="step-title">Grammar Blueprints</span>
+                        <span class="step-arrow">→</span>
+                    </a>
+                    <a href="practice.html" class="jlpt-step">
+                        <span class="step-num">06</span>
+                        <span class="step-title">Practice Tests</span>
+                        <span class="step-arrow">→</span>
+                    </a>
+                </div>
+                <div class="jlpt-cta">
+                    <a href="jlpt-study.html" class="primary-btn" style="padding: 8px 16px; font-size: 12.5px; width: 100%; text-align: center;">Begin N5 Path →</a>
+                </div>
+            </div>
+            <div class="jlpt-path n4">
+                <div class="jlpt-path-head">
+                    <span class="jlpt-badge">JLPT N4</span>
+                    <h3>Intermediate</h3>
+                </div>
+                <p>Expand grammar, kanji, and vocabulary toward conversational fluency.</p>
+                <div class="jlpt-meta">
+                    <span>Coming Soon</span>
+                    <span>N4 Bridge</span>
+                </div>
+                <div class="jlpt-steps">
+                    <div class="jlpt-step locked">
+                        <span class="step-num">01</span>
+                        <span class="step-title step-title locked">N4 Kanji</span>
+                        <span class="step-lock">🔒</span>
+                    </div>
+                    <div class="jlpt-step locked">
+                        <span class="step-num">02</span>
+                        <span class="step-title step-title locked">N4 Vocabulary</span>
+                        <span class="step-lock">🔒</span>
+                    </div>
+                    <div class="jlpt-step locked">
+                        <span class="step-num">03</span>
+                        <span class="step-title step-title locked">N4 Grammar</span>
+                        <span class="step-lock">🔒</span>
+                    </div>
+                    <div class="jlpt-step locked">
+                        <span class="step-num">04</span>
+                        <span class="step-title step-title locked">N4 Listening</span>
+                        <span class="step-lock">🔒</span>
+                    </div>
+                </div>
+                <div class="jlpt-cta">
+                    <button class="primary-btn" style="padding: 8px 16px; font-size: 12.5px; width: 100%; text-align: center; opacity: 0.65; cursor: not-allowed;">Unlocks after N5</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED VOCABULARY LAB CALLOUT (preserved) -->
+    <div class="featured-vocab-banner reveal reveal-delay-1">
+        <div>
+            <div style="color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 2px;">
+                ⭐ NEW STUDY EDITION
+            </div>
+            <h3 style="font-size: 22px; color: #fff; margin: 6px 0;">JLPT N5 Complete Vocabulary Lab</h3>
+            <p style="color: var(--text-muted); font-size: 13px; max-width: 600px;">
+                Comprehensive collection of 750 essential words with Kanji, Furigana, Romaji, English definitions, and native Japanese speech synthesis.
+            </p>
+        </div>
+        <a href="vocabulary.html" class="primary-btn" style="white-space: nowrap;">
+            Open Vocab Lab →
+        </a>
+    </div>
+
+    <!-- LAB GRID (preserved) -->
+    <div class="lab-grid reveal reveal-delay-2">
+        <!-- HIRAGANA -->
+        <a href="hiragana.html" class="lab-card">
+            <div>
+                <div class="lab-icon"><img src="assets/illustrations/hiragana-sakura.svg" alt="Hiragana" class="lab-icon-img"></div>
+                <div class="lab-tag">Script 01</div>
+                <div class="lab-title">Hiragana Lab</div>
+                <div class="lab-desc">
+                    Learn the 46 foundational cursive characters. Includes stroke order drawing pad, audio pronunciation, and Rescue Mode.
+                </div>
+            </div>
+            <div class="lab-footer">
+                <span>46 Characters • Audio Speech</span>
+                <span class="lab-arrow">→</span>
+            </div>
+        </a>
+
+        <!-- KATAKANA -->
+        <a href="katakana.html" class="lab-card">
+            <div>
+                <div class="lab-icon"><img src="assets/illustrations/katakana-crane.svg" alt="Katakana" class="lab-icon-img"></div>
+                <div class="lab-tag">Script 02</div>
+                <div class="lab-title">Katakana Lab</div>
+                <div class="lab-desc">
+                    Decode modern loanwords, names, and onomatopoeia with high-speed recognition challenges and signal boosts.
+                </div>
+            </div>
+            <div class="lab-footer">
+                <span>46 Characters • Rapid Hunt</span>
+                <span class="lab-arrow">→</span>
+            </div>
+        </a>
+
+        <!-- KANJI -->
+        <a href="kanji.html" class="lab-card">
+            <div>
+                <div class="lab-icon"><img src="assets/illustrations/kanji-torii.svg" alt="Kanji" class="lab-icon-img"></div>
+                <div class="lab-tag">Script 03</div>
+                <div class="lab-title">Kanji Lab</div>
+                <div class="lab-desc">
+                    Master essential N5 ideograms. Learn On/Kun readings, stroke counts, calligraphy brush practice, and flashcards.
+                </div>
+            </div>
+            <div class="lab-footer">
+                <span>N5 Core Set • Stroke Pad</span>
+                <span class="lab-arrow">→</span>
+            </div>
+        </a>
+
+        <!-- VOCABULARY -->
+        <a href="vocabulary.html" class="lab-card">
+            <div>
+                <div class="lab-icon"><img src="assets/illustrations/vocabulary-book.svg" alt="Vocabulary" class="lab-icon-img"></div>
+                <div class="lab-tag">Lexicon</div>
+                <div class="lab-title">Vocabulary Lab</div>
+                <div class="lab-desc">
+                    Search and study all 750 N5 words with category filters (Verbs, Adjectives, Counters), flashcards, and quizzes.
+                </div>
+            </div>
+            <div class="lab-footer">
+                <span>750 Words • Full Study Edition</span>
+                <span class="lab-arrow">→</span>
+            </div>
+        </a>
+
+        <!-- PRACTICE ARENA -->
+        <a href="practice.html" class="lab-card">
+            <div>
+                <div class="lab-icon"><img src="assets/illustrations/practice-katana.svg" alt="Practice" class="lab-icon-img"></div>
+                <div class="lab-tag">Assessment</div>
+                <div class="lab-title">Practice Arena</div>
+                <div class="lab-desc">
+                    Timed JLPT N5 simulation test. Test your combined Kana, Kanji, and Vocabulary readiness with real-time scoring.
+                </div>
+            </div>
+            <div class="lab-footer">
+                <span>Mock Exam • Timed Challenge</span>
+                <span class="lab-arrow">→</span>
+            </div>
+        </a>
+
+
+        <!-- TRAVELER PROFILE -->
+        <div class="lab-card" onclick="saiKotoAuth.openProfileModal()" style="cursor: pointer;">
+            <div>
+                <div class="lab-icon"><img src="assets/illustrations/traveler-lantern.svg" alt="Profile" class="lab-icon-img"></div>
+                <div class="lab-tag">Account & Progress</div>
+                <div class="lab-title">Traveler Profile</div>
+                <div class="lab-desc">
+                    Switch avatars (Ninja, Kitsune, Samurai, Sensei), review achievements, inspect learning mastery, and backup progress.
+                </div>
+            </div>
+            <div class="lab-footer">
+                <span>Multi-User • Custom Avatars</span>
+                <span class="lab-arrow">→</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXPLORE JAPAN INTERACTIVE MAP BANNER (preserved) -->
+    <section class="japan-journey-section reveal reveal-delay-3" style="padding: 35px; cursor: pointer;" onclick="window.location.href='explore.html'">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+            <div style="max-width: 680px;">
+                <div class="eyebrow">GEOGRAPHICAL MAP EXPLORER</div>
+                <h2 style="font-size: 30px; font-weight: 800; color: #fff; margin: 4px 0 10px;">
+                    🗾 Explore Japan: Interactive Map
+                </h2>
+                <p style="color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 15px;">
+                    Discover Japan through its places, food, culture and language. Tap any geographical marker on our interactive map—from Sapporo to Tokyo, Kyoto, Osaka, Hiroshima, and Okinawa—to explore iconic landmarks, regional delicacies, and local vocabulary.
+                </p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="map-filter-chip">🏔️ Sapporo</span>
+                    <span class="map-filter-chip">🏙️ Tokyo</span>
+                    <span class="map-filter-chip">⛩️ Kyoto</span>
+                    <span class="map-filter-chip">🍜 Osaka</span>
+                    <span class="map-filter-chip">🦌 Nara</span>
+                    <span class="map-filter-chip">🕊️ Hiroshima</span>
+                    <span class="map-filter-chip">🌊 Okinawa</span>
+                </div>
+            </div>
+            <div>
+                <a href="explore.html" class="primary-btn" style="padding: 16px 32px; font-size: 16px; white-space: nowrap;">
+                    Open Japan Map 🗾 →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAIKOTO REVIEWS & TESTIMONIALS SECTION (preserved) -->
+    <section class="saikoto-reviews-section reveal reveal-delay-4" id="reviewsSection">
+        <div class="reviews-container">
+
+            <!-- Section Header -->
+            <div class="reviews-header">
+                <div class="reviews-eyebrow">
+                    <span class="kanji-badge">みんなの声</span>
+                    <span>VOICES OF SAIKOTO</span>
+                </div>
+                <h2 class="reviews-main-title">Every Journey Has a Story.</h2>
+                <p class="reviews-subtitle">
+                    Discover what learners and Japanese language communities think about SaiKoto.
+                </p>
+                <div id="backendStatusIndicator" class="backend-status-indicator" title="Connection status">
+                    <span class="status-dot"></span> Checking cloud connection...
+                </div>
+            </div>
+
+            <!-- Subsection A: Learner Experiences -->
+            <div class="subsection-header-row">
+                <div class="subsection-title">
+                    <span class="title-icon">🌸</span>
+                    <span>Learner Experiences</span>
+                </div>
+                <button type="button" id="btnOpenReviewModal" class="btn-share-review" onclick="SaiKotoReviews.openModal()" aria-haspopup="dialog" aria-controls="reviewModal">
+                    <span>✍️ Share Your Experience</span>
+                </button>
+            </div>
+
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Rendered dynamically by assets/reviews.js (Authentic empty state until genuine approved submissions exist) -->
+            </div>
+
+            <!-- Subsection B: Academy Testimonials -->
+            <div class="academy-section">
+                <div class="academy-header-block">
+                    <h3 class="academy-subheading">
+                        <span>⛩️</span> Trusted Voices. Shared Experiences.
+                    </h3>
+                    <p class="academy-subheading-tagline">
+                        Accredited Japanese language institutions and academic partners collaborating with SaiKoto.
+                    </p>
+                </div>
+
+                <div class="academy-slots-grid" id="academySlotsGrid">
+                    <!-- Reserved slots managed by assets/reviews.js (Unpublished until institutional approval) -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore 🗾</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/saikoto.official19?lqvp=MXdzZWh5N244cmZwcA==" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+
+<!-- REVIEW SUBMISSION MODAL -->
+<div class="review-modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSubtitle">
+    <div class="review-modal-dialog">
+        <button type="button" class="modal-close-btn" onclick="SaiKotoReviews.closeModal()" aria-label="Close modal">✕</button>
+        
+        <div id="reviewFormFields">
+            <div class="modal-header-block">
+                <span class="modal-header-tag">声をとどける • SHARE YOUR VOICE</span>
+                <h3 class="modal-title" id="modalTitle">Share Your Journey</h3>
+                <p class="modal-subtitle" id="modalSubtitle">Inspire fellow travelers on their path to mastering Japanese. Honest feedback shapes the future of SaiKoto.</p>
+            <div id="modalSetupNotice" class="modal-setup-notice" style="display: none; background: rgba(229, 185, 90, 0.08); border: 1px solid rgba(229, 185, 90, 0.25); border-radius: 12px; padding: 10px 14px; font-size: 12.5px; color: #e5b95a; margin-bottom: 16px; line-height: 1.5;">
+                <span>ℹ️ <strong>Backend Setup Notice:</strong> Cloud submissions are currently in setup mode (Supabase not configured). Submissions will test validation locally.</span>
+            </div>
+
+            <div class="form-error-banner" id="formErrorBanner" role="alert">
+                <span>⚠️</span>
+                <span id="formErrorMessage">Please verify the form fields.</span>
+            </div>
+
+            <form id="reviewSubmissionForm" novalidate>
+                <!-- Display Name -->
+                <div class="form-group">
+                    <label class="form-label" for="reviewerDisplayName">
+                        Display Name <span class="required-star">*</span>
+                    </label>
+                    <input type="text" id="reviewerDisplayName" class="form-input" placeholder="e.g. Kenji T. or Sakura_Learner" maxlength="50" required autocomplete="nickname">
+                </div>
+
+                <!-- Star Rating -->
+                <div class="form-group">
+                    <label class="form-label">
+                        Rating <span class="required-star">*</span>
+                    </label>
+                    <div class="star-rating-selector" role="radiogroup" aria-label="Star rating from 1 to 5">
+                        <input type="radio" id="star5" name="starRating" value="5" aria-label="5 Stars">
+                        <label for="star5" title="5 stars - Outstanding">★</label>
+                        <input type="radio" id="star4" name="starRating" value="4" aria-label="4 Stars">
+                        <label for="star4" title="4 stars - Great">★</label>
+                        <input type="radio" id="star3" name="starRating" value="3" aria-label="3 Stars">
+                        <label for="star3" title="3 stars - Good">★</label>
+                        <input type="radio" id="star2" name="starRating" value="2" aria-label="2 Stars">
+                        <label for="star2" title="2 stars - Fair">★</label>
+                        <input type="radio" id="star1" name="starRating" value="1" aria-label="1 Star">
+                        <label for="star1" title="1 star - Needs Improvement">★</label>
+                    </div>
+                </div>
+
+                <!-- Written Review -->
+                <div class="form-group">
+                    <label class="form-label" for="reviewerFeedback">
+                        Written Feedback <span class="required-star">*</span>
+                    </label>
+                    <textarea id="reviewerFeedback" class="form-textarea" placeholder="How has SaiKoto helped your Japanese journey? Share your thoughts on tutorials, kana, kanji, or the silent method..." maxlength="1000" required></textarea>
+                    <div class="char-counter" id="reviewCharCount">0 / 1000</div>
+                </div>
+
+                <!-- Explicit Publication Consent -->
+                <div class="consent-group">
+                    <label class="consent-label" for="reviewerConsent">
+                        <input type="checkbox" id="reviewerConsent" class="consent-checkbox" required>
+                        <span>I consent to publish my review, rating, and display name publicly on the SaiKoto platform.</span>
+                    </label>
+                    <div class="privacy-notice">
+                        <span>🔒</span> No email addresses or personal contact information are collected or stored.
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="SaiKotoReviews.closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary-submit" id="btnSubmitReview">
+                        <span>Submit Review ➔</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success State -->
+        <div class="modal-success-state" id="reviewSuccessState">
+            <div class="success-seal-icon">⛩️</div>
+            <h4 class="success-title">Review Submitted Successfully!</h4>
+            <div class="submission-status-pill" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(229, 185, 90, 0.12); border: 1px solid rgba(229, 185, 90, 0.35); color: var(--gold); padding: 5px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.5px;">
+                <span>⏳</span> <span>Status: Awaiting Moderator Approval</span>
+            </div>
+            <p class="success-desc">
+                Thank you for sharing your experience! Your review has been saved with pending status and is currently awaiting approval. To preserve community authenticity and prevent spam, submissions appear publicly once approved by a moderator.
+            </p>
+            <button type="button" class="btn-primary-submit" onclick="SaiKotoReviews.closeModal()">
+                <span>Return to SaiKoto</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script src="assets/hero.js"></script>
+<script src="assets/onboarding.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/reviews.js"></script>
+<script>
+    // Time-based Japanese greeting
+    function setGreeting() {
+        const hour = new Date().getHours();
+        const el = document.getElementById('timeGreeting');
+        if (hour >= 5 && hour < 12) {
+            el.innerHTML = '🌸 おはようございます (Good Morning)';
+        } else if (hour >= 12 && hour < 18) {
+            el.innerHTML = '☀️ こんにちは (Good Afternoon)';
+        } else {
+            el.innerHTML = '🌙 こんばんは (Good Evening)';
+        }
+    }
+
+    function syncDashboardStats() {
+        if (!window.saiKotoAuth || !window.saiKotoAuth.currentUser) return;
+        const u = window.saiKotoAuth.currentUser;
+        const xp = u.xp || 0;
+        document.getElementById('homeStreak').textContent = u.dayStreak || 1;
+        document.getElementById('homeXP').textContent = xp;
+        document.getElementById('homeLevel').textContent = u.level || 1;
+
+        // Personalize welcome section
+        const nameEl = document.getElementById('welcomeUsername');
+        const nameBig = document.getElementById('welcomeName');
+        const rankEl = document.getElementById('welcomeRank');
+        const avatarEl = document.getElementById('welcomeAvatar');
+        if (nameEl) nameEl.textContent = u.username || 'Guest';
+        if (nameBig) nameBig.textContent = 'Konnichiwa, ' + (u.username || 'Guest') + '!';
+        if (rankEl) rankEl.textContent = 'Level ' + (u.level || 1) + ' • ' + (u.title || 'Apprentice');
+        if (avatarEl) avatarEl.textContent = u.avatarIcon || '🦊';
+    }
+
+    // ── Mastery progress from localStorage (preserved data structures) ──
+    // ── Achievement badge gallery from auth stats.badges ──
+    const BADGE_DEFINITIONS = {
+        first_step:   { icon: '🌱', title: 'First Step',   unlock: 'Created your traveler profile' },
+        streak_3:     { icon: '🔥', title: '3-Day Streak', unlock: 'Study 3 days in a row' },
+        streak_7:     { icon: '🔥', title: 'Week Warrior', unlock: 'Study 7 days in a row' },
+        hiragana:     { icon: '🌸', title: 'Hiragana',     unlock: 'Master all 46 Hiragana' },
+        katakana:     { icon: '⚡', title: 'Katakana',     unlock: 'Master all 46 Katakana' },
+        kanji_n5:     { icon: '🈳', title: 'Kanji N5',     unlock: 'Master N5 core kanji' },
+        vocab_n5:     { icon: '📚', title: 'N5 Lexicon',   unlock: 'Master N5 vocabulary' },
+        practice:     { icon: '⚔️', title: 'Exam Taker',   unlock: 'Complete a practice exam' },
+        sensei:       { icon: '🥋', title: "Sensei's Ear", unlock: 'Consult SaiKoto Sensei' }
+    };
+
+    function populateBadges() {
+        const gallery = document.getElementById('badgesGallery');
+        if (!gallery) return;
+        const userBadges = window.saiKotoAuth && window.saiKotoAuth.currentUser
+            ? (window.saiKotoAuth.currentUser.stats && window.saiKotoAuth.currentUser.stats.badges || [])
+            : [];
+        gallery.innerHTML = '';
+        Object.entries(BADGE_DEFINITIONS).forEach(([id, def]) => {
+            const earned = userBadges.includes(id);
+            const card = document.createElement('a');
+            card.href = '#';
+            card.className = 'badge-card reveal' + (earned ? '' : ' locked');
+            card.innerHTML =
+                '<div class="badge-icon">' + def.icon + '</div>' +
+                '<div class="badge-title">' + def.title + '</div>' +
+                '<div class="badge-unlock">' + def.unlock + '</div>';
+            if (!earned) card.style.pointerEvents = 'none';
+            gallery.appendChild(card);
+        });
+    }
+
+    // ── Scroll reveal animations ──
+    function initScrollReveal() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setGreeting();
+        setTimeout(syncDashboardStats, 100);
+        setTimeout(populateBadges, 150);
+        initScrollReveal();
+        // Tasteful guest upgrade prompt (non-repetitive, max 2 per session)
+        setTimeout(() => {
+            if (window.saiKotoAuth) window.saiKotoAuth.showGuestPrompt();
+        }, 1200);
+    });
+</script>
+
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

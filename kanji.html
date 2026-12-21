@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanji Lab 🈳 | SaiKoto</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/brush_pad.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <style>
+        /* ── JLPT LEVEL TABS ─────────────────────────────────── */
+        .jlpt-tab-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            background: rgba(14, 12, 20, 0.7);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 8px;
+        }
+
+        .jlpt-tab {
+            flex: 1;
+            min-width: 60px;
+            padding: 10px 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .jlpt-tab:hover {
+            border-color: rgba(255, 107, 157, 0.4);
+            color: #fff;
+            background: rgba(255, 107, 157, 0.07);
+        }
+
+        .jlpt-tab.active {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.22), rgba(229, 185, 90, 0.12));
+            border-color: var(--sakura-pink);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(255, 107, 157, 0.2);
+        }
+
+        .jlpt-tab .tab-count {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .jlpt-tab.locked {
+            opacity: 0.55;
+        }
+
+        .jlpt-tab.locked:hover {
+            border-color: rgba(229, 185, 90, 0.35);
+            color: var(--gold-light);
+            background: rgba(229, 185, 90, 0.06);
+        }
+
+        /* ── KANJI CARD (STUDY) ──────────────────────────────── */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 20px;
+        }
+
+        .kanji-card { text-align: center; }
+
+        .kanji-character-wrap {
+            position: relative;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .kanji-character {
+            font-size: 150px;
+            line-height: 1;
+            color: var(--sakura-pink);
+            text-shadow: 0 0 45px rgba(255, 91, 145, 0.35);
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+
+        .kanji-character:hover { transform: scale(1.05); }
+
+        .kanji-audio-btn {
+            position: absolute;
+            top: 10px;
+            right: -45px;
+            background: rgba(255, 107, 157, 0.15);
+            border: 1px solid var(--sakura-pink);
+            color: var(--sakura-pink);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .kanji-audio-btn:hover {
+            background: var(--sakura-pink);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .meaning {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .readings {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .reading-label {
+            color: var(--sakura-pink);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-right: 6px;
+            background: rgba(255, 107, 157, 0.12);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .info {
+            background: #0d0c13;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* ── DAILY 5 ─────────────────────────────────────────── */
+        .daily {
+            background: linear-gradient(145deg, rgba(53, 24, 39, 0.8), rgba(26, 16, 24, 0.8));
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .daily-label {
+            color: var(--sakura-pink);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .daily-progress {
+            height: 8px;
+            background: #251c24;
+            border-radius: 20px;
+            margin: 16px 0 8px;
+            overflow: hidden;
+        }
+
+        .daily-fill {
+            height: 100%;
+            background: var(--sakura-pink);
+            transition: 0.3s;
+        }
+
+        /* ── COLLECTION GRID ─────────────────────────────────── */
+        .collection {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* ── COLLECTION SCROLLBAR ────────────────────────────── */
+        .collection::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .collection::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+        }
+
+        .collection::-webkit-scrollbar-thumb {
+            background: #f48acb;
+            border-radius: 6px;
+        }
+
+        .collection::-webkit-scrollbar-thumb:hover {
+            background: #d45fa9;
+        }
+
+        .collection::-webkit-scrollbar-thumb:active {
+            background: #c45aa8;
+        }
+
+        /* Firefox scrollbar styling */
+        .collection {
+            scrollbar-width: thin;
+            scrollbar-color: #f48acb rgba(255, 255, 255, 0.03);
+        }
+
+        .collection-kanji {
+            aspect-ratio: 1;
+            background: rgba(18, 16, 24, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #eee;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .collection-kanji:hover {
+            border-color: var(--sakura-pink);
+            color: var(--sakura-pink);
+            transform: translateY(-2px);
+        }
+
+        .collection-kanji.mastered {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(229, 185, 90, 0.1);
+        }
+
+        /* ── QUIZ ────────────────────────────────────────────── */
+        .quiz {
+            margin-top: 25px;
+            display: none;
+            text-align: center;
+        }
+
+        .quiz-kanji {
+            font-size: 80px;
+            color: var(--sakura-pink);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            background: rgba(17, 16, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--sakura-pink);
+            background: rgba(45, 22, 34, 0.6);
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            min-height: 24px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* ── STROKE BRUSH PAD ────────────────────────────────── */
+        .drawing-area {
+            display: none;
+            background: #0c0b12;
+            border: 1px dashed rgba(255, 107, 157, 0.25);
+            border-radius: 14px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .drawing-canvas {
+            background: #06050a;
+            border-radius: 10px;
+            cursor: crosshair;
+        }
+
+        /* ── COLLECTION PANEL TITLE ──────────────────────────── */
+        .collection-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        /* ── COMING SOON MODAL ───────────────────────────────── */
+        .cs-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 3, 8, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            pointer-events: none;
+        }
+
+        .cs-backdrop.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .cs-modal {
+            background: linear-gradient(145deg, rgba(26, 20, 36, 0.98), rgba(14, 11, 20, 0.99));
+            border: 1px solid rgba(229, 185, 90, 0.3);
+            border-radius: 22px;
+            padding: 40px 36px 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 40px rgba(229, 185, 90, 0.08);
+            transform: scale(0.88) translateY(12px);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.28s ease;
+        }
+
+        .cs-backdrop.open .cs-modal {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .cs-emoji {
+            font-size: 52px;
+            margin-bottom: 14px;
+            line-height: 1;
+        }
+
+        .cs-level-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(229, 185, 90, 0.15), rgba(255, 107, 157, 0.1));
+            border: 1px solid rgba(229, 185, 90, 0.4);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .cs-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .cs-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 28px;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cs-close-btn {
+            background: linear-gradient(135deg, var(--sakura-pink), #c93f78);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 12px 36px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.35);
+        }
+
+        .cs-close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 107, 157, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .cs-close-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ──────────────────────────────────────── */
+        @media (max-width: 850px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+            .jlpt-tab { padding: 8px 10px; font-size: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .jlpt-tab-bar { gap: 6px; padding: 6px; }
+            .jlpt-tab .tab-count { display: none; }
+            .cs-modal { padding: 30px 22px 26px; }
+            .cs-title { font-size: 22px; }
+        }
+    
+        /* ── VOCABULARY & COMBINATIONS EXTENSIONS ─────────────── */
+        .kanji-vocab-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: left;
+        }
+
+        .vocab-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vocab-section-eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--sakura-pink);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .vocab-section-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .vocab-count-badge {
+            background: rgba(229, 185, 90, 0.12);
+            border: 1px solid rgba(229, 185, 90, 0.35);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .vocab-section-sub {
+            color: var(--text-muted);
+            font-size: 12.5px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .kanji-vocab-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .vocab-card {
+            background: rgba(14, 12, 19, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 16px 18px;
+            transition: all 0.22s ease;
+            position: relative;
+        }
+
+        .vocab-card:hover {
+            border-color: rgba(255, 107, 157, 0.4);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .vocab-card.is-learned {
+            border-color: rgba(229, 185, 90, 0.4);
+            background: linear-gradient(150deg, rgba(22, 18, 28, 0.95), rgba(18, 15, 20, 0.95));
+        }
+
+        .vocab-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .vocab-word-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .vocab-word-ruby {
+            font-size: 12px;
+            color: var(--sakura-pink);
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .vocab-word-main {
+            font-size: 26px;
+            font-weight: 800;
+            color: #FAF7F2;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .vocab-word-romaji {
+            font-size: 11px;
+            color: #9595a6;
+            margin-top: 1px;
+        }
+
+        .vocab-card-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vocab-jlpt-badge {
+            background: rgba(217, 74, 56, 0.15);
+            border: 1px solid rgba(217, 74, 56, 0.4);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .vocab-audio-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--sakura-pink);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .vocab-audio-btn:hover {
+            background: var(--sakura-pink);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .vocab-learn-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #b5b5c6;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .vocab-learn-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .vocab-learn-btn.learned {
+            background: rgba(229, 185, 90, 0.16);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .vocab-meaning-line {
+            font-size: 13.5px;
+            color: #ddd;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .vocab-meaning-label {
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .vocab-meaning-text {
+            color: #FAF7F2;
+            font-weight: 600;
+        }
+
+        .vocab-components-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .vocab-components-label {
+            font-size: 11px;
+            color: #9595a6;
+            font-weight: 600;
+        }
+
+        .vocab-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .kanji-component-pill {
+            background: rgba(229, 185, 90, 0.08);
+            border: 1px solid rgba(229, 185, 90, 0.25);
+            color: var(--gold-light);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .kanji-component-pill:hover,
+        .kanji-component-pill.active {
+            background: var(--gold);
+            color: #121018;
+            transform: scale(1.06);
+        }
+
+        .vocab-sentence-box {
+            background: rgba(8, 7, 12, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 3px solid var(--sakura-pink);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 8px;
+        }
+
+        .vocab-sentence-ja {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FAF7F2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .vocab-sentence-audio {
+            background: transparent;
+            border: none;
+            color: var(--sakura-pink);
+            font-size: 13px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s, transform 0.2s;
+            padding: 2px 4px;
+        }
+
+        .vocab-sentence-audio:hover {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        .vocab-sentence-reading {
+            font-size: 11.5px;
+            color: var(--sakura-pale);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        .vocab-sentence-en {
+            font-size: 12px;
+            color: #9595a6;
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        .vocab-empty-card {
+            text-align: center;
+            padding: 28px 18px;
+            background: rgba(18, 16, 24, 0.6);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        /* ── COMBINATIONS VIEW ───────────────────────────────── */
+        .combo-panel {
+            margin-top: 10px;
+        }
+
+        .combination-explorer-layout .combo-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .combination-explorer-layout .combo-header-text h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #FAF7F2;
+            margin: 4px 0 6px;
+        }
+
+        .combination-explorer-layout .combo-header-text p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            max-width: 640px;
+            line-height: 1.6;
+        }
+
+        .combination-explorer-layout .combo-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .combination-explorer-layout .combo-search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .combination-explorer-layout .combo-search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            color: #9595a6;
+        }
+
+        .combination-explorer-layout .combo-search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            background: rgba(14, 12, 20, 0.9);
+            border: 1px solid rgba(229, 185, 90, 0.25);
+            border-radius: 12px;
+            color: #FAF7F2;
+            font-size: 13.5px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .combination-explorer-layout .combo-search-box input:focus {
+            border-color: var(--sakura-pink);
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.25);
+        }
+
+        .combination-explorer-layout .combo-categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+        }
+
+        .combination-explorer-layout .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
+        }
+
+        .combination-explorer-layout .combo-card {
+            background: linear-gradient(165deg, rgba(20, 17, 28, 0.95), rgba(12, 10, 18, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.22s ease;
+        }
+
+        .combination-explorer-layout .combo-card:hover {
+            border-color: rgba(229, 185, 90, 0.45);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .combination-explorer-layout .combo-card.is-learned {
+            border-color: rgba(229, 185, 90, 0.5);
+            background: linear-gradient(165deg, rgba(28, 22, 34, 0.95), rgba(16, 12, 22, 0.95));
+        }
+
+        .combination-explorer-layout .combo-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .combination-explorer-layout .combo-word-display {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .combination-explorer-layout .combo-word-furigana {
+            font-size: 13px;
+            color: var(--sakura-pink);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .combination-explorer-layout .combo-word-kanji {
+            font-size: 30px;
+            font-weight: 800;
+            color: #FAF7F2;
+            margin: 0;
+            letter-spacing: 1.5px;
+            line-height: 1.15;
+        }
+
+        .combination-explorer-layout .combo-word-romaji {
+            font-size: 11.5px;
+            color: #9595a6;
+            margin-top: 2px;
+        }
+
+        .combination-explorer-layout .combo-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .combination-explorer-layout .combo-meaning-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 10px;
+        }
+
+        .combination-explorer-layout .combo-meaning-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .combination-explorer-layout .combo-category-tag {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--gold-light);
+            border: 1px solid rgba(229, 185, 90, 0.25);
+            white-space: nowrap;
+        }
+
+        .combination-explorer-layout .combo-breakdown-section {
+            margin-bottom: 12px;
+        }
+
+        .combination-explorer-layout .combo-breakdown-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9595a6;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .combination-explorer-layout .combo-breakdown-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .combination-explorer-layout .combo-component-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(229, 185, 90, 0.25);
+            border-radius: 10px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .combination-explorer-layout .combo-component-btn:hover {
+            background: rgba(229, 185, 90, 0.15);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .combination-explorer-layout .comp-kanji {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .combination-explorer-layout .comp-details {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .combination-explorer-layout .comp-meaning {
+            font-size: 11px;
+            color: #FAF7F2;
+            font-weight: 600;
+        }
+
+        .combination-explorer-layout .comp-reading {
+            font-size: 9.5px;
+            color: var(--sakura-pale);
+        }
+
+        .combination-explorer-layout .combo-linguistic-note {
+            background: rgba(217, 74, 56, 0.08);
+            border: 1px solid rgba(217, 74, 56, 0.25);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+
+        .combination-explorer-layout .note-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .combination-explorer-layout .note-icon {
+            font-size: 13px;
+        }
+
+        .combination-explorer-layout .note-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ff917e;
+        }
+
+        .combination-explorer-layout .note-body {
+            font-size: 12px;
+            color: #d8d4df;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .combination-explorer-layout .combo-empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 20px;
+            background: rgba(18, 16, 24, 0.6);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        /* ── VOCABULARY PRACTICE QUIZ ────────────────────────── */
+        .vocab-quiz-panel {
+            margin-top: 10px;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .vquiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vquiz-stats-badge {
+            display: flex;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--gold-light);
+            background: rgba(229, 185, 90, 0.1);
+            border: 1px solid rgba(229, 185, 90, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .vquiz-progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .vquiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sakura-pink), var(--gold));
+            transition: width 0.3s ease;
+        }
+
+        .vquiz-card {
+            background: rgba(12, 10, 18, 0.95);
+            border: 1px solid rgba(255, 107, 157, 0.25);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .vquiz-type-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(229, 185, 90, 0.1);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .quiz-prompt-main {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .quiz-prompt-sub {
+            font-size: 14px;
+            color: var(--sakura-pale);
+            font-weight: 500;
+        }
+
+        .quiz-prompt-sentence {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FAF7F2;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .vquiz-audio-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--sakura-pink);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .vquiz-audio-btn:hover {
+            background: var(--sakura-pink);
+            color: #fff;
+        }
+
+        .vquiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-option.correct {
+            background: rgba(94, 229, 158, 0.2) !important;
+            border-color: var(--success) !important;
+            color: #fff !important;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(255, 111, 138, 0.2) !important;
+            border-color: var(--danger) !important;
+            color: #fff !important;
+        }
+
+        .fb-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .fb-body {
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .fb-sentence {
+            margin-top: 6px;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .vquiz-summary-card {
+            background: rgba(14, 12, 20, 0.98);
+            border: 1px solid rgba(229, 185, 90, 0.35);
+            border-radius: 20px;
+            padding: 40px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .vquiz-summary-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .summary-metric {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 10px;
+        }
+
+        .metric-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .metric-lbl {
+            font-size: 11px;
+            color: #9595a6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── RESPONSIVE TWEAKS ───────────────────────────────── */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+
+            .right-panel {
+                order: 2;
+            }
+
+            .kanji-card-panel,
+            #kanjiCardPanel {
+                order: 1;
+            }
+
+            .collection {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                max-height: 300px;
+            }
+
+            .collection-kanji {
+                font-size: 22px;
+            }
+
+            .combination-explorer-layout .combo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vquiz-options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vquiz-summary-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .combination-explorer-layout .combo-breakdown-grid {
+                flex-direction: column;
+            }
+
+            .combination-explorer-layout .combo-categories {
+                overflow-x: auto;
+                white-space: nowrap;
+                padding-bottom: 16px;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(255, 107, 157, 0.3) transparent;
+            }
+
+            .combination-explorer-layout .combo-categories::-webkit-scrollbar {
+                height: 5px;
+            }
+
+            .combination-explorer-layout .combo-categories::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .combination-explorer-layout .combo-categories::-webkit-scrollbar-thumb {
+                background: rgba(255, 107, 157, 0.3);
+                border-radius: 3px;
+            }
+
+            .combination-explorer-layout .combo-search-box {
+                min-width: unset;
+                max-width: 100%;
+            }
+
+            .combination-explorer-layout .combo-search-box input {
+                font-size: 13px;
+                padding: 10px 14px 10px 36px;
+            }
+
+            .combination-explorer-layout .combo-search-icon {
+                font-size: 13px;
+                left: 12px;
+            }
+
+            .combination-explorer-layout .combo-header h2 {
+                font-size: 22px;
+            }
+
+            .combination-explorer-layout .combo-word-kanji {
+                font-size: 24px;
+            }
+
+            .main-grid {
+                max-width: 100%;
+                padding: 0 8px;
+                box-sizing: border-box;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            body {
+                overflow-x: hidden;
+            }
+
+            html {
+                overflow-x: hidden;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .collection {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .combination-explorer-layout .combo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html" class="active">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+        <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+</nav>
+
+<!-- PAGE -->
+<main class="page">
+    <header class="page-header">
+        <div class="eyebrow">LEARN / KANJI / FOUNDATION</div>
+        <h1>Kanji Lab <img src="assets/illustrations/kanji-torii.svg" alt="Kanji" class="page-icon-img"></h1>
+        <p>Master essential JLPT ideograms, stroke mechanics, and On/Kun readings under the sakura.</p>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="streak">0</div>
+            <div class="stat-label">Study Streak</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value" id="xp">0</div>
+            <div class="stat-label">Kanji XP</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <div class="stat-value" id="learned">0</div>
+            <div class="stat-label">Learned Characters</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-value" id="mastery">0%</div>
+            <div class="stat-label" id="masteryLabel">N5 Mastery</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🔖</div>
+            <div class="stat-value" id="statVocabLearned">0</div>
+            <div class="stat-label">Learned Words</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value" id="statVocabAccuracy">100%</div>
+            <div class="stat-label">Quiz Accuracy</div>
+        </div>
+    </section>
+
+    <!-- JLPT LEVEL TABS -->
+    <div class="jlpt-tab-bar" id="jlptTabBar">
+        <button class="jlpt-tab active" id="tab-N5" onclick="switchLevel('N5')">
+            N5
+            <span class="tab-count">115 Kanji</span>
+        </button>
+        <button class="jlpt-tab" id="tab-N4" onclick="switchLevel('N4')">
+            N4
+            <span class="tab-count">175 Kanji</span>
+        </button>
+        <button class="jlpt-tab locked" id="tab-N3" onclick="openComingSoon('N3')">
+            N3
+            <span class="tab-count">Coming Soon</span>
+        </button>
+        <button class="jlpt-tab locked" id="tab-N2" onclick="openComingSoon('N2')">
+            N2
+            <span class="tab-count">Coming Soon</span>
+        </button>
+        <button class="jlpt-tab locked" id="tab-N1" onclick="openComingSoon('N1')">
+            N1
+            <span class="tab-count">Coming Soon</span>
+        </button>
+    </div>
+
+    <!-- MODES & FILTER -->
+    <div class="mode-bar">
+        <button class="mode-btn active" id="btnStudyView" onclick="switchKanjiMode('study')">
+            📖 Kanji & Words
+        </button>
+        <button class="mode-btn" id="btnComboView" onclick="switchKanjiMode('combinations')">
+            🧩 Combination Explorer
+        </button>
+        <button class="mode-btn" id="btnVocabQuizView" onclick="switchKanjiMode('vocab-quiz')">
+            📝 Vocab Quiz
+        </button>
+        <button class="mode-btn" id="btnQuizView" onclick="switchKanjiMode('quiz')">
+            🧠 Kanji Meaning Quiz
+        </button>
+    </div>
+
+    <!-- MAIN GRID -->
+    <section class="main-grid">
+        <!-- STUDY CARD -->
+        <div class="panel kanji-card" id="kanjiCardPanel">
+            <div class="panel-title" style="justify-content: center;">Today's Character</div>
+            <div class="panel-subtitle">Study the character, readings, stroke count, and meaning.</div>
+
+            <div class="kanji-character-wrap">
+                <div class="kanji-character" id="kanjiCharacter" onclick="playKanjiAudio()" title="Click to hear speech">日</div>
+                <button class="kanji-audio-btn" onclick="playKanjiAudio()" title="Pronounce Kanji">🔊</button>
+            </div>
+
+            <div class="meaning" id="kanjiMeaning">Day • Sun</div>
+
+            <div class="readings" id="kanjiReadings">
+                <div><span class="reading-label">ON</span> ニチ / ジツ</div>
+                <div><span class="reading-label">KUN</span> ひ / か</div>
+            </div>
+
+            <!-- INFO -->
+            <div class="info-grid">
+                <div class="info">
+                    <div class="info-label">JLPT LEVEL</div>
+                    <div class="info-value" id="kanjiLevel">N5</div>
+                </div>
+                <div class="info">
+                    <div class="info-label">STROKES</div>
+                    <div class="info-value" id="kanjiStrokes">4</div>
+                </div>
+                <div class="info">
+                    <div class="info-label">MASTERY</div>
+                    <div class="info-value" id="kanjiMastery">0%</div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="actions">
+                <button class="primary-btn" onclick="markLearned()">✓ I Know This</button>
+                <button class="secondary-btn" onclick="randomKanji()">🎲 Next Kanji</button>
+                <button class="secondary-btn" onclick="playKanjiAudio()">🔊 Listen</button>
+                <button class="secondary-btn" id="btnDrawView" onclick="toggleKanjiCanvas()">✍️ Stroke Brush Pad</button>
+            </div>
+
+            <!-- DRAWING CANVAS -->
+            <div class="drawing-area" id="drawingArea">
+                <div style="font-size: 11px; color: var(--gold-light); margin-bottom: 12px; font-weight: 700; letter-spacing: 1px;">
+                    CALLIGRAPHY STROKE TRACE & RECOGNITION
+                </div>
+                <div id="kanjiBrushPadContainer"></div>
+            </div>
+
+            <!-- RELATED VOCABULARY SECTION -->
+            <div class="kanji-vocab-section" id="kanjiVocabSection">
+                <div class="vocab-section-header">
+                    <div class="vocab-section-title-wrap">
+                        <span class="vocab-section-eyebrow">VOCABULARY & COMBINATIONS</span>
+                        <h3 class="vocab-section-title">
+                            🌸 Words with <span id="kanjiVocabSymbol" style="color:var(--sakura-pink);">「日」</span>
+                        </h3>
+                    </div>
+                    <span class="vocab-count-badge" id="kanjiVocabCount">0 Words</span>
+                </div>
+                <p class="vocab-section-sub">
+                    Natural JLPT N5 words containing this character, authentic example sentences, and audio pronunciations.
+                </p>
+                <div class="kanji-vocab-container" id="kanjiVocabContainer">
+                    <!-- Populated dynamically via SaiKanjiVocabLab.renderRelatedVocab -->
+                </div>
+            </div>
+        </div>
+        <!-- RIGHT SIDE: DAILY 5 & COLLECTION -->
+        <div class="right-panel">
+            <!-- DAILY 5 -->
+            <div class="daily">
+                <div class="daily-label">DAILY 5</div>
+                <h3 style="color:#fff; margin:8px 0;">🌸 Five Kanji Today</h3>
+                <p style="color:var(--text-muted); font-size:12px; line-height:1.6;">
+                    Learn five characters every day to steadily unlock JLPT proficiency.
+                </p>
+                <div class="daily-progress">
+                    <div class="daily-fill" id="dailyFill" style="width:0%"></div>
+                </div>
+                <div class="daily-count" id="dailyCount" style="color:var(--text-muted); font-size:11px;">
+                    0 / 5 completed
+                </div>
+            </div>
+
+            <!-- COLLECTION -->
+            <div class="panel">
+                <div class="collection-title-row">
+                    <div>
+                        <div class="panel-title" id="collectionTitle">N5 Kanji Collection</div>
+                        <div class="panel-subtitle">Click any character to inspect details.</div>
+                    </div>
+                </div>
+                <div class="collection" id="collection"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <div class="panel quiz" id="quizPanel" style="display:none;">
+        <div class="panel-title" style="justify-content: center;">🧠 Kanji Meaning Quiz</div>
+        <div class="panel-subtitle">Choose the correct English definition for the character below.</div>
+
+        <div class="quiz-kanji" id="quizKanji">日</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+
+    <!-- COMBINATION EXPLORER PANEL -->
+    <div class="panel combo-panel" id="comboPanel" style="display:none;">
+        <div class="combination-explorer-layout">
+            <div class="combo-header">
+            <div class="combo-header-text">
+                <div class="eyebrow" style="margin-bottom:6px;">COMPOUNDS & JUKUGO EXPLORER</div>
+                <h2>🧩 Multi-Kanji Combinations (熟語)</h2>
+                <p>Explore real Japanese words composed of two or more kanji. Inspect component character contributions, readings, linguistic notes, and usage in natural sentences.</p>
+            </div>
+            <div class="combo-header-stat">
+                <span class="combo-count-badge" id="comboCountBadge">0 Compounds</span>
+            </div>
+        </div>
+
+        <!-- Toolbar: Search & Category Chips -->
+        <div class="combo-toolbar">
+            <div class="combo-search-box">
+                <span class="combo-search-icon">🔍</span>
+                <input type="text" id="comboSearchInput" placeholder="Search combinations by kanji, reading, or English meaning..." oninput="SaiKanjiVocabLab.setComboSearch(this.value)" autocomplete="off">
+            </div>
+            <div class="combo-categories" id="comboCategoryFilters">
+                <!-- Filter chips rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- Compounds Grid -->
+        <div class="combo-grid" id="comboGrid">
+            <!-- Rendered dynamically -->
+        </div>
+        </div>
+    </div>
+
+    <!-- VOCABULARY PRACTICE QUIZ -->
+    <div class="panel vocab-quiz-panel" id="vocabQuizPanel" style="display:none;">
+        <div id="vocabQuizActive">
+            <div class="vquiz-header">
+                <div>
+                    <div class="eyebrow" style="margin-bottom:4px;">VOCABULARY DRILL</div>
+                    <h2 style="color:#FAF7F2; margin:0;">📝 Kanji Vocabulary Practice</h2>
+                </div>
+                <div class="vquiz-stats-badge">
+                    <span id="vocabQuizCountText">Question 1 of 10</span>
+                    <span id="vocabQuizScoreText">Score: 0</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="vquiz-progress-bar">
+                <div class="vquiz-progress-fill" id="vocabQuizProgressFill" style="width:0%;"></div>
+            </div>
+
+            <!-- Question Prompt Card -->
+            <div class="vquiz-card">
+                <div class="vquiz-type-badge" id="vocabQuizTypeBadge">🇯🇵 Word ➔ English Meaning</div>
+                <div class="vquiz-prompt-wrap" id="vocabQuizPrompt">
+                    <!-- Dynamic prompt -->
+                </div>
+                <button class="vquiz-audio-btn" id="vocabQuizAudioBtn" title="Listen to Japanese pronunciation">
+                    🔊 Listen
+                </button>
+            </div>
+
+            <!-- 4 Option Buttons -->
+            <div class="vquiz-options-grid" id="vocabQuizOptions">
+                <!-- Dynamic 4 options -->
+            </div>
+
+            <!-- Feedback & Next Button -->
+            <div class="quiz-feedback" id="vocabQuizFeedback"></div>
+            <div style="text-align:center; margin-top:20px;">
+                <button class="primary-btn" id="vocabQuizNextBtn" style="display:none; padding:12px 32px;" onclick="SaiKanjiVocabLab.nextQuizQuestion()">
+                    Next Question ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Summary Card (End of Round) -->
+        <div class="vquiz-summary-card" id="vocabQuizSummary" style="display:none;">
+            <div style="font-size:48px; margin-bottom:12px;">🎉</div>
+            <h2 style="color:#FAF7F2; margin-bottom:6px;">Quiz Round Complete!</h2>
+            <p id="vocabSummaryMessage" style="color:var(--text-muted); font-size:14px; max-width:480px; margin:0 auto 20px;"></p>
+
+            <div class="vquiz-summary-metrics">
+                <div class="summary-metric">
+                    <div class="metric-val" id="vocabSummaryScore">0 / 10</div>
+                    <div class="metric-lbl">Correct Answers</div>
+                </div>
+                <div class="summary-metric">
+                    <div class="metric-val" id="vocabSummaryPercent" style="color:var(--success);">0%</div>
+                    <div class="metric-lbl">Accuracy</div>
+                </div>
+                <div class="summary-metric">
+                    <div class="metric-val" id="vocabSummaryXP" style="color:var(--gold);">+0 XP</div>
+                    <div class="metric-lbl">Experience Gained</div>
+                </div>
+            </div>
+
+            <div style="margin-top:25px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                <button class="primary-btn" onclick="SaiKanjiVocabLab.startVocabQuiz()">
+                    🔄 Practice Again
+                </button>
+                <button class="secondary-btn" onclick="switchKanjiMode('combinations')">
+                    🧩 Explore Combinations
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore Japan</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+<!-- COMING SOON MODAL -->
+<div class="cs-backdrop" id="csBackdrop" onclick="handleBackdropClick(event)">
+    <div class="cs-modal" id="csModal" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+        <div class="cs-emoji">🔒</div>
+        <div class="cs-level-badge" id="csLevelBadge">N3</div>
+        <div class="cs-title" id="csTitle">N3 Coming Soon</div>
+        <p class="cs-subtitle" id="csSubtitle">
+            We're preparing the Kanji for this level. Stay tuned — it's coming soon!
+        </p>
+        <button class="cs-close-btn" onclick="closeComingSoon()">Close</button>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/handwriting_recognizer.js"></script>
+<script src="assets/brush_pad.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script src="assets/kanji_vocab_data.js"></script>
+<script src="assets/kanji_vocab_lab.js"></script>
+<script>
+/* ================================================================
+   KANJI DATABASE — Organised by JLPT Level
+   N5: 115 kanji  |  N4: 175 kanji  |  N3/N2/N1: Coming Soon
+   ================================================================ */
+
+const KANJI_DB = {
+
+    N5: [
+        // Numbers & Counters
+        { kanji:"一", meaning:"One", onyomi:"イチ / イツ", kunyomi:"ひと", strokes:1 },
+        { kanji:"二", meaning:"Two", onyomi:"ニ", kunyomi:"ふた", strokes:2 },
+        { kanji:"三", meaning:"Three", onyomi:"サン", kunyomi:"み", strokes:3 },
+        { kanji:"四", meaning:"Four", onyomi:"シ", kunyomi:"よ / よっ", strokes:5 },
+        { kanji:"五", meaning:"Five", onyomi:"ゴ", kunyomi:"いつ", strokes:4 },
+        { kanji:"六", meaning:"Six", onyomi:"ロク", kunyomi:"む", strokes:4 },
+        { kanji:"七", meaning:"Seven", onyomi:"シチ", kunyomi:"なな", strokes:2 },
+        { kanji:"八", meaning:"Eight", onyomi:"ハチ", kunyomi:"や", strokes:2 },
+        { kanji:"九", meaning:"Nine", onyomi:"キュウ / ク", kunyomi:"ここの", strokes:2 },
+        { kanji:"十", meaning:"Ten", onyomi:"ジュウ", kunyomi:"とお", strokes:2 },
+        { kanji:"百", meaning:"Hundred", onyomi:"ヒャク", kunyomi:"—", strokes:6 },
+        { kanji:"千", meaning:"Thousand", onyomi:"セン", kunyomi:"ち", strokes:3 },
+        { kanji:"万", meaning:"Ten Thousand", onyomi:"マン / バン", kunyomi:"—", strokes:3 },
+        { kanji:"円", meaning:"Yen • Circle", onyomi:"エン", kunyomi:"まる", strokes:4 },
+        // People & Family
+        { kanji:"人", meaning:"Person", onyomi:"ジン / ニン", kunyomi:"ひと", strokes:2 },
+        { kanji:"男", meaning:"Man • Male", onyomi:"ダン / ナン", kunyomi:"おとこ", strokes:7 },
+        { kanji:"女", meaning:"Woman • Female", onyomi:"ジョ / ニョ", kunyomi:"おんな", strokes:3 },
+        { kanji:"子", meaning:"Child", onyomi:"シ / ス", kunyomi:"こ", strokes:3 },
+        { kanji:"父", meaning:"Father", onyomi:"フ", kunyomi:"ちち", strokes:4 },
+        { kanji:"母", meaning:"Mother", onyomi:"ボ", kunyomi:"はは", strokes:5 },
+        { kanji:"友", meaning:"Friend", onyomi:"ユウ", kunyomi:"とも", strokes:4 },
+        // School & Language
+        { kanji:"先", meaning:"Previous • Ahead", onyomi:"セン", kunyomi:"さき", strokes:6 },
+        { kanji:"生", meaning:"Life • Birth", onyomi:"セイ / ショウ", kunyomi:"い / う / なま", strokes:5 },
+        { kanji:"学", meaning:"Study • Learning", onyomi:"ガク", kunyomi:"まな", strokes:8 },
+        { kanji:"校", meaning:"School", onyomi:"コウ", kunyomi:"—", strokes:10 },
+        { kanji:"文", meaning:"Writing • Sentence", onyomi:"ブン / モン", kunyomi:"ふみ", strokes:4 },
+        { kanji:"字", meaning:"Character • Letter", onyomi:"ジ", kunyomi:"あざ", strokes:6 },
+        { kanji:"本", meaning:"Book • Origin", onyomi:"ホン", kunyomi:"もと", strokes:5 },
+        { kanji:"名", meaning:"Name", onyomi:"メイ / ミョウ", kunyomi:"な", strokes:6 },
+        { kanji:"語", meaning:"Language • Word", onyomi:"ゴ", kunyomi:"かた", strokes:14 },
+        { kanji:"国", meaning:"Country", onyomi:"コク", kunyomi:"くに", strokes:8 },
+        // Days & Time
+        { kanji:"日", meaning:"Day • Sun", onyomi:"ニチ / ジツ", kunyomi:"ひ / か", strokes:4 },
+        { kanji:"月", meaning:"Moon • Month", onyomi:"ゲツ / ガツ", kunyomi:"つき", strokes:4 },
+        { kanji:"火", meaning:"Fire", onyomi:"カ", kunyomi:"ひ", strokes:4 },
+        { kanji:"水", meaning:"Water", onyomi:"スイ", kunyomi:"みず", strokes:4 },
+        { kanji:"木", meaning:"Tree • Wood", onyomi:"モク / ボク", kunyomi:"き", strokes:4 },
+        { kanji:"金", meaning:"Gold • Money", onyomi:"キン / コン", kunyomi:"かね", strokes:8 },
+        { kanji:"土", meaning:"Earth • Soil", onyomi:"ド / ト", kunyomi:"つち", strokes:3 },
+        { kanji:"年", meaning:"Year", onyomi:"ネン", kunyomi:"とし", strokes:6 },
+        { kanji:"時", meaning:"Time • Hour", onyomi:"ジ", kunyomi:"とき", strokes:10 },
+        { kanji:"分", meaning:"Minute • Divide", onyomi:"フン / ブン", kunyomi:"わ", strokes:4 },
+        { kanji:"午", meaning:"Noon", onyomi:"ゴ", kunyomi:"—", strokes:4 },
+        { kanji:"前", meaning:"Before • Front", onyomi:"ゼン", kunyomi:"まえ", strokes:9 },
+        { kanji:"後", meaning:"After • Behind", onyomi:"ゴ / コウ", kunyomi:"あと / うし", strokes:9 },
+        { kanji:"今", meaning:"Now • Present", onyomi:"コン / キン", kunyomi:"いま", strokes:4 },
+        { kanji:"毎", meaning:"Every", onyomi:"マイ", kunyomi:"—", strokes:6 },
+        { kanji:"週", meaning:"Week", onyomi:"シュウ", kunyomi:"—", strokes:11 },
+        // Direction & Position
+        { kanji:"上", meaning:"Above • Up", onyomi:"ジョウ", kunyomi:"うえ / あ", strokes:3 },
+        { kanji:"下", meaning:"Below • Down", onyomi:"カ / ゲ", kunyomi:"した / さ", strokes:3 },
+        { kanji:"中", meaning:"Middle • Inside", onyomi:"チュウ", kunyomi:"なか", strokes:4 },
+        { kanji:"外", meaning:"Outside", onyomi:"ガイ / ゲ", kunyomi:"そと / はず", strokes:5 },
+        { kanji:"左", meaning:"Left", onyomi:"サ", kunyomi:"ひだり", strokes:5 },
+        { kanji:"右", meaning:"Right", onyomi:"ウ / ユウ", kunyomi:"みぎ", strokes:5 },
+        { kanji:"東", meaning:"East", onyomi:"トウ", kunyomi:"ひがし", strokes:8 },
+        { kanji:"西", meaning:"West", onyomi:"セイ / サイ", kunyomi:"にし", strokes:6 },
+        { kanji:"南", meaning:"South", onyomi:"ナン / ナ", kunyomi:"みなみ", strokes:9 },
+        { kanji:"北", meaning:"North", onyomi:"ホク", kunyomi:"きた", strokes:5 },
+        { kanji:"間", meaning:"Interval • Between", onyomi:"カン / ケン", kunyomi:"あいだ / ま", strokes:12 },
+        // Places
+        { kanji:"道", meaning:"Road • Way", onyomi:"ドウ / トウ", kunyomi:"みち", strokes:12 },
+        { kanji:"店", meaning:"Shop • Store", onyomi:"テン", kunyomi:"みせ", strokes:8 },
+        { kanji:"町", meaning:"Town", onyomi:"チョウ", kunyomi:"まち", strokes:7 },
+        { kanji:"村", meaning:"Village", onyomi:"ソン", kunyomi:"むら", strokes:7 },
+        { kanji:"京", meaning:"Capital", onyomi:"キョウ / ケイ", kunyomi:"—", strokes:8 },
+        { kanji:"山", meaning:"Mountain", onyomi:"サン", kunyomi:"やま", strokes:3 },
+        { kanji:"川", meaning:"River", onyomi:"セン", kunyomi:"かわ", strokes:3 },
+        { kanji:"田", meaning:"Rice Field", onyomi:"デン", kunyomi:"た", strokes:5 },
+        // Nature & Weather
+        { kanji:"天", meaning:"Heaven • Sky", onyomi:"テン", kunyomi:"あめ / あま", strokes:4 },
+        { kanji:"気", meaning:"Spirit • Energy", onyomi:"キ / ケ", kunyomi:"—", strokes:6 },
+        { kanji:"雨", meaning:"Rain", onyomi:"ウ", kunyomi:"あめ / あま", strokes:8 },
+        { kanji:"空", meaning:"Sky • Empty", onyomi:"クウ", kunyomi:"そら / あ", strokes:8 },
+        { kanji:"花", meaning:"Flower", onyomi:"カ", kunyomi:"はな", strokes:7 },
+        // Animals
+        { kanji:"魚", meaning:"Fish", onyomi:"ギョ", kunyomi:"さかな / うお", strokes:11 },
+        { kanji:"犬", meaning:"Dog", onyomi:"ケン", kunyomi:"いぬ", strokes:4 },
+        { kanji:"猫", meaning:"Cat", onyomi:"ビョウ", kunyomi:"ねこ", strokes:11 },
+        // Verbs (base kanji)
+        { kanji:"行", meaning:"Go", onyomi:"コウ / ギョウ", kunyomi:"い / ゆ", strokes:6 },
+        { kanji:"来", meaning:"Come", onyomi:"ライ", kunyomi:"く / き", strokes:7 },
+        { kanji:"帰", meaning:"Return Home", onyomi:"キ", kunyomi:"かえ", strokes:10 },
+        { kanji:"見", meaning:"See • Look", onyomi:"ケン", kunyomi:"み", strokes:7 },
+        { kanji:"聞", meaning:"Listen • Ask", onyomi:"ブン / モン", kunyomi:"き / き", strokes:14 },
+        { kanji:"言", meaning:"Say • Speak", onyomi:"ゲン / ゴン", kunyomi:"い / こと", strokes:7 },
+        { kanji:"話", meaning:"Speak • Story", onyomi:"ワ", kunyomi:"はな / はなし", strokes:13 },
+        { kanji:"読", meaning:"Read", onyomi:"ドク / トク", kunyomi:"よ", strokes:14 },
+        { kanji:"書", meaning:"Write", onyomi:"ショ", kunyomi:"か", strokes:10 },
+        { kanji:"食", meaning:"Eat • Food", onyomi:"ショク / ジキ", kunyomi:"た / く", strokes:9 },
+        { kanji:"飲", meaning:"Drink", onyomi:"イン", kunyomi:"の", strokes:12 },
+        { kanji:"買", meaning:"Buy", onyomi:"バイ", kunyomi:"か", strokes:12 },
+        { kanji:"会", meaning:"Meet • Association", onyomi:"カイ / エ", kunyomi:"あ", strokes:6 },
+        { kanji:"休", meaning:"Rest", onyomi:"キュウ", kunyomi:"やす", strokes:6 },
+        { kanji:"入", meaning:"Enter", onyomi:"ニュウ", kunyomi:"い / はい", strokes:2 },
+        { kanji:"出", meaning:"Exit • Come Out", onyomi:"シュツ / スイ", kunyomi:"で / だ", strokes:5 },
+        { kanji:"使", meaning:"Use", onyomi:"シ", kunyomi:"つか", strokes:8 },
+        { kanji:"作", meaning:"Make • Create", onyomi:"サク / サ", kunyomi:"つく", strokes:7 },
+        { kanji:"住", meaning:"Live • Reside", onyomi:"ジュウ", kunyomi:"す", strokes:7 },
+        { kanji:"思", meaning:"Think", onyomi:"シ", kunyomi:"おも", strokes:9 },
+        // Adjectives
+        { kanji:"大", meaning:"Big • Large", onyomi:"ダイ / タイ", kunyomi:"おお", strokes:3 },
+        { kanji:"小", meaning:"Small", onyomi:"ショウ", kunyomi:"ちい / こ", strokes:3 },
+        { kanji:"長", meaning:"Long • Leader", onyomi:"チョウ", kunyomi:"なが / おさ", strokes:8 },
+        { kanji:"高", meaning:"High • Expensive", onyomi:"コウ", kunyomi:"たか", strokes:10 },
+        { kanji:"安", meaning:"Cheap • Safe", onyomi:"アン", kunyomi:"やす", strokes:6 },
+        { kanji:"新", meaning:"New", onyomi:"シン", kunyomi:"あたら / にい", strokes:13 },
+        { kanji:"古", meaning:"Old", onyomi:"コ", kunyomi:"ふる", strokes:5 },
+        { kanji:"多", meaning:"Many • Much", onyomi:"タ", kunyomi:"おお", strokes:6 },
+        { kanji:"少", meaning:"Few • A Little", onyomi:"ショウ", kunyomi:"すく / すこ", strokes:4 },
+        { kanji:"白", meaning:"White", onyomi:"ハク / ビャク", kunyomi:"しろ", strokes:5 },
+        { kanji:"赤", meaning:"Red", onyomi:"セキ / シャク", kunyomi:"あか", strokes:7 },
+        { kanji:"青", meaning:"Blue • Green", onyomi:"セイ / ショウ", kunyomi:"あお", strokes:8 },
+        { kanji:"好", meaning:"Like • Fond of", onyomi:"コウ", kunyomi:"す / この", strokes:6 },
+        { kanji:"元", meaning:"Origin • Former", onyomi:"ゲン / ガン", kunyomi:"もと", strokes:4 },
+        { kanji:"正", meaning:"Correct • Right", onyomi:"セイ / ショウ", kunyomi:"ただ / まさ", strokes:5 },
+        { kanji:"同", meaning:"Same", onyomi:"ドウ", kunyomi:"おな", strokes:6 },
+        { kanji:"色", meaning:"Colour", onyomi:"ショク / シキ", kunyomi:"いろ", strokes:6 },
+        // Question words
+        { kanji:"何", meaning:"What", onyomi:"カ", kunyomi:"なに / なん", strokes:7 },
+        // Body parts
+        { kanji:"目", meaning:"Eye", onyomi:"モク / ボク", kunyomi:"め", strokes:5 },
+        { kanji:"耳", meaning:"Ear", onyomi:"ジ", kunyomi:"みみ", strokes:6 },
+        { kanji:"口", meaning:"Mouth", onyomi:"コウ / ク", kunyomi:"くち", strokes:3 },
+        { kanji:"手", meaning:"Hand", onyomi:"シュ", kunyomi:"て", strokes:4 },
+        { kanji:"足", meaning:"Foot • Leg", onyomi:"ソク", kunyomi:"あし / た", strokes:7 },
+        { kanji:"力", meaning:"Power • Strength", onyomi:"リョク / リキ", kunyomi:"ちから", strokes:2 },
+        // Transport & Places
+        { kanji:"車", meaning:"Car • Vehicle", onyomi:"シャ", kunyomi:"くるま", strokes:7 },
+        { kanji:"電", meaning:"Electricity", onyomi:"デン", kunyomi:"—", strokes:13 },
+        { kanji:"駅", meaning:"Station", onyomi:"エキ", kunyomi:"—", strokes:14 },
+        { kanji:"家", meaning:"House • Home", onyomi:"カ / ケ", kunyomi:"いえ / や", strokes:10 }
+    ],
+
+    N4: [
+        { kanji:"悪", meaning:"Bad • Evil", onyomi:"アク / オ", kunyomi:"わる", strokes:11 },
+        { kanji:"安", meaning:"Cheap • Safe", onyomi:"アン", kunyomi:"やす", strokes:6 },
+        { kanji:"暗", meaning:"Dark", onyomi:"アン", kunyomi:"くら", strokes:13 },
+        { kanji:"医", meaning:"Medicine • Doctor", onyomi:"イ", kunyomi:"—", strokes:7 },
+        { kanji:"意", meaning:"Meaning • Mind", onyomi:"イ", kunyomi:"—", strokes:13 },
+        { kanji:"育", meaning:"Raise • Educate", onyomi:"イク", kunyomi:"そだ / はぐく", strokes:8 },
+        { kanji:"員", meaning:"Member", onyomi:"イン", kunyomi:"—", strokes:10 },
+        { kanji:"院", meaning:"Institution", onyomi:"イン", kunyomi:"—", strokes:10 },
+        { kanji:"飲", meaning:"Drink", onyomi:"イン", kunyomi:"の", strokes:12 },
+        { kanji:"運", meaning:"Carry • Luck", onyomi:"ウン", kunyomi:"はこ", strokes:12 },
+        { kanji:"英", meaning:"England • Brilliant", onyomi:"エイ", kunyomi:"—", strokes:8 },
+        { kanji:"映", meaning:"Reflect • Project", onyomi:"エイ", kunyomi:"うつ / は", strokes:9 },
+        { kanji:"遠", meaning:"Far • Distant", onyomi:"エン / オン", kunyomi:"とお", strokes:13 },
+        { kanji:"屋", meaning:"Shop • Roof", onyomi:"オク", kunyomi:"や", strokes:9 },
+        { kanji:"音", meaning:"Sound • Noise", onyomi:"オン / イン", kunyomi:"おと / ね", strokes:9 },
+        { kanji:"温", meaning:"Warm", onyomi:"オン", kunyomi:"あたた / ぬる", strokes:12 },
+        { kanji:"化", meaning:"Change • Transform", onyomi:"カ / ケ", kunyomi:"ば", strokes:4 },
+        { kanji:"荷", meaning:"Luggage • Load", onyomi:"カ", kunyomi:"に", strokes:10 },
+        { kanji:"界", meaning:"World • Boundary", onyomi:"カイ", kunyomi:"—", strokes:9 },
+        { kanji:"開", meaning:"Open", onyomi:"カイ", kunyomi:"ひら / あ", strokes:12 },
+        { kanji:"階", meaning:"Floor • Storey", onyomi:"カイ", kunyomi:"—", strokes:12 },
+        { kanji:"寒", meaning:"Cold (weather)", onyomi:"カン", kunyomi:"さむ", strokes:12 },
+        { kanji:"感", meaning:"Feel • Emotion", onyomi:"カン", kunyomi:"—", strokes:13 },
+        { kanji:"漢", meaning:"Chinese • Han", onyomi:"カン", kunyomi:"—", strokes:13 },
+        { kanji:"館", meaning:"Hall • Building", onyomi:"カン", kunyomi:"—", strokes:16 },
+        { kanji:"岸", meaning:"Shore • Bank", onyomi:"ガン", kunyomi:"きし", strokes:8 },
+        { kanji:"起", meaning:"Wake Up • Rise", onyomi:"キ", kunyomi:"お", strokes:10 },
+        { kanji:"期", meaning:"Period • Term", onyomi:"キ / ゴ", kunyomi:"—", strokes:12 },
+        { kanji:"客", meaning:"Guest • Customer", onyomi:"キャク / カク", kunyomi:"—", strokes:9 },
+        { kanji:"究", meaning:"Research", onyomi:"キュウ", kunyomi:"きわ", strokes:7 },
+        { kanji:"急", meaning:"Urgent • Rush", onyomi:"キュウ", kunyomi:"いそ", strokes:9 },
+        { kanji:"級", meaning:"Class • Grade", onyomi:"キュウ", kunyomi:"—", strokes:9 },
+        { kanji:"宮", meaning:"Palace • Shrine", onyomi:"キュウ / グウ / ク", kunyomi:"みや", strokes:10 },
+        { kanji:"球", meaning:"Ball • Globe", onyomi:"キュウ", kunyomi:"たま", strokes:11 },
+        { kanji:"去", meaning:"Past • Leave", onyomi:"キョ / コ", kunyomi:"さ", strokes:5 },
+        { kanji:"橋", meaning:"Bridge", onyomi:"キョウ", kunyomi:"はし", strokes:16 },
+        { kanji:"業", meaning:"Work • Industry", onyomi:"ギョウ / ゴウ", kunyomi:"わざ", strokes:13 },
+        { kanji:"曲", meaning:"Bend • Music", onyomi:"キョク", kunyomi:"ま / くせ", strokes:6 },
+        { kanji:"局", meaning:"Bureau • Section", onyomi:"キョク", kunyomi:"—", strokes:7 },
+        { kanji:"銀", meaning:"Silver", onyomi:"ギン", kunyomi:"—", strokes:14 },
+        { kanji:"区", meaning:"Ward • District", onyomi:"ク", kunyomi:"—", strokes:4 },
+        { kanji:"苦", meaning:"Bitter • Suffer", onyomi:"ク", kunyomi:"くる / にが", strokes:8 },
+        { kanji:"具", meaning:"Tool • Equipment", onyomi:"グ", kunyomi:"—", strokes:8 },
+        { kanji:"君", meaning:"You (informal)", onyomi:"クン", kunyomi:"きみ", strokes:7 },
+        { kanji:"係", meaning:"Relationship • Charge", onyomi:"ケイ", kunyomi:"かか", strokes:9 },
+        { kanji:"軽", meaning:"Light (weight)", onyomi:"ケイ", kunyomi:"かる / かろ", strokes:12 },
+        { kanji:"血", meaning:"Blood", onyomi:"ケツ", kunyomi:"ち", strokes:6 },
+        { kanji:"決", meaning:"Decide", onyomi:"ケツ", kunyomi:"き", strokes:7 },
+        { kanji:"結", meaning:"Tie • Result", onyomi:"ケツ", kunyomi:"むす / ゆ", strokes:12 },
+        { kanji:"建", meaning:"Build • Construct", onyomi:"ケン / コン", kunyomi:"た", strokes:9 },
+        { kanji:"験", meaning:"Exam • Experience", onyomi:"ケン / ゲン", kunyomi:"—", strokes:18 },
+        { kanji:"固", meaning:"Hard • Solid", onyomi:"コ", kunyomi:"かた", strokes:8 },
+        { kanji:"幸", meaning:"Happiness • Luck", onyomi:"コウ", kunyomi:"しあわ / さいわ", strokes:8 },
+        { kanji:"港", meaning:"Port • Harbour", onyomi:"コウ", kunyomi:"みなと", strokes:12 },
+        { kanji:"号", meaning:"Number • Title", onyomi:"ゴウ", kunyomi:"—", strokes:5 },
+        { kanji:"根", meaning:"Root • Origin", onyomi:"コン", kunyomi:"ね", strokes:10 },
+        { kanji:"祭", meaning:"Festival", onyomi:"サイ", kunyomi:"まつ", strokes:11 },
+        { kanji:"皿", meaning:"Plate • Dish", onyomi:"—", kunyomi:"さら", strokes:5 },
+        { kanji:"仕", meaning:"Serve • Work", onyomi:"シ / ジ", kunyomi:"つか", strokes:5 },
+        { kanji:"死", meaning:"Death • Die", onyomi:"シ", kunyomi:"し", strokes:6 },
+        { kanji:"始", meaning:"Begin", onyomi:"シ", kunyomi:"はじ", strokes:8 },
+        { kanji:"指", meaning:"Finger • Point", onyomi:"シ", kunyomi:"ゆび / さ", strokes:9 },
+        { kanji:"歯", meaning:"Tooth", onyomi:"シ", kunyomi:"は", strokes:12 },
+        { kanji:"詩", meaning:"Poem • Poetry", onyomi:"シ", kunyomi:"—", strokes:13 },
+        { kanji:"次", meaning:"Next • Order", onyomi:"ジ / シ", kunyomi:"つぎ / つ", strokes:6 },
+        { kanji:"事", meaning:"Matter • Thing", onyomi:"ジ / ズ", kunyomi:"こと", strokes:8 },
+        { kanji:"持", meaning:"Hold • Have", onyomi:"ジ", kunyomi:"も", strokes:9 },
+        { kanji:"式", meaning:"Ceremony • Formula", onyomi:"シキ", kunyomi:"—", strokes:6 },
+        { kanji:"実", meaning:"Reality • Fruit", onyomi:"ジツ / シツ", kunyomi:"み / じつ", strokes:8 },
+        { kanji:"写", meaning:"Copy • Photograph", onyomi:"シャ", kunyomi:"うつ", strokes:5 },
+        { kanji:"者", meaning:"Person (suffix)", onyomi:"シャ", kunyomi:"もの", strokes:8 },
+        { kanji:"主", meaning:"Main • Owner", onyomi:"シュ / ス", kunyomi:"ぬし / おも", strokes:5 },
+        { kanji:"守", meaning:"Guard • Protect", onyomi:"シュ / ス", kunyomi:"まも / も", strokes:6 },
+        { kanji:"取", meaning:"Take", onyomi:"シュ", kunyomi:"と", strokes:8 },
+        { kanji:"酒", meaning:"Alcohol • Sake", onyomi:"シュ", kunyomi:"さけ / さか", strokes:10 },
+        { kanji:"州", meaning:"State • Province", onyomi:"シュウ", kunyomi:"す", strokes:6 },
+        { kanji:"拾", meaning:"Pick Up", onyomi:"シュウ / ジュウ", kunyomi:"ひろ", strokes:9 },
+        { kanji:"習", meaning:"Practice • Learn", onyomi:"シュウ", kunyomi:"なら", strokes:11 },
+        { kanji:"終", meaning:"End • Finish", onyomi:"シュウ", kunyomi:"お", strokes:11 },
+        { kanji:"集", meaning:"Gather • Collect", onyomi:"シュウ", kunyomi:"あつ", strokes:12 },
+        { kanji:"住", meaning:"Live • Reside", onyomi:"ジュウ", kunyomi:"す", strokes:7 },
+        { kanji:"重", meaning:"Heavy • Important", onyomi:"ジュウ / チョウ", kunyomi:"おも / かさ", strokes:9 },
+        { kanji:"宿", meaning:"Lodge • Inn", onyomi:"シュク", kunyomi:"やど", strokes:11 },
+        { kanji:"所", meaning:"Place", onyomi:"ショ / ジョ", kunyomi:"ところ", strokes:8 },
+        { kanji:"暑", meaning:"Hot (weather)", onyomi:"ショ", kunyomi:"あつ", strokes:12 },
+        { kanji:"助", meaning:"Help • Save", onyomi:"ジョ", kunyomi:"たす / すけ", strokes:7 },
+        { kanji:"昭", meaning:"Shining • Radiant", onyomi:"ショウ", kunyomi:"—", strokes:9 },
+        { kanji:"消", meaning:"Erase • Extinguish", onyomi:"ショウ", kunyomi:"き / け", strokes:10 },
+        { kanji:"商", meaning:"Commerce • Trade", onyomi:"ショウ", kunyomi:"あきな", strokes:11 },
+        { kanji:"章", meaning:"Chapter • Badge", onyomi:"ショウ", kunyomi:"—", strokes:11 },
+        { kanji:"勝", meaning:"Win • Victory", onyomi:"ショウ", kunyomi:"か", strokes:12 },
+        { kanji:"乗", meaning:"Ride • Board", onyomi:"ジョウ", kunyomi:"の", strokes:9 },
+        { kanji:"植", meaning:"Plant", onyomi:"ショク", kunyomi:"う", strokes:12 },
+        { kanji:"申", meaning:"Say (humble)", onyomi:"シン", kunyomi:"もう", strokes:5 },
+        { kanji:"身", meaning:"Body • Oneself", onyomi:"シン", kunyomi:"み", strokes:7 },
+        { kanji:"神", meaning:"God • Spirit", onyomi:"シン / ジン", kunyomi:"かみ / かん", strokes:9 },
+        { kanji:"真", meaning:"True • Reality", onyomi:"シン", kunyomi:"ま / まこと", strokes:10 },
+        { kanji:"深", meaning:"Deep", onyomi:"シン", kunyomi:"ふか / ふけ", strokes:11 },
+        { kanji:"進", meaning:"Advance • Progress", onyomi:"シン", kunyomi:"すす", strokes:11 },
+        { kanji:"世", meaning:"World • Generation", onyomi:"セイ / セ", kunyomi:"よ", strokes:5 },
+        { kanji:"整", meaning:"Arrange • Order", onyomi:"セイ", kunyomi:"ととの", strokes:16 },
+        { kanji:"昔", meaning:"Long Ago • Past", onyomi:"セキ / シャク", kunyomi:"むかし", strokes:8 },
+        { kanji:"全", meaning:"All • Whole", onyomi:"ゼン", kunyomi:"すべ / まった", strokes:6 },
+        { kanji:"相", meaning:"Mutual • Minister", onyomi:"ソウ / ショウ", kunyomi:"あい", strokes:9 },
+        { kanji:"送", meaning:"Send", onyomi:"ソウ", kunyomi:"おく", strokes:9 },
+        { kanji:"息", meaning:"Breath • Son", onyomi:"ソク", kunyomi:"いき", strokes:10 },
+        { kanji:"速", meaning:"Fast • Speed", onyomi:"ソク", kunyomi:"はや", strokes:10 },
+        { kanji:"族", meaning:"Family • Tribe", onyomi:"ゾク", kunyomi:"—", strokes:11 },
+        { kanji:"他", meaning:"Other", onyomi:"タ", kunyomi:"ほか", strokes:5 },
+        { kanji:"打", meaning:"Hit • Strike", onyomi:"ダ", kunyomi:"う", strokes:5 },
+        { kanji:"対", meaning:"Versus • Pair", onyomi:"タイ / ツイ", kunyomi:"—", strokes:7 },
+        { kanji:"待", meaning:"Wait", onyomi:"タイ", kunyomi:"ま", strokes:9 },
+        { kanji:"代", meaning:"Generation • Price", onyomi:"ダイ / タイ", kunyomi:"か / しろ / よ", strokes:5 },
+        { kanji:"第", meaning:"Ordinal prefix", onyomi:"ダイ", kunyomi:"—", strokes:11 },
+        { kanji:"題", meaning:"Title • Topic", onyomi:"ダイ", kunyomi:"—", strokes:18 },
+        { kanji:"談", meaning:"Talk • Discuss", onyomi:"ダン", kunyomi:"—", strokes:15 },
+        { kanji:"着", meaning:"Arrive • Wear", onyomi:"チャク / ジャク", kunyomi:"き / つ", strokes:12 },
+        { kanji:"注", meaning:"Pour • Note", onyomi:"チュウ", kunyomi:"そそ / さ", strokes:8 },
+        { kanji:"昼", meaning:"Daytime • Noon", onyomi:"チュウ", kunyomi:"ひる", strokes:9 },
+        { kanji:"調", meaning:"Adjust • Research", onyomi:"チョウ", kunyomi:"しら / ととの", strokes:15 },
+        { kanji:"直", meaning:"Direct • Fix", onyomi:"チョク / ジキ", kunyomi:"なお / ただ", strokes:8 },
+        { kanji:"追", meaning:"Chase • Follow", onyomi:"ツイ", kunyomi:"お", strokes:9 },
+        { kanji:"定", meaning:"Decide • Fixed", onyomi:"テイ / ジョウ", kunyomi:"さだ", strokes:8 },
+        { kanji:"庭", meaning:"Garden", onyomi:"テイ", kunyomi:"にわ", strokes:10 },
+        { kanji:"低", meaning:"Low", onyomi:"テイ", kunyomi:"ひく", strokes:7 },
+        { kanji:"停", meaning:"Stop • Halt", onyomi:"テイ", kunyomi:"—", strokes:11 },
+        { kanji:"伝", meaning:"Transmit • Legend", onyomi:"デン", kunyomi:"つた", strokes:6 },
+        { kanji:"登", meaning:"Climb", onyomi:"ト / トウ", kunyomi:"のぼ", strokes:12 },
+        { kanji:"都", meaning:"Capital City", onyomi:"ト / ツ", kunyomi:"みやこ", strokes:11 },
+        { kanji:"度", meaning:"Degree • Times", onyomi:"ド / ト / タク", kunyomi:"たび", strokes:9 },
+        { kanji:"島", meaning:"Island", onyomi:"トウ", kunyomi:"しま", strokes:10 },
+        { kanji:"投", meaning:"Throw", onyomi:"トウ", kunyomi:"な", strokes:7 },
+        { kanji:"動", meaning:"Move", onyomi:"ドウ", kunyomi:"うご", strokes:11 },
+        { kanji:"特", meaning:"Special", onyomi:"トク", kunyomi:"—", strokes:10 },
+        { kanji:"内", meaning:"Inside • Domestic", onyomi:"ナイ / ダイ", kunyomi:"うち", strokes:4 },
+        { kanji:"南", meaning:"South", onyomi:"ナン / ナ", kunyomi:"みなみ", strokes:9 },
+        { kanji:"肉", meaning:"Meat", onyomi:"ニク", kunyomi:"—", strokes:6 },
+        { kanji:"馬", meaning:"Horse", onyomi:"バ", kunyomi:"うま / ま", strokes:10 },
+        { kanji:"売", meaning:"Sell", onyomi:"バイ", kunyomi:"う", strokes:7 },
+        { kanji:"倍", meaning:"Double • Times", onyomi:"バイ", kunyomi:"—", strokes:10 },
+        { kanji:"箱", meaning:"Box", onyomi:"ハコ", kunyomi:"はこ", strokes:15 },
+        { kanji:"畑", meaning:"Field • Farm", onyomi:"—", kunyomi:"はたけ / はた", strokes:9 },
+        { kanji:"発", meaning:"Depart • Emit", onyomi:"ハツ / ホツ", kunyomi:"—", strokes:9 },
+        { kanji:"反", meaning:"Oppose • Anti", onyomi:"ハン / ホン / タン", kunyomi:"そ / かえ", strokes:4 },
+        { kanji:"板", meaning:"Board • Plank", onyomi:"バン / ハン", kunyomi:"いた", strokes:8 },
+        { kanji:"番", meaning:"Number • Turn", onyomi:"バン", kunyomi:"—", strokes:12 },
+        { kanji:"悲", meaning:"Sad • Grief", onyomi:"ヒ", kunyomi:"かな", strokes:12 },
+        { kanji:"美", meaning:"Beautiful", onyomi:"ビ / ミ", kunyomi:"うつく", strokes:9 },
+        { kanji:"鼻", meaning:"Nose", onyomi:"ビ", kunyomi:"はな", strokes:14 },
+        { kanji:"必", meaning:"Necessary", onyomi:"ヒツ", kunyomi:"かなら", strokes:5 },
+        { kanji:"表", meaning:"Surface • Express", onyomi:"ヒョウ", kunyomi:"おもて / あらわ", strokes:8 },
+        { kanji:"病", meaning:"Illness", onyomi:"ビョウ / ヘイ", kunyomi:"や", strokes:10 },
+        { kanji:"品", meaning:"Article • Quality", onyomi:"ヒン / ホン", kunyomi:"しな", strokes:9 },
+        { kanji:"負", meaning:"Lose • Carry", onyomi:"フ", kunyomi:"ま / お / おう", strokes:9 },
+        { kanji:"部", meaning:"Section • Part", onyomi:"ブ", kunyomi:"—", strokes:11 },
+        { kanji:"服", meaning:"Clothes", onyomi:"フク", kunyomi:"—", strokes:8 },
+        { kanji:"物", meaning:"Thing • Object", onyomi:"ブツ / モツ", kunyomi:"もの", strokes:8 },
+        { kanji:"平", meaning:"Flat • Peace", onyomi:"ヘイ / ビョウ", kunyomi:"たい / ひら", strokes:5 },
+        { kanji:"返", meaning:"Return • Reply", onyomi:"ヘン", kunyomi:"かえ", strokes:7 },
+        { kanji:"勉", meaning:"Study Hard", onyomi:"ベン", kunyomi:"—", strokes:10 },
+        { kanji:"放", meaning:"Release • Broadcast", onyomi:"ホウ", kunyomi:"はな / はな", strokes:8 },
+        { kanji:"味", meaning:"Taste • Flavour", onyomi:"ミ", kunyomi:"あじ", strokes:8 },
+        { kanji:"命", meaning:"Life • Fate", onyomi:"メイ / ミョウ", kunyomi:"いのち", strokes:8 },
+        { kanji:"面", meaning:"Face • Surface", onyomi:"メン / ベン", kunyomi:"おも / おもて / つら", strokes:9 },
+        { kanji:"問", meaning:"Question • Ask", onyomi:"モン", kunyomi:"と / とい", strokes:11 },
+        { kanji:"役", meaning:"Role • Service", onyomi:"ヤク / エキ", kunyomi:"—", strokes:7 },
+        { kanji:"薬", meaning:"Medicine", onyomi:"ヤク", kunyomi:"くすり", strokes:16 },
+        { kanji:"由", meaning:"Reason • From", onyomi:"ユ / ユウ / ユイ", kunyomi:"よし", strokes:5 },
+        { kanji:"油", meaning:"Oil", onyomi:"ユ", kunyomi:"あぶら", strokes:8 },
+        { kanji:"有", meaning:"Exist • Have", onyomi:"ユウ / ウ", kunyomi:"あ", strokes:6 },
+        { kanji:"遊", meaning:"Play • Recreation", onyomi:"ユウ / ユ", kunyomi:"あそ", strokes:12 },
+        { kanji:"予", meaning:"Beforehand", onyomi:"ヨ", kunyomi:"—", strokes:4 },
+        { kanji:"羊", meaning:"Sheep", onyomi:"ヨウ", kunyomi:"ひつじ", strokes:6 },
+        { kanji:"洋", meaning:"Western • Ocean", onyomi:"ヨウ", kunyomi:"—", strokes:9 },
+        { kanji:"葉", meaning:"Leaf", onyomi:"ヨウ", kunyomi:"は", strokes:12 },
+        { kanji:"陽", meaning:"Sun • Positive", onyomi:"ヨウ", kunyomi:"—", strokes:12 },
+        { kanji:"様", meaning:"Manner • Mr/Ms", onyomi:"ヨウ", kunyomi:"さま", strokes:14 },
+        { kanji:"落", meaning:"Fall • Drop", onyomi:"ラク", kunyomi:"お / おと", strokes:12 },
+        { kanji:"流", meaning:"Flow • Style", onyomi:"リュウ / ル", kunyomi:"なが", strokes:10 },
+        { kanji:"旅", meaning:"Travel • Journey", onyomi:"リョ", kunyomi:"たび", strokes:10 },
+        { kanji:"両", meaning:"Both • Two", onyomi:"リョウ", kunyomi:"—", strokes:6 },
+        { kanji:"緑", meaning:"Green", onyomi:"リョク / ロク", kunyomi:"みどり", strokes:14 },
+        { kanji:"礼", meaning:"Gratitude • Bow", onyomi:"レイ / ライ", kunyomi:"—", strokes:5 },
+        { kanji:"列", meaning:"Row • Line", onyomi:"レツ", kunyomi:"—", strokes:6 },
+        { kanji:"練", meaning:"Practice • Train", onyomi:"レン", kunyomi:"ね", strokes:14 },
+        { kanji:"路", meaning:"Road • Path", onyomi:"ロ", kunyomi:"じ", strokes:13 },
+        { kanji:"和", meaning:"Harmony • Japanese", onyomi:"ワ / オ", kunyomi:"やわ / なご", strokes:8 }
+    ],
+
+    N3: [],
+    N2: [],
+    N1: []
+};
+
+// Add level tag to every kanji object
+Object.keys(KANJI_DB).forEach(lvl => {
+    KANJI_DB[lvl].forEach(k => { k.level = lvl; });
+});
+
+/* ================================================================
+   STATE
+   ================================================================ */
+const LOCKED_LEVELS = ['N3', 'N2', 'N1'];
+
+let currentLevel = 'N5';
+let kanjiData = KANJI_DB[currentLevel];
+let currentKanji = kanjiData[0];
+
+let saved = JSON.parse(localStorage.getItem('saikotoKanji2'));
+let state = saved || {
+    xp: 0,
+    streak: 0,
+    learned: [],
+    mastery: {},
+    daily: [],
+    dailyDate: ''
+};
+
+// Ensure mastery keys exist for all known kanji
+['N5','N4'].forEach(lvl => {
+    KANJI_DB[lvl].forEach(k => {
+        if (state.mastery[k.kanji] === undefined) state.mastery[k.kanji] = 0;
+    });
+});
+
+/* ================================================================
+   PERSISTENCE
+   ================================================================ */
+function save() {
+    localStorage.setItem('saikotoKanji2', JSON.stringify(state));
+    if (window.saiKotoAuth && window.saiKotoAuth.currentUser) {
+        window.saiKotoAuth.currentUser.stats.kanjiMastered = state.learned.length;
+        window.saiKotoAuth.syncUser();
+    }
+}
+
+/* ================================================================
+   LEVEL SWITCHING
+   ================================================================ */
+function switchLevel(level) {
+    if (LOCKED_LEVELS.includes(level)) {
+        openComingSoon(level);
+        return;
+    }
+
+    currentLevel = level;
+    kanjiData = KANJI_DB[level];
+    currentKanji = kanjiData[0];
+
+    // Update tab UI
+    document.querySelectorAll('.jlpt-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + level).classList.add('active');
+
+    // Update collection title
+    document.getElementById('collectionTitle').textContent = level + ' Kanji Collection';
+
+    // Update mastery label
+    document.getElementById('masteryLabel').textContent = level + ' Mastery';
+
+    displayKanji();
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   COMING SOON MODAL
+   ================================================================ */
+const CS_MESSAGES = {
+    N3: "N3 covers 370 kanji, including complex characters used in newspapers, novels, and everyday situations. We're carefully curating each one for you.",
+    N2: "N2 unlocks 367 advanced kanji used in business, literature, and professional settings. This section is being prepared with detailed readings and examples.",
+    N1: "N1 is the highest JLPT level, covering 1,232 kanji including rare and classical characters. We're building the most comprehensive guide possible."
+};
+
+function openComingSoon(level) {
+    const backdrop = document.getElementById('csBackdrop');
+    document.getElementById('csLevelBadge').textContent = 'JLPT ' + level;
+    document.getElementById('csTitle').textContent = level + ' — Coming Soon';
+    document.getElementById('csSubtitle').textContent = CS_MESSAGES[level] ||
+        "We're preparing the Kanji for this level. Stay tuned — it's coming soon!";
+
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Focus the close button for accessibility
+    setTimeout(() => document.querySelector('.cs-close-btn').focus(), 300);
+}
+
+function closeComingSoon() {
+    const backdrop = document.getElementById('csBackdrop');
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function handleBackdropClick(e) {
+    if (e.target === document.getElementById('csBackdrop')) closeComingSoon();
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeComingSoon();
+});
+
+/* ================================================================
+   KANJI DISPLAY & NAVIGATION
+   ================================================================ */
+function randomKanji() {
+    currentKanji = kanjiData[Math.floor(Math.random() * kanjiData.length)];
+    displayKanji();
+}
+
+function playKanjiAudio() {
+    if (window.saiAudio && currentKanji) {
+        window.saiAudio.speak(currentKanji.kanji);
+    }
+}
+
+function displayKanji() {
+    document.getElementById('kanjiCharacter').textContent = currentKanji.kanji;
+    document.getElementById('kanjiMeaning').textContent = currentKanji.meaning;
+    document.getElementById('kanjiReadings').innerHTML = `
+        <div><span class="reading-label">ON</span> ${currentKanji.onyomi}</div>
+        <div><span class="reading-label">KUN</span> ${currentKanji.kunyomi}</div>
+    `;
+    document.getElementById('kanjiLevel').textContent = currentKanji.level;
+    document.getElementById('kanjiStrokes').textContent = currentKanji.strokes;
+    document.getElementById('kanjiMastery').textContent = (state.mastery[currentKanji.kanji] || 0) + '%';
+    
+    if (kanjiBrushPad) {
+        kanjiBrushPad.setCharacter(currentKanji.kanji, currentKanji);
+    }
+    
+    renderCollection();
+}
+
+function markLearned() {
+    if (!currentKanji) return;
+    const key = currentKanji.kanji;
+    state.mastery[key] = Math.min(100, (state.mastery[key] || 0) + 20);
+    state.xp += 10;
+    if (window.saiAudio) window.saiAudio.playCorrectSound();
+    if (window.saiKotoAuth) window.saiKotoAuth.addXP(10);
+
+    if (!state.learned.includes(key)) state.learned.push(key);
+    if (!state.daily.includes(key) && state.daily.length < 5) state.daily.push(key);
+
+    updateUI();
+}
+
+/* ================================================================
+   MASTERY CALCULATION (current level only)
+   ================================================================ */
+function overallMastery() {
+    if (!kanjiData.length) return 0;
+    let total = 0;
+    kanjiData.forEach(k => { total += (state.mastery[k.kanji] || 0); });
+    return total / kanjiData.length;
+}
+
+/* ================================================================
+   UI UPDATE
+   ================================================================ */
+function updateUI() {
+    const m = overallMastery();
+    document.getElementById('streak').textContent = state.streak;
+    document.getElementById('xp').textContent = state.xp;
+    document.getElementById('learned').textContent = state.learned.length;
+    document.getElementById('mastery').textContent = Math.round(m) + '%';
+
+    const daily = Math.min(state.daily.length, 5);
+    document.getElementById('dailyCount').textContent = daily + ' / 5 completed';
+    document.getElementById('dailyFill').style.width = ((daily / 5) * 100) + '%';
+
+    if (currentKanji) {
+        document.getElementById('kanjiMastery').textContent =
+            (state.mastery[currentKanji.kanji] || 0) + '%';
+    }
+
+    renderCollection();
+    save();
+}
+
+/* ================================================================
+   COLLECTION GRID
+   ================================================================ */
+function renderCollection() {
+    const container = document.getElementById('collection');
+    container.innerHTML = '';
+    kanjiData.forEach(k => {
+        const item = document.createElement('div');
+        item.className = 'collection-kanji';
+        if ((state.mastery[k.kanji] || 0) >= 80) item.classList.add('mastered');
+        item.textContent = k.kanji;
+        item.title = `${k.kanji}: ${k.meaning}`;
+        item.onclick = () => {
+            currentKanji = k;
+            displayKanji();
+            clearKanjiCanvas();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        container.appendChild(item);
+    });
+}
+
+/* ================================================================
+   MODE SWITCH — Kanji & Words vs Combination Explorer vs Quizzes
+   ================================================================ */
+function switchKanjiMode(mode) {
+    const cardPanel = document.getElementById('kanjiCardPanel');
+    const rightPanel = document.getElementById('right-panel');
+    const quizPanel = document.getElementById('quizPanel');
+    const comboPanel = document.getElementById('comboPanel');
+    const vocabQuizPanel = document.getElementById('vocabQuizPanel');
+
+    const bStudy = document.getElementById('btnStudyView');
+    const bQuiz = document.getElementById('btnQuizView');
+    const bCombo = document.getElementById('btnComboView');
+    const bVocabQuiz = document.getElementById('btnVocabQuizView');
+
+    // Hide all panels first
+    cardPanel.style.display = 'none';
+    rightPanel.style.display = 'none';
+    quizPanel.style.display = 'none';
+    comboPanel.style.display = 'none';
+    vocabQuizPanel.style.display = 'none';
+
+    // Reset all button active states
+    bStudy.classList.remove('active');
+    bQuiz.classList.remove('active');
+    bCombo.classList.remove('active');
+    bVocabQuiz.classList.remove('active');
+
+    if (mode === 'study') {
+        // Kanji & Words: Kanji card + Daily 5 + N5 Collection + Vocab sections
+        cardPanel.style.display = 'block';
+        rightPanel.style.display = 'block';
+        bStudy.classList.add('active');
+    } else if (mode === 'quiz') {
+        // Kanji Meaning Quiz only
+        quizPanel.style.display = 'block';
+        bQuiz.classList.add('active');
+        createQuiz();
+    } else if (mode === 'combinations') {
+        // Combination Explorer only
+        comboPanel.style.display = 'block';
+        bCombo.classList.add('active');
+        if (typeof SaiKanjiVocabLab !== 'undefined') {
+            SaiKanjiVocabLab.renderCombinations();
+        }
+    } else if (mode === 'vocab-quiz') {
+        // Vocabulary Practice Quiz only
+        vocabQuizPanel.style.display = 'block';
+        bVocabQuiz.classList.add('active');
+        if (typeof SaiKanjiVocabLab !== 'undefined') {
+            SaiKanjiVocabLab.startVocabQuiz();
+        }
+    }
+}
+
+/* ================================================================
+   QUIZ ENGINE
+   ================================================================ */
+function createQuiz() {
+    const target = kanjiData[Math.floor(Math.random() * kanjiData.length)];
+    document.getElementById('quizKanji').textContent = target.kanji;
+    document.getElementById('quizFeedback').textContent = '';
+    document.getElementById('quizFeedback').className = 'quiz-feedback';
+
+    let options = [target];
+    while (options.length < 4) {
+        const rand = kanjiData[Math.floor(Math.random() * kanjiData.length)];
+        if (!options.find(o => o.kanji === rand.kanji)) options.push(rand);
+    }
+    options.sort(() => Math.random() - 0.5);
+
+    const container = document.getElementById('quizOptions');
+    container.innerHTML = '';
+    options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt.meaning;
+        btn.onclick = () => {
+            const fb = document.getElementById('quizFeedback');
+            if (opt.kanji === target.kanji) {
+                fb.textContent = `✓ Correct! ${target.kanji} means "${target.meaning}" (+5 XP)`;
+                fb.className = 'quiz-feedback correct';
+                state.xp += 5;
+                state.mastery[target.kanji] = Math.min(100, (state.mastery[target.kanji] || 0) + 10);
+                if (window.saiAudio) window.saiAudio.playCorrectSound();
+                if (window.saiKotoAuth) window.saiKotoAuth.addXP(5);
+                updateUI();
+            } else {
+                fb.textContent = `✕ Incorrect. ${target.kanji} means "${target.meaning}"`;
+                fb.className = 'quiz-feedback wrong';
+                if (window.saiAudio) window.saiAudio.playWrongSound();
+            }
+            // Disable all buttons after answering
+            container.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+            setTimeout(createQuiz, 1100);
+        };
+        container.appendChild(btn);
+    });
+}
+
+/* ================================================================
+   UNIVERSAL STROKE BRUSH PAD & HANDWRITING ENGINE
+   ================================================================ */
+let kanjiBrushPad = null;
+
+function initKanjiBrushPad() {
+    const container = document.getElementById('kanjiBrushPadContainer');
+    if (!container || kanjiBrushPad) return;
+
+    kanjiBrushPad = new SaiBrushPad({
+        container: container,
+        character: currentKanji ? currentKanji.kanji : '日',
+        metadata: currentKanji || {},
+        strokeColor: '#e5b95a',
+        baseLineWidth: 7.5,
+        onSuccess: (result) => {
+            // Gamification integration
+            if (currentKanji) {
+                const key = currentKanji.kanji;
+                state.mastery[key] = Math.min(100, (state.mastery[key] || 0) + 15);
+                state.xp += 10;
+                if (!state.learned.includes(key)) state.learned.push(key);
+                if (!state.daily.includes(key) && state.daily.length < 5) state.daily.push(key);
+                updateUI();
+            }
+        }
+    });
+}
+
+function toggleKanjiCanvas() {
+    const area = document.getElementById('drawingArea');
+    const btn = document.getElementById('btnDrawView');
+    if (area.style.display === 'block') {
+        area.style.display = 'none';
+        btn.classList.remove('active');
+    } else {
+        area.style.display = 'block';
+        btn.classList.add('active');
+        if (!kanjiBrushPad) {
+            initKanjiBrushPad();
+        } else {
+            kanjiBrushPad.setCharacter(currentKanji.kanji, currentKanji);
+            kanjiBrushPad.resize();
+        }
+    }
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+    initKanjiBrushPad();
+    displayKanji();
+    updateUI();
+});
+</script>
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

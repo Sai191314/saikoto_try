@@ -1,0 +1,795 @@
+/* ==========================================================================
+   SAIKOTO SENSEI ASSISTANT — CANONICAL CHARACTER UI & ANIMATIONS
+   Theme: Obsidian Lacquer, Sakura Blossom Glow & Imperial Gold
+   ========================================================================== */
+
+/* ── FLOATING WIDGET BUTTON ──────────────────────────────────────────────── */
+.sensei-float-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #08070d;
+    border: 2px solid var(--sakura-pink, #ff6b9d);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(255, 107, 157, 0.4),
+        inset 0 0 12px rgba(229, 185, 90, 0.25);
+    cursor: pointer;
+    z-index: 990;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: senseiFloat 4s ease-in-out infinite;
+}
+
+.sensei-float-btn:hover {
+    transform: translateY(-4px) scale(1.06);
+    border-color: var(--gold-light, #f7d688);
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(255, 107, 157, 0.65),
+        inset 0 0 15px rgba(229, 185, 90, 0.4);
+}
+
+.sensei-float-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* Floating Avatar Image Crop (Focuses on face, rabbit ear, blush, and kimono neckline) */
+.sensei-float-avatar-wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    background: #000000;
+}
+
+.sensei-float-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 26%;
+    transform: scale(1.15);
+    transition: transform 0.3s ease;
+}
+
+.sensei-float-btn:hover .sensei-float-avatar-img {
+    transform: scale(1.22);
+}
+
+/* Status Indicator Dot on Floating Button */
+.sensei-float-status-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #5ee59e;
+    border: 2px solid #08070d;
+    box-shadow: 0 0 8px #5ee59e;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sensei-float-status-dot.talking {
+    background: var(--gold, #e5b95a);
+    box-shadow: 0 0 10px var(--gold, #e5b95a);
+}
+
+.sensei-float-status-dot.thinking {
+    background: #55eaff;
+    box-shadow: 0 0 10px #55eaff;
+}
+
+.sensei-float-status-dot.confused {
+    background: #ff6f8a;
+    box-shadow: 0 0 10px #ff6f8a;
+}
+
+/* Ambient Pulse Aura behind Floating Button */
+.sensei-float-pulse {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sakura-pink, #ff6b9d);
+    opacity: 0;
+    pointer-events: none;
+    animation: senseiPulseRing 3.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Tooltip Badge on Floating Button */
+.sensei-float-tooltip {
+    position: absolute;
+    right: 78px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(18, 14, 25, 0.95);
+    border: 1px solid rgba(255, 107, 157, 0.35);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-50%) translateX(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    backdrop-filter: blur(8px);
+}
+
+.sensei-float-btn:hover .sensei-float-tooltip,
+.sensei-float-tooltip.visible {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* ── EXPANDED SENSEI PANEL ───────────────────────────────────────────────── */
+.sensei-panel-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 3, 7, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 994;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.sensei-panel-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sensei-panel {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 48px);
+    background: linear-gradient(175deg, #13101c 0%, #090810 100%);
+    border: 1.5px solid rgba(255, 107, 157, 0.3);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(255, 107, 157, 0.18),
+        inset 0 0 20px rgba(255, 107, 157, 0.05);
+    z-index: 995;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sensei-panel.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* ── PANEL HEADER ────────────────────────────────────────────────────────── */
+.sensei-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(22, 17, 30, 0.8);
+    border-bottom: 1px solid rgba(255, 107, 157, 0.15);
+}
+
+.sensei-panel-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sensei-panel-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ffffff 40%, var(--gold-light, #f7d688) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sensei-state-pill {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: rgba(94, 229, 158, 0.15);
+    color: #5ee59e;
+    border: 1px solid rgba(94, 229, 158, 0.3);
+    transition: all 0.3s ease;
+}
+
+.sensei-state-pill.talking {
+    background: rgba(229, 185, 90, 0.18);
+    color: var(--gold-light, #f7d688);
+    border-color: rgba(229, 185, 90, 0.4);
+}
+
+.sensei-state-pill.thinking {
+    background: rgba(85, 234, 255, 0.18);
+    color: #55eaff;
+    border-color: rgba(85, 234, 255, 0.4);
+}
+
+.sensei-state-pill.happy {
+    background: rgba(255, 107, 157, 0.2);
+    color: var(--sakura-pale, #ffd1dc);
+    border-color: rgba(255, 107, 157, 0.45);
+}
+
+.sensei-state-pill.confused {
+    background: rgba(255, 111, 138, 0.18);
+    color: #ff6f8a;
+    border-color: rgba(255, 111, 138, 0.35);
+}
+
+.sensei-panel-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.sensei-panel-close:hover {
+    background: rgba(255, 107, 157, 0.2);
+    border-color: var(--sakura-pink, #ff6b9d);
+    color: var(--sakura-pink, #ff6b9d);
+}
+
+/* ── PANEL BODY / SCROLL AREA ────────────────────────────────────────────── */
+.sensei-panel-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100vh - 140px);
+}
+
+/* ── CANONICAL SENSEI SHOWCASE PORTRAIT ──────────────────────────────────── */
+.sensei-portrait-stage {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #151122 0%, #06050a 100%);
+    border: 1.5px solid rgba(255, 107, 157, 0.25);
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sensei-canonical-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transform-origin: 50% 70%;
+    transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 0 16px rgba(255, 107, 157, 0.3));
+}
+
+/* ── SENSEI EXPRESSIONS & ANIMATED STATES ────────────────────────────────── */
+
+/* IDLE: Gentle serene breathing */
+.sensei-portrait-stage[data-state="idle"] .sensei-canonical-img {
+    animation: senseiBreathe 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 16px rgba(255, 107, 157, 0.3));
+}
+
+/* LISTENING: Focused slight tilt, green serene aura */
+.sensei-portrait-stage[data-state="listening"] .sensei-canonical-img {
+    transform: scale(1.03) rotate(1deg);
+    filter: drop-shadow(0 0 22px rgba(94, 229, 158, 0.45));
+}
+
+/* THINKING: Contemplative tilt, cyan aura */
+.sensei-portrait-stage[data-state="thinking"] .sensei-canonical-img {
+    animation: senseiThinkTilt 3.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 22px rgba(85, 234, 255, 0.5));
+}
+
+/* TALKING: Dynamic speech bob, radiant gold aura */
+.sensei-portrait-stage[data-state="talking"] .sensei-canonical-img {
+    animation: senseiTalkBob 0.6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 26px rgba(229, 185, 90, 0.55));
+}
+
+/* HAPPY: Cheerful bounce, warm sakura bloom aura */
+.sensei-portrait-stage[data-state="happy"] .sensei-canonical-img {
+    animation: senseiHappyBounce 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite alternate;
+    filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.7));
+}
+
+/* CONFUSED: Quizzical tilt, amber/purple aura */
+.sensei-portrait-stage[data-state="confused"] .sensei-canonical-img {
+    transform: scale(0.98) rotate(-4deg);
+    filter: drop-shadow(0 0 20px rgba(255, 111, 138, 0.5));
+}
+
+/* Decorative Stage Vignette & Atmosphere */
+.sensei-stage-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 5, 10, 0.75) 100%),
+                linear-gradient(to top, rgba(6, 5, 10, 0.9) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.sensei-stage-aura-glow {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    top: 25px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+    transition: background 0.4s ease;
+}
+
+/* ── DIALOGUE / SPEECH BUBBLE ────────────────────────────────────────────── */
+.sensei-speech-bubble {
+    background: rgba(25, 20, 35, 0.9);
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    border-radius: 16px;
+    padding: 14px 16px;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.sensei-speech-bubble::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 28px;
+    border-width: 0 8px 8px 8px;
+    border-style: solid;
+    border-color: transparent transparent rgba(255, 107, 157, 0.25) transparent;
+}
+
+.sensei-speech-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #f0f0f5;
+    min-height: 48px;
+}
+
+.sensei-speech-text strong {
+    color: var(--gold-light, #f7d688);
+}
+
+.sensei-speech-jp {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--sakura-pale, #ffd1dc);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sensei-listen-btn {
+    background: none;
+    border: none;
+    color: var(--gold-light, #f7d688);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.sensei-listen-btn:hover {
+    background: rgba(229, 185, 90, 0.2);
+}
+
+/* ── ACTION BUTTONS ──────────────────────────────────────────────────────── */
+.sensei-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.sensei-action-btn {
+    background: rgba(20, 16, 28, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e5e5eb;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+}
+
+.sensei-action-btn:hover {
+    background: rgba(40, 28, 50, 0.95);
+    border-color: var(--sakura-pink, #ff6b9d);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+}
+
+/* ── EXPRESSIONS DEMO BAR (PHASE 1 TESTING) ──────────────────────────────── */
+.sensei-states-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.sensei-states-row::-webkit-scrollbar { display: none; }
+
+.sensei-state-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted, #9595a6);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+}
+
+.sensei-state-tag:hover {
+    background: rgba(255, 107, 157, 0.15);
+    color: #ffffff;
+    border-color: rgba(255, 107, 157, 0.3);
+}
+
+.sensei-state-tag.active {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.3), rgba(229, 185, 90, 0.2));
+    border-color: var(--sakura-pink, #ff6b9d);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+}
+
+/* ── SENSEI AI CHAT INTERFACE ────────────────────────────────────────────── */
+.sensei-chat-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(14, 11, 22, 0.85);
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45), 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sensei-chat-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(7, 6, 12, 0.95);
+    border: 1.5px solid rgba(255, 107, 157, 0.28);
+    border-radius: 12px;
+    padding: 6px 8px 6px 12px;
+    transition: all 0.25s ease;
+}
+
+.sensei-chat-input-wrapper:focus-within {
+    border-color: var(--sakura-pink, #ff6b9d);
+    box-shadow: 0 0 14px rgba(255, 107, 157, 0.35), inset 0 0 6px rgba(229, 185, 90, 0.15);
+    background: rgba(10, 8, 16, 0.98);
+}
+
+.sensei-chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.45;
+    resize: none;
+    max-height: 80px;
+    min-height: 22px;
+    padding: 2px 0;
+}
+
+.sensei-chat-input::placeholder {
+    color: rgba(149, 149, 166, 0.65);
+    font-size: 11.5px;
+}
+
+.sensei-chat-send-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #e5b95a 100%);
+    border: none;
+    color: #08070d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(255, 107, 157, 0.4);
+}
+
+.sensei-chat-send-btn:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(255, 107, 157, 0.65);
+}
+
+.sensei-chat-send-btn:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.sensei-chat-send-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: #2b2538;
+    color: #777;
+    box-shadow: none;
+}
+
+.sensei-chat-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+    font-size: 10.5px;
+}
+
+.sensei-chat-status {
+    color: var(--text-muted, #9595a6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+}
+
+.sensei-chat-status .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5ee59e;
+    display: inline-block;
+    box-shadow: 0 0 6px #5ee59e;
+}
+
+.sensei-chat-status.thinking .status-dot {
+    background: #55eaff;
+    box-shadow: 0 0 8px #55eaff;
+    animation: statusPulse 0.9s infinite alternate ease-in-out;
+}
+
+.sensei-chat-status.error .status-dot {
+    background: #ff6f8a;
+    box-shadow: 0 0 8px #ff6f8a;
+}
+
+@keyframes statusPulse {
+    from { opacity: 0.35; transform: scale(0.75); }
+    to { opacity: 1; transform: scale(1.25); }
+}
+
+.sensei-chat-clear-btn {
+    background: none;
+    border: none;
+    color: var(--sakura-pale, #ffd1dc);
+    font-size: 10.5px;
+    cursor: pointer;
+    padding: 2px 7px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    opacity: 0.75;
+}
+
+.sensei-chat-clear-btn:hover {
+    opacity: 1;
+    background: rgba(255, 107, 157, 0.18);
+    color: #ffffff;
+}
+
+/* Response formatting inside speech bubble */
+.sensei-speech-text .sensei-section-title {
+    color: var(--gold-light, #f7d688);
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 3px;
+    display: block;
+    border-left: 2px solid var(--sakura-pink, #ff6b9d);
+    padding-left: 6px;
+}
+
+.sensei-speech-text ul {
+    margin: 5px 0 8px 18px;
+    padding: 0;
+}
+
+.sensei-speech-text li {
+    margin-bottom: 3px;
+    line-height: 1.5;
+}
+
+.sensei-speech-text code {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--sakura-pale, #ffd1dc);
+    border: 1px solid rgba(255, 107, 157, 0.2);
+}
+
+.sensei-thinking-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--sakura-pale, #ffd1dc);
+    font-size: 13px;
+    padding: 6px 0;
+}
+
+.sensei-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 107, 157, 0.25);
+    border-top-color: var(--sakura-pink, #ff6b9d);
+    border-radius: 50%;
+    animation: senseiSpin 0.75s linear infinite;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+@keyframes senseiSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar for sensei panel */
+.sensei-panel-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sensei-panel-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.sensei-panel-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 157, 0.3);
+    border-radius: 4px;
+}
+
+.sensei-panel-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 107, 157, 0.55);
+}
+
+/* ── KEYFRAME ANIMATIONS ─────────────────────────────────────────────────── */
+@keyframes senseiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes senseiPulseRing {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.22);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+}
+
+@keyframes senseiBreathe {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.02) translateY(-2px);
+    }
+}
+
+@keyframes senseiTalkBob {
+    0% {
+        transform: scale(1.02) translateY(0);
+    }
+    100% {
+        transform: scale(1.035) translateY(-4px);
+    }
+}
+
+@keyframes senseiThinkTilt {
+    0% {
+        transform: scale(1.01) rotate(-1.5deg);
+    }
+    100% {
+        transform: scale(1.02) rotate(2deg);
+    }
+}
+
+@keyframes senseiHappyBounce {
+    0% {
+        transform: scale(1.02) translateY(0);
+    }
+    100% {
+        transform: scale(1.05) translateY(-7px);
+    }
+}
+
+/* ── RESPONSIVE MOBILE SENSEI ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .sensei-float-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .sensei-panel {
+        bottom: 0;
+        right: 0;
+        left: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 82vh;
+        border-radius: 24px 24px 0 0;
+        border-bottom: none;
+    }
+
+    .sensei-portrait-stage {
+        height: 180px;
+    }
+
+    .sensei-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sensei-float-tooltip {
+        display: none;
+    }
+}

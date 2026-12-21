@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Saikoto | Learn Japanese the Silent Way</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <style>
+        .about-section {
+            padding: 40px 0;
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header-center h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .section-header-center p {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .name-breakdown-card {
+            background: linear-gradient(135deg, rgba(32, 22, 34, 0.8), rgba(16, 14, 22, 0.85));
+            border: 1px solid rgba(229, 185, 90, 0.3);
+            border-radius: 20px;
+            padding: 35px 25px;
+            max-width: 640px;
+            margin: 30px auto 0;
+            text-align: center;
+        }
+
+        .name-formula {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 36px;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .name-part {
+            color: var(--sakura-pink);
+            background: rgba(255, 107, 157, 0.1);
+            border: 1px solid rgba(255, 107, 157, 0.25);
+            padding: 6px 18px;
+            border-radius: 12px;
+        }
+
+        .name-plus {
+            color: var(--gold);
+            font-size: 26px;
+        }
+
+        .name-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* Brush stroke animation on final CTA */
+        .cta-brush-kana {
+            font-size: 80px;
+            color: var(--sakura-pink);
+            opacity: 0.25;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: floatKana 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatKana {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-8px) rotate(3deg); }
+        }
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html" class="active">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+
+    <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<main class="page">
+
+    <!-- 1. HERO — "Why Saikoto?" -->
+    <section class="about-hero">
+        <div class="eyebrow" style="justify-content: center;">ABOUT SAIKOTO • LEARN JAPANESE THE SILENT WAY</div>
+        <h1>
+            Japanese shouldn't feel like memorizing.<br>
+            It should start feeling familiar.
+        </h1>
+        <p class="about-hero-sub">
+            Saikoto is built for learners who know some Japanese but still hesitate when they see a character, hear a phrase, or try to remember what they learned yesterday.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <a href="hiragana.html" class="primary-btn">Start Your Journey →</a>
+            <a href="#philosophy" class="secondary-btn">Our Philosophy</a>
+        </div>
+    </section>
+
+    <!-- 2. THE PROBLEM -->
+    <section class="about-section">
+        <div class="section-header-center">
+            <div class="eyebrow" style="justify-content: center;">THE LEARNER'S REALITY</div>
+            <h2>You learned it. But did you really remember it?</h2>
+            <p>Every Japanese learner encounters the same three stumbling blocks along the path.</p>
+        </div>
+
+        <div class="problem-grid">
+            <!-- CARD 1 -->
+            <div class="problem-card">
+                <div class="problem-icon">👁️</div>
+                <h3>"I recognize it… sometimes."</h3>
+                <p>You can identify hiragana in class, but a few days later they suddenly look unfamiliar.</p>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="problem-card">
+                <div class="problem-icon">🧠</div>
+                <h3>"I know this word!"</h3>
+                <p>You understand the meaning when someone tells you—but retrieving it yourself is harder.</p>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="problem-card">
+                <div class="problem-icon">⏱️</div>
+                <h3>"I studied yesterday."</h3>
+                <p>Inconsistent practice can make Japanese feel like starting over again and again.</p>
+            </div>
+        </div>
+
+        <div class="transition-statement">
+            🌸 Saikoto was created to break that cycle.
+        </div>
+    </section>
+
+    <!-- 3. THE SAIKOTO PHILOSOPHY -->
+    <section class="about-section" id="philosophy">
+        <div class="philosophy-container">
+            <div class="eyebrow" style="justify-content: center;">PHILOSOPHY</div>
+            <h2 style="font-size: 32px; font-weight: 800; color: #fff;">Learning that sticks.</h2>
+
+            <div class="philosophy-flow">
+                <div class="flow-step">SEE</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step">RECOGNIZE</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step">RECALL</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step">USE</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step">REPEAT</div>
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 15px; max-width: 620px; margin: 0 auto; line-height: 1.7;">
+                Saikoto focuses on active recall, repetition, and small interactions instead of asking learners to simply memorize long lists.
+            </p>
+        </div>
+    </section>
+
+    <!-- 4. LEARN THE SILENT WAY -->
+    <section class="silent-way-section">
+        <div class="silent-way-bg-kanji">静 黙 道 桜</div>
+        <div class="silent-way-content">
+            <div class="eyebrow" style="justify-content: center; color: var(--gold-light);">TAGLINE & SPIRIT</div>
+            <h2>Learn the Silent Way.</h2>
+            <p>You don't always need to speak loudly to make progress.</p>
+            <p>
+                Sometimes it's one character.<br>
+                One word.<br>
+                One sentence.<br>
+                One minute of practice.
+            </p>
+            <p style="color: var(--sakura-pink); font-weight: 700; font-size: 18px; margin-top: 15px;">
+                Small progress is still progress.
+            </p>
+        </div>
+    </section>
+
+    <!-- 5. WHAT MAKES SAIKOTO DIFFERENT? -->
+    <section class="about-section">
+        <div class="section-header-center">
+            <div class="eyebrow" style="justify-content: center;">CORE PILLARS</div>
+            <h2>What makes Saikoto different?</h2>
+            <p>Built from actual study workflows to ensure daily practice stays engaging and effective.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-tag">Foundation</div>
+                <h4>MEMORY LAB</h4>
+                <p>Turn characters into things you actually remember.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-tag">Adaptive Recall</div>
+                <h4>RESCUE MODE</h4>
+                <p>Bring weak characters back into practice.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-tag">Interactive</div>
+                <h4>PRACTICE</h4>
+                <p>Train recognition and recall through active practice.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-tag">Analytics</div>
+                <h4>PROGRESS</h4>
+                <p>See what you're improving and where you need more practice.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-tag">Motivation</div>
+                <h4>BADGES</h4>
+                <p>Give your learning milestones a visible identity.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-tag">Real Benchmark</div>
+                <h4>JLPT</h4>
+                <p>Connect everyday Japanese practice with JLPT preparation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. THE JOURNEY -->
+    <section class="about-section">
+        <div class="section-header-center">
+            <div class="eyebrow" style="justify-content: center;">ROADMAP</div>
+            <h2>One step at a time.</h2>
+        </div>
+
+        <div class="timeline-path">
+            <div class="timeline-node">HIRAGANA</div>
+            <div class="timeline-arrow">↓</div>
+            <div class="timeline-node">KATAKANA</div>
+            <div class="timeline-arrow">↓</div>
+            <div class="timeline-node">VOCABULARY</div>
+            <div class="timeline-arrow">↓</div>
+            <div class="timeline-node">KANJI</div>
+            <div class="timeline-arrow">↓</div>
+            <div class="timeline-node" style="opacity: 0.6; border-style: dashed;">GRAMMAR <small style="color:var(--sakura-pink);">(coming soon)</small></div>
+            <div class="timeline-arrow">↓</div>
+            <div class="timeline-node" style="border-color: var(--gold); color: var(--gold-light);">JLPT</div>
+        </div>
+
+        <p style="text-align: center; color: var(--text-muted); font-size: 15px; max-width: 600px; margin: 15px auto; line-height: 1.7; font-style: italic;">
+            "Saikoto isn't designed to make you finish Japanese quickly.<br>
+            It's designed to make you keep coming back to it."
+        </p>
+    </section>
+
+    <!-- 7. WHY "SAIKOTO"? -->
+    <section class="about-section">
+        <div class="section-header-center">
+            <div class="eyebrow" style="justify-content: center;">THE NAME</div>
+            <h2>Why Saikoto?</h2>
+            <p style="max-width: 540px; margin: 10px auto 0;">
+                Saikoto is a name created for this project.<br>
+                It doesn't need to be a Japanese word.<br>
+                It's a name for the journey we're building.
+            </p>
+        </div>
+
+        <div class="name-breakdown-card">
+            <div class="name-formula">
+                <span class="name-part">Sai</span>
+                <span class="name-plus">+</span>
+                <span class="name-part">Koto</span>
+            </div>
+            <div class="name-note">
+                "A personal identity + the things, words, and experiences that make up the journey."
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. BUILT BY A LEARNER -->
+    <section class="about-section">
+        <div class="section-header-center">
+            <div class="eyebrow" style="justify-content: center;">BEHIND THE CODE</div>
+            <h2>Built from the learner's side.</h2>
+        </div>
+
+        <div style="max-width: 600px; margin: 0 auto; text-align: center; color: var(--text-muted); font-size: 15px; line-height: 1.8;">
+            <p style="margin-bottom: 15px;">Saikoto started with a simple observation:</p>
+            <p style="font-weight: 700; color: #fff; font-size: 17px; margin-bottom: 15px;">
+                Learning Japanese is exciting.<br>
+                Remembering it is hard.
+            </p>
+            <p>
+                Instead of building another giant textbook, Saikoto focuses on the small moments that make learning stick.
+            </p>
+        </div>
+
+        <div class="creator-card">
+            <div class="creator-avatar">🌸</div>
+            <div class="creator-info">
+                <h3>Sai</h3>
+                <p>Developer • Japanese Learner • Curious Builder</p>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+                    Crafting lightweight tools that turn hesitation into familiarity.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FINAL CTA -->
+    <section class="final-cta-section">
+        <div class="cta-brush-kana">あ</div>
+        <h2>Your Japanese journey starts with one character.</h2>
+        <p>
+            You don't need to know everything.<br>
+            Just start.
+        </p>
+        <a href="hiragana.html" class="primary-btn" style="padding: 14px 36px; font-size: 16px;">
+            START LEARNING →
+        </a>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore 🗾</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

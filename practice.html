@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Arena & JLPT N5 Mock Exam | SaiKoto</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <link rel="stylesheet" href="assets/practice_arena.css">
+    <style>
+        .exam-container {
+            max-width: 680px;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .exam-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .exam-timer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .timer-badge {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--gold);
+            background: rgba(229, 185, 90, 0.12);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(229, 185, 90, 0.3);
+        }
+
+        .exam-type-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--sakura-pink);
+            text-transform: uppercase;
+        }
+
+        .exam-prompt {
+            font-size: 65px;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0 10px;
+            line-height: 1.1;
+        }
+
+        .exam-subtext {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .exam-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .exam-btn-opt {
+            background: rgba(20, 18, 26, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .exam-btn-opt:hover {
+            border-color: var(--sakura-pink);
+            background: rgba(50, 24, 38, 0.6);
+            transform: translateX(4px);
+        }
+
+        .exam-btn-opt.correct {
+            background: rgba(94, 229, 158, 0.2) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .exam-btn-opt.wrong {
+            background: rgba(255, 111, 138, 0.2) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        /* Results Screen */
+        .results-score-big {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(229, 185, 90, 0.3);
+            margin: 15px 0;
+        }
+
+        .results-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .summary-box {
+            background: #0d0c14;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px;
+        }
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep"></span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html" class="active">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+        <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<main class="page">
+    <div id="practiceDashboard" class="arena-dashboard">
+        <header class="page-header">
+            <div class="eyebrow">ASSESSMENT / TARGETED DRILLS & MOCK EXAM</div>
+            <h1>Practice Arena <img src="assets/illustrations/practice-katana.svg" alt="Practice" class="page-icon-img"></h1>
+            <p>Train under JLPT N5 exam conditions or target specific skills — sentence ordering, reading comprehension, tricky grammar contrasts, and audio listening.</p>
+        </header>
+
+        <!-- SECTION 1: Existing Examination -->
+        <section class="arena-section arena-featured-exam" aria-labelledby="arenaSectionExam">
+            <div class="arena-section-head">
+                <div>
+                    <div class="arena-section-kicker">Section 1 • Official Simulation</div>
+                    <h2 class="arena-section-title" id="arenaSectionExam">Comprehensive Mock Examination</h2>
+                </div>
+            </div>
+
+            <div class="exam-container">
+                <!-- 1. START CARD -->
+                <div class="exam-card" id="cardStart">
+                    <div class="arena-featured-left">
+                        <div class="arena-featured-icon" aria-hidden="true">⛩️</div>
+                        <div>
+                            <div class="arena-featured-badge">★ Featured Exam • Timed 30s / Question</div>
+                            <h2>JLPT N5 Proficiency Exam</h2>
+                            <p class="arena-featured-desc">
+                                10 mixed challenges covering Hiragana, Katakana, Kanji readings, Audio listening, and 718 N5 vocabulary items under real exam pressure.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="arena-featured-actions">
+                        <button class="primary-btn" style="padding: 14px 30px; font-size: 15px;" onclick="startExam()">
+                            Begin 10-Question Test ⚔️
+                        </button>
+                        <span class="arena-featured-meta">Mixed Kana, Kanji, Audio &amp; Vocab</span>
+                    </div>
+                </div>
+
+                <!-- 2. QUESTION CARD -->
+                <div class="exam-card" id="cardQuestion" style="display: none;">
+                    <div class="exam-timer-bar">
+                        <span class="exam-type-tag" id="qTypeTag">Hiragana Reading</span>
+                        <span style="font-size: 13px; color: var(--text-muted);" id="qIndexText">Question 1 / 10</span>
+                        <span class="timer-badge" id="timerBadge">⏱️ 00:30</span>
+                    </div>
+
+                    <div class="exam-prompt" id="qPrompt">あ</div>
+                    <div class="exam-subtext" id="qSubtext">Select the correct reading or definition</div>
+
+                    <button class="audio-icon-btn" id="qAudioBtn" style="margin: 0 auto 15px; display: none;" onclick="playQuestionAudio()">🔊 Play Audio</button>
+
+                    <div class="exam-options-grid" id="qOptions"></div>
+                </div>
+
+                <!-- 3. RESULTS CARD -->
+                <div class="exam-card" id="cardResults" style="display: none;">
+                    <div style="font-size: 42px;">🏆</div>
+                    <h2 style="font-size: 26px; margin-top: 6px;">Exam Complete!</h2>
+                    <div class="results-score-big" id="resultScore">80%</div>
+                    <div style="font-size: 14px; color: var(--sakura-pink); font-weight: 700;" id="resultRank">
+                        🌸 Superior Japanese Novice
+                    </div>
+
+                    <div class="results-summary-grid">
+                        <div class="summary-box">
+                            <div style="font-size: 11px; color: var(--text-muted);">CORRECT</div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--success);" id="statCorrect">8 / 10</div>
+                        </div>
+                        <div class="summary-box">
+                            <div style="font-size: 11px; color: var(--text-muted);">XP REWARD</div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--gold);" id="statXP">+50 XP</div>
+                        </div>
+                        <div class="summary-box">
+                            <div style="font-size: 11px; color: var(--text-muted);">TIME SPENT</div>
+                            <div style="font-size: 20px; font-weight: 800; color: #fff;" id="statTime">1m 12s</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center; margin-top: 25px; flex-wrap: wrap;">
+                        <button class="primary-btn" onclick="startExam()">Take Another Exam</button>
+                        <a href="vocabulary.html" class="secondary-btn">Review Vocab Lab</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Targeted Practice -->
+        <section class="arena-section" aria-labelledby="arenaSectionTargeted">
+            <div class="arena-section-head">
+                <div>
+                    <div class="arena-section-kicker">Section 2 • Skill Mastery</div>
+                    <h2 class="arena-section-title" id="arenaSectionTargeted">Targeted Practice</h2>
+                    <p class="arena-section-sub">Focused JLPT-style drills with full explanations, audio playback, and progress tracking.</p>
+                </div>
+            </div>
+
+            <div class="arena-targeted-grid">
+                <!-- Card 1 (Prominent): Sentence Ordering (★) -->
+                <article class="arena-card is-prominent">
+                    <div>
+                        <div class="arena-card-top">
+                            <div class="arena-card-icon-wrap">
+                                <div class="arena-card-icon" aria-hidden="true">★</div>
+                                <span class="arena-card-priority">JLPT Core • High Yield</span>
+                            </div>
+                            <div class="arena-card-stats">
+                                <span class="arena-stat-chip" id="arenaSoBankCount">40 Questions</span>
+                                <span class="arena-stat-chip is-best" id="arenaSoBest">Best: —</span>
+                            </div>
+                        </div>
+                        <h3 class="arena-card-title">Sentence Ordering (★)</h3>
+                        <p class="arena-card-desc">
+                            Arrange 4 scrambled fragments into natural Japanese word order and verify the ★ slot — just like JLPT Mondai 5.
+                        </p>
+                        <div class="arena-card-highlights">
+                            <span class="arena-highlight-tag">Actual Exam (★ 3rd slot)</span>
+                            <span class="arena-highlight-tag">Smart Retry Queue</span>
+                            <span class="arena-highlight-tag">25s Timed Challenge</span>
+                        </div>
+                    </div>
+                    <div class="arena-card-controls">
+                        <span class="arena-controls-label">Choose Training Mode</span>
+                        <div class="arena-mode-row">
+                            <button type="button" class="arena-mode-btn is-primary" onclick="SaiKotoPracticeArena.startSentenceOrdering('exam')">
+                                Actual Exam Mode
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startSentenceOrdering('smart')">
+                                Smart Practice
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startSentenceOrdering('challenge')">
+                                Challenge (15 Qs)
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 (Prominent): Dokkai – Reading Comprehension -->
+                <article class="arena-card is-prominent is-dokkai">
+                    <div>
+                        <div class="arena-card-top">
+                            <div class="arena-card-icon-wrap">
+                                <div class="arena-card-icon" aria-hidden="true">📖</div>
+                                <span class="arena-card-priority">JLPT Core • Passages</span>
+                            </div>
+                            <div class="arena-card-stats">
+                                <span class="arena-stat-chip" id="arenaDokkaiBankCount">12 Passages</span>
+                                <span class="arena-stat-chip is-best" id="arenaDokkaiBest">Best: —</span>
+                            </div>
+                        </div>
+                        <h3 class="arena-card-title">Dokkai – Reading Comprehension</h3>
+                        <p class="arena-card-desc">
+                            Read real-world notices, text messages, schedules, and short letters with vocab hints, audio reading, and detailed explanations.
+                        </p>
+                        <div class="arena-card-highlights">
+                            <span class="arena-highlight-tag">Notices &amp; Messages</span>
+                            <span class="arena-highlight-tag">Vocab Hints + Audio</span>
+                            <span class="arena-highlight-tag">3 Difficulty Tiers</span>
+                        </div>
+                    </div>
+                    <div class="arena-card-controls">
+                        <span class="arena-controls-label">Select Difficulty</span>
+                        <div class="arena-mode-row">
+                            <button type="button" class="arena-mode-btn is-primary" onclick="SaiKotoPracticeArena.startDokkai('All')">
+                                Mixed Levels
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startDokkai('Beginner')">
+                                Beginner
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startDokkai('Standard')">
+                                Standard
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startDokkai('Challenge')">
+                                Challenge
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Grammar Challenges -->
+                <article class="arena-card is-grammar">
+                    <div>
+                        <div class="arena-card-top">
+                            <div class="arena-card-icon-wrap">
+                                <div class="arena-card-icon" aria-hidden="true">⚡</div>
+                            </div>
+                            <div class="arena-card-stats">
+                                <span class="arena-stat-chip" id="arenaGrammarBankCount">20 Challenges</span>
+                                <span class="arena-stat-chip is-best" id="arenaGrammarBest">Best: —</span>
+                            </div>
+                        </div>
+                        <h3 class="arena-card-title">Grammar Challenges</h3>
+                        <p class="arena-card-desc">
+                            Master tricky N5 traps: particle contrasts (は vs が, に vs で), similar structures, verb forms, and contextual nuances.
+                        </p>
+                    </div>
+                    <div class="arena-card-controls">
+                        <span class="arena-controls-label">Focus Filter</span>
+                        <div class="arena-mode-row">
+                            <button type="button" class="arena-mode-btn is-primary" onclick="SaiKotoPracticeArena.startGrammarChallenges('All')">
+                                Mixed Challenges
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startGrammarChallenges('Particle Contrast')">
+                                Particles
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startGrammarChallenges('Similar Structures')">
+                                Similar Forms
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startGrammarChallenges('Verb Form')">
+                                Verb Forms
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Listening Challenges -->
+                <article class="arena-card is-listening">
+                    <div>
+                        <div class="arena-card-top">
+                            <div class="arena-card-icon-wrap">
+                                <div class="arena-card-icon" aria-hidden="true">🎧</div>
+                            </div>
+                            <div class="arena-card-stats">
+                                <span class="arena-stat-chip" id="arenaListeningBankCount">16 Audio Tasks</span>
+                                <span class="arena-stat-chip is-best" id="arenaListeningBest">Best: —</span>
+                            </div>
+                        </div>
+                        <h3 class="arena-card-title">Listening Challenges</h3>
+                        <p class="arena-card-desc">
+                            Train your ear with spoken dialogues and instant-response prompts featuring 0.7x slow playback and revealable transcripts.
+                        </p>
+                    </div>
+                    <div class="arena-card-controls">
+                        <span class="arena-controls-label">Exercise Type</span>
+                        <div class="arena-mode-row">
+                            <button type="button" class="arena-mode-btn is-primary" onclick="SaiKotoPracticeArena.startListeningChallenges('All')">
+                                All Listening
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startListeningChallenges('Conversation')">
+                                Conversations
+                            </button>
+                            <button type="button" class="arena-mode-btn" onclick="SaiKotoPracticeArena.startListeningChallenges('Response')">
+                                Quick Responses
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Daily Challenge -->
+        <section class="arena-section" aria-labelledby="arenaSectionDaily">
+            <div class="arena-section-head">
+                <div>
+                    <div class="arena-section-kicker">Section 3 • Optional Daily Set</div>
+                    <h2 class="arena-section-title" id="arenaSectionDaily">Daily Mixed Challenge</h2>
+                </div>
+            </div>
+
+            <div class="arena-daily-card">
+                <div class="arena-daily-info">
+                    <div class="arena-daily-top-meta">
+                        <span class="arena-daily-date" id="dailyChallengeDate">Today</span>
+                        <span id="dailyChallengeStatus">
+                            <span class="arena-daily-badge">✨ Ready • 6 Mixed Questions</span>
+                        </span>
+                    </div>
+                    <h3 class="arena-daily-title">Daily 6-Question Dojo Gauntlet</h3>
+                    <p class="arena-daily-desc">
+                        A curated daily mix of 2 Sentence Ordering (★), 2 Grammar Contrasts, 1 Dokkai passage question, and 1 Listening task for +10 XP per correct answer.
+                    </p>
+                </div>
+                <div class="arena-daily-actions">
+                    <button type="button" class="primary-btn" id="btnStartDaily" onclick="SaiKotoPracticeArena.startDailyChallenge(false)">
+                        Start Daily Challenge ⚔️
+                    </button>
+                    <button type="button" class="secondary-btn" onclick="SaiKotoPracticeArena.startDailyChallenge(true)">
+                        Shuffle Bonus Set
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Reusable Interactive Runner for Targeted Practice & Daily Challenge -->
+    <section id="practiceRunner" style="display: none;" aria-live="polite"></section>
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore 🗾</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/vocab_n5.js"></script>
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script src="assets/practice_data.js"></script>
+<script src="assets/practice_arena.js"></script>
+<script>
+const TOTAL_QUESTIONS = 10;
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+let timer = null;
+let secondsLeft = 30;
+let startTime = null;
+
+const hiraganaSample = { "あ":"a", "か":"ka", "さ":"sa", "た":"ta", "な":"na", "は":"ha", "ま":"ma", "や":"ya", "ら":"ra", "わ":"wa", "ん":"n", "ね":"ne", "き":"ki", "す":"su" };
+const katakanaSample = { "ア":"a", "カ":"ka", "サ":"sa", "タ":"ta", "ナ":"na", "ハ":"ha", "マ":"ma", "ヤ":"ya", "ラ":"ra", "ワ":"wa", "ン":"n", "シ":"shi", "ツ":"tsu", "コ":"ko" };
+const kanjiSample = [
+    { kanji:"日", meaning:"Day • Sun" }, { kanji:"月", meaning:"Moon • Month" },
+    { kanji:"火", meaning:"Fire" }, { kanji:"水", meaning:"Water" },
+    { kanji:"木", meaning:"Tree • Wood" }, { kanji:"金", meaning:"Gold • Money" },
+    { kanji:"人", meaning:"Person" }, { kanji:"山", meaning:"Mountain" },
+    { kanji:"川", meaning:"River" }, { kanji:"本", meaning:"Book • Origin" }
+];
+
+function generateQuestionSet() {
+    const set = [];
+    // 2 Hiragana
+    for (let i = 0; i < 2; i++) {
+        const keys = Object.keys(hiraganaSample);
+        const k = keys[Math.floor(Math.random() * keys.length)];
+        const correct = hiraganaSample[k];
+        let opts = [correct];
+        while (opts.length < 4) {
+            const r = hiraganaSample[keys[Math.floor(Math.random() * keys.length)]];
+            if (!opts.includes(r)) opts.push(r);
+        }
+        set.push({ type: 'Hiragana Reading', prompt: k, sub: 'What is the romaji reading for this character?', correct: correct, options: opts.sort(() => Math.random() - 0.5) });
+    }
+
+    // 2 Katakana
+    for (let i = 0; i < 2; i++) {
+        const keys = Object.keys(katakanaSample);
+        const k = keys[Math.floor(Math.random() * keys.length)];
+        const correct = katakanaSample[k];
+        let opts = [correct];
+        while (opts.length < 4) {
+            const r = katakanaSample[keys[Math.floor(Math.random() * keys.length)]];
+            if (!opts.includes(r)) opts.push(r);
+        }
+        set.push({ type: 'Katakana Signal', prompt: k, sub: 'Identify the katakana sound:', correct: correct, options: opts.sort(() => Math.random() - 0.5) });
+    }
+
+    // 2 Kanji
+    for (let i = 0; i < 2; i++) {
+        const k = kanjiSample[Math.floor(Math.random() * kanjiSample.length)];
+        let opts = [k.meaning];
+        while (opts.length < 4) {
+            const r = kanjiSample[Math.floor(Math.random() * kanjiSample.length)].meaning;
+            if (!opts.includes(r)) opts.push(r);
+        }
+        set.push({ type: 'Kanji Meaning', prompt: k.kanji, sub: 'What does this Kanji represent?', correct: k.meaning, options: opts.sort(() => Math.random() - 0.5) });
+    }
+
+    // 3 JLPT N5 Vocab
+    for (let i = 0; i < 3; i++) {
+        const v = jlptN5Vocab[Math.floor(Math.random() * jlptN5Vocab.length)];
+        let opts = [v.meaning];
+        while (opts.length < 4) {
+            const r = jlptN5Vocab[Math.floor(Math.random() * jlptN5Vocab.length)].meaning;
+            if (!opts.includes(r)) opts.push(r);
+        }
+        set.push({ type: 'JLPT N5 Vocabulary', prompt: v.kanji, sub: `[${v.furigana}] (${v.romaji}) Select meaning:`, correct: v.meaning, options: opts.sort(() => Math.random() - 0.5), speakText: v.kanji });
+    }
+
+    // 1 Audio Listening
+    const a = jlptN5Vocab[Math.floor(Math.random() * jlptN5Vocab.length)];
+    let aOpts = [a.meaning];
+    while (aOpts.length < 4) {
+        const r = jlptN5Vocab[Math.floor(Math.random() * jlptN5Vocab.length)].meaning;
+        if (!aOpts.includes(r)) aOpts.push(r);
+    }
+    set.push({ type: 'Audio Listening', prompt: '🎧', sub: 'Listen to the spoken Japanese word and identify its meaning:', correct: a.meaning, options: aOpts.sort(() => Math.random() - 0.5), speakText: a.kanji, isAudio: true });
+
+    return set.sort(() => Math.random() - 0.5);
+}
+
+function startExam() {
+    questions = generateQuestionSet();
+    currentIndex = 0;
+    score = 0;
+    startTime = Date.now();
+
+    document.getElementById('cardStart').style.display = 'none';
+    document.getElementById('cardResults').style.display = 'none';
+    document.getElementById('cardQuestion').style.display = 'block';
+
+    renderCurrentQuestion();
+}
+
+function renderCurrentQuestion() {
+    if (currentIndex >= TOTAL_QUESTIONS) {
+        finishExam();
+        return;
+    }
+
+    const q = questions[currentIndex];
+    document.getElementById('qTypeTag').textContent = q.type;
+    document.getElementById('qIndexText').textContent = `Question ${currentIndex + 1} / ${TOTAL_QUESTIONS}`;
+    document.getElementById('qPrompt').textContent = q.prompt;
+    document.getElementById('qSubtext').textContent = q.sub;
+
+    const aBtn = document.getElementById('qAudioBtn');
+    if (q.isAudio || q.speakText) {
+        aBtn.style.display = 'inline-flex';
+        if (q.isAudio) {
+            setTimeout(playQuestionAudio, 300);
+        }
+    } else {
+        aBtn.style.display = 'none';
+    }
+
+    const optGrid = document.getElementById('qOptions');
+    optGrid.innerHTML = '';
+    q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'exam-btn-opt';
+        btn.innerHTML = `<span>${opt}</span> <span>→</span>`;
+        btn.onclick = () => selectExamAnswer(opt, btn);
+        optGrid.appendChild(btn);
+    });
+
+    startQuestionTimer();
+}
+
+function playQuestionAudio() {
+    const q = questions[currentIndex];
+    if (q && q.speakText && window.saiAudio) {
+        window.saiAudio.speak(q.speakText);
+    }
+}
+
+function startQuestionTimer() {
+    clearInterval(timer);
+    secondsLeft = 25;
+    const badge = document.getElementById('timerBadge');
+    badge.textContent = `⏱️ 00:${secondsLeft < 10 ? '0' : ''}${secondsLeft}`;
+
+    timer = setInterval(() => {
+        secondsLeft--;
+        badge.textContent = `⏱️ 00:${secondsLeft < 10 ? '0' : ''}${secondsLeft}`;
+        if (secondsLeft <= 0) {
+            clearInterval(timer);
+            // Auto fail
+            selectExamAnswer('__TIMEOUT__', null);
+        }
+    }, 1000);
+}
+
+function selectExamAnswer(selected, btnEl) {
+    clearInterval(timer);
+    const q = questions[currentIndex];
+    const isCorrect = (selected === q.correct);
+
+    const buttons = document.querySelectorAll('.exam-btn-opt');
+    buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent.includes(q.correct)) b.classList.add('correct');
+        else if (b === btnEl && !isCorrect) b.classList.add('wrong');
+    });
+
+    if (isCorrect) {
+        score++;
+        if (window.saiAudio) window.saiAudio.playCorrectSound();
+    } else {
+        if (window.saiAudio) window.saiAudio.playWrongSound();
+    }
+
+    setTimeout(() => {
+        currentIndex++;
+        renderCurrentQuestion();
+    }, 1100);
+}
+
+function finishExam() {
+    clearInterval(timer);
+    document.getElementById('cardQuestion').style.display = 'none';
+    document.getElementById('cardResults').style.display = 'block';
+
+    const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
+    document.getElementById('resultScore').textContent = percent + '%';
+    document.getElementById('statCorrect').textContent = `${score} / ${TOTAL_QUESTIONS}`;
+
+    const earnedXP = score * 5;
+    document.getElementById('statXP').textContent = `+${earnedXP} XP`;
+
+    const totalSeconds = Math.round((Date.now() - startTime) / 1000);
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('statTime').textContent = `${m}m ${s}s`;
+
+    const rankEl = document.getElementById('resultRank');
+    if (percent === 100) rankEl.textContent = '🌟 Flawless Mastery • Torii Master';
+    else if (percent >= 80) rankEl.textContent = '🌸 Superior Japanese Novice';
+    else if (percent >= 60) rankEl.textContent = '🎌 Solid Foundation';
+    else rankEl.textContent = '🌱 Keep Practicing, Young Shinobi';
+
+    if (window.saiKotoAuth) {
+        window.saiKotoAuth.addXP(earnedXP);
+    }
+    if (window.saiAudio && percent >= 70) {
+        window.saiAudio.playLevelUpSound();
+    }
+}
+</script>
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

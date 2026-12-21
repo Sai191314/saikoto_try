@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Japan 🗾 | SaiKoto</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <style>
+        /* Explore Page Layout */
+        .explore-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .explore-title {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 6px 0;
+            background: linear-gradient(135deg, #ffffff 40%, var(--sakura-pale) 80%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .explore-subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Filter Controls */
+        .map-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 25px;
+            flex-wrap: wrap;
+        }
+
+        .map-filter-chip {
+            background: rgba(18, 16, 24, 0.85);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .map-filter-chip:hover,
+        .map-filter-chip.active {
+            border-color: var(--sakura-pink);
+            color: var(--sakura-pink);
+            background: rgba(255, 107, 157, 0.12);
+            box-shadow: 0 0 14px rgba(255, 107, 157, 0.15);
+        }
+
+        /* Main Workspace: Split Map & Location Panel */
+        .explore-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            transition: grid-template-columns 0.4s ease;
+            position: relative;
+        }
+
+        .explore-container.panel-open {
+            grid-template-columns: 1.25fr 1fr;
+        }
+
+        /* The Hero Map Stage */
+        .map-stage-card {
+            background: linear-gradient(145deg, rgba(20, 17, 26, 0.9), rgba(11, 10, 16, 0.95));
+            border: 1px solid rgba(255, 107, 157, 0.25);
+            border-radius: 24px;
+            padding: 25px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .map-stage-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 65% 55%, rgba(255, 107, 157, 0.06) 0%, transparent 60%),
+                radial-gradient(circle at 20% 70%, rgba(85, 234, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 15%, rgba(229, 185, 90, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .map-watermark {
+            position: absolute;
+            right: 4%;
+            bottom: 20px;
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.025);
+            pointer-events: none;
+            letter-spacing: 12px;
+            line-height: 1;
+        }
+
+        /* SVG Map Container */
+        .japan-svg-wrap {
+            width: 100%;
+            max-width: 820px;
+            height: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        svg.japan-map-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+        }
+
+        /* 47-Prefecture Vector Map Paths */
+        .prefecture-path {
+            fill: #191522;
+            stroke: rgba(255, 107, 157, 0.32);
+            stroke-width: 1.2;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            transition: fill 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
+            cursor: pointer;
+        }
+
+        .prefecture-path:hover {
+            fill: #2d203e;
+            stroke: var(--sakura-pink);
+            stroke-width: 2;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.6));
+        }
+
+        /* Prefectures with available learning/location content */
+        .prefecture-path.has-location {
+            fill: #241b32;
+            stroke: rgba(255, 107, 157, 0.5);
+            stroke-width: 1.4;
+        }
+
+        .prefecture-path.has-location:hover {
+            fill: #3b2854;
+            stroke: var(--sakura-pink);
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 14px rgba(255, 107, 157, 0.75));
+        }
+
+        .prefecture-path.active {
+            fill: #452c60 !important;
+            stroke: var(--gold) !important;
+            stroke-width: 2.5 !important;
+            filter: drop-shadow(0 0 15px rgba(229, 185, 90, 0.75));
+        }
+
+        /* Region Labels on Map */
+        .region-text {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            fill: rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+            user-select: none;
+            text-transform: uppercase;
+        }
+
+        .region-text-kanji {
+            font-size: 14px;
+            font-weight: 800;
+            fill: rgba(229, 185, 90, 0.25);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Dedicated Inset Box for Okinawa */
+        .okinawa-inset-box {
+            fill: rgba(14, 12, 19, 0.92);
+            stroke: rgba(255, 107, 157, 0.3);
+            stroke-dasharray: 4 4;
+            stroke-width: 1.4;
+            rx: 14;
+        }
+
+        .okinawa-inset-title {
+            font-size: 12px;
+            font-weight: 800;
+            fill: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .okinawa-inset-sub {
+            font-size: 9px;
+            font-weight: 600;
+            fill: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Map Marker Group */
+        .map-marker {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.25s ease;
+        }
+
+        .map-marker {
+    cursor: pointer;
+}
+
+.map-marker .marker-pin-circle,
+.map-marker .marker-icon-text {
+    transition: transform 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.map-marker:hover .marker-pin-circle,
+.map-marker.active .marker-pin-circle {
+    transform: scale(1.18);
+}
+
+.map-marker:hover .marker-icon-text,
+.map-marker.active .marker-icon-text {
+    transform: scale(1.15);
+}
+
+        .map-marker.dimmed {
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .marker-pulse {
+            fill: rgba(255, 107, 157, 0.25);
+            animation: markerPulse 2.4s infinite ease-out;
+            transform-origin: center;
+        }
+
+        @keyframes markerPulse {
+            0% { r: 10; opacity: 0.8; }
+            100% { r: 26; opacity: 0; }
+        }
+
+        .marker-pin-circle {
+            fill: #16121f;
+            stroke: var(--sakura-pink);
+            stroke-width: 2.2;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 157, 0.6));
+            transition: fill 0.2s, stroke 0.2s;
+        }
+
+        .map-marker.active .marker-pin-circle {
+            fill: var(--sakura-pink);
+            stroke: #fff;
+            filter: drop-shadow(0 0 14px var(--sakura-pink));
+        }
+
+        .marker-icon-text {
+            font-size: 12px;
+            user-select: none;
+            pointer-events: none;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .marker-label-tag {
+            font-size: 11px;
+            font-weight: 800;
+            fill: #ffffff;
+            stroke: #0d0a14;
+            stroke-width: 3px;
+            paint-order: stroke fill;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.9));
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Hover Tooltip (Over map) */
+        .map-hover-tooltip {
+            position: absolute;
+            background: rgba(18, 14, 24, 0.96);
+            border: 1px solid var(--sakura-pink);
+            border-radius: 12px;
+            padding: 8px 14px;
+            color: #fff;
+            pointer-events: none;
+            z-index: 50;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.75), 0 0 15px rgba(255, 107, 157, 0.3);
+            display: none;
+            transform: translate(-50%, -125%);
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .tooltip-kanji { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.1; }
+        .tooltip-en { font-size: 13px; font-weight: 700; color: var(--sakura-pink); margin-top: 1px; }
+        .tooltip-region { font-size: 10px; font-weight: 600; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px; }
+        .tooltip-hint {
+            font-size: 10px;
+            color: var(--sakura-pale);
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Location Details Panel */
+        .location-panel {
+            background: linear-gradient(145deg, rgba(24, 20, 32, 0.95), rgba(13, 11, 18, 0.98));
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            animation: slidePanel 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            max-height: 820px;
+            overflow-y: auto;
+        }
+
+        @keyframes slidePanel {
+            from { opacity: 0; transform: translateX(25px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .panel-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: var(--text-muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .panel-close-btn:hover {
+            color: #fff;
+            background: rgba(255, 107, 157, 0.3);
+        }
+
+        .loc-header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(229, 185, 90, 0.12);
+            border: 1px solid rgba(229, 185, 90, 0.3);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .loc-title-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+
+        .loc-kanji {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .loc-name-en {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--sakura-pink);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .loc-reading {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .loc-description {
+            color: #d0d0dc;
+            font-size: 14px;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Detail Cards Sections */
+        .loc-subheading {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--sakura-pink);
+            text-transform: uppercase;
+            margin: 16px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .loc-chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .loc-chip {
+            background: #110f17;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #eee;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .culture-list {
+            list-style: none;
+            margin-bottom: 18px;
+        }
+
+        .culture-list li {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            padding-left: 18px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .culture-list li::before {
+            content: "🌸";
+            position: absolute;
+            left: 0;
+            font-size: 10px;
+            top: 3px;
+        }
+
+        /* Japanese Learning Card inside Location Details */
+        .learn-japanese-box {
+            background: linear-gradient(135deg, rgba(32, 22, 34, 0.9), rgba(18, 14, 22, 0.95));
+            border: 1px solid rgba(229, 185, 90, 0.3);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .vocab-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .vocab-mini-card {
+            background: #0d0c14;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .vocab-mini-card:hover {
+            border-color: var(--sakura-pink);
+            background: rgba(255, 107, 157, 0.08);
+        }
+
+        .vocab-mini-kanji { font-size: 18px; font-weight: 700; color: #fff; }
+        .vocab-mini-furi { font-size: 10px; color: var(--sakura-pink); }
+        .vocab-mini-en { font-size: 11px; color: var(--text-muted); text-align: right; }
+
+        .sentence-box {
+            background: #09080e;
+            border-left: 3px solid var(--sakura-pink);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 14px;
+        }
+
+        .sentence-jp { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+        .sentence-furi { font-size: 12px; color: var(--sakura-pink); margin-bottom: 4px; }
+        .sentence-en { font-size: 13px; color: var(--gold-light); font-style: italic; }
+
+        .btn-speak-icon {
+            background: transparent;
+            border: none;
+            color: var(--sakura-pink);
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 6px;
+            transition: transform 0.2s;
+        }
+
+        .btn-speak-icon:hover {
+            transform: scale(1.2);
+        }
+
+        /* ================================================================
+           LOCATION PHOTO GALLERY (RESTORED HISTORICAL SPECIFICATION)
+           ================================================================ */
+        .loc-photo-gallery {
+            display: grid;
+            gap: 8px;
+            margin: 0 0 20px;
+            width: 100%;
+        }
+
+        /* 3 photos — large hero on left, 2 supporting on right */
+        .loc-photo-gallery[data-count="3"] {
+            grid-template-columns: 1.35fr 0.85fr;
+            grid-template-rows: 96px 96px;
+        }
+        .loc-photo-gallery[data-count="3"] .loc-photo-item:first-child {
+            grid-row: 1 / span 2;
+        }
+
+        /* 4 photos — large hero on left, 3 supporting on right */
+        .loc-photo-gallery[data-count="4"] {
+            grid-template-columns: 1.35fr 0.85fr;
+            grid-template-rows: repeat(3, 62px);
+        }
+        .loc-photo-gallery[data-count="4"] .loc-photo-item:first-child {
+            grid-row: 1 / span 3;
+        }
+
+        /* 5 photos — large hero on left, 4 supporting in 2x2 grid on right */
+        .loc-photo-gallery[data-count="5"] {
+            grid-template-columns: 1.35fr 0.85fr 0.85fr;
+            grid-template-rows: repeat(2, 96px);
+        }
+        .loc-photo-gallery[data-count="5"] .loc-photo-item:first-child {
+            grid-row: 1 / span 2;
+        }
+
+        /* Single or other photo count */
+        .loc-photo-gallery[data-count="1"] {
+            grid-template-columns: 1fr;
+            grid-template-rows: 200px;
+        }
+        .loc-photo-gallery:not([data-count="1"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) {
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            grid-auto-rows: 96px;
+        }
+
+        .loc-photo-item {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 107, 157, 0.22);
+            background: #0d0b12;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            user-select: none;
+        }
+
+        .loc-photo-item:hover {
+            border-color: rgba(255, 107, 157, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .loc-photo-item.active {
+            border: 2px solid var(--sakura-pink, #ff6b9d);
+            box-shadow: 0 0 14px rgba(255, 107, 157, 0.65);
+        }
+
+        .loc-photo-item.active::before {
+            content: "★";
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            z-index: 3;
+            font-size: 11px;
+            color: var(--gold, #e5b95a);
+            text-shadow: 0 0 6px rgba(0,0,0,0.9);
+        }
+
+        .loc-photo-item img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.45s ease, filter 0.45s ease, opacity 0.25s ease;
+        }
+
+        .loc-photo-item:hover img {
+            transform: scale(1.06);
+            filter: brightness(1.08);
+        }
+
+        .loc-photo-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 4, 8, 0.8) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .loc-photo-caption {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 8px;
+            z-index: 2;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .loc-photo-item:first-child .loc-photo-caption {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            white-space: normal;
+        }
+
+        .loc-photo-placeholder {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #14101e 0%, #0c0a12 100%);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 107, 157, 0.18);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .loc-photo-placeholder-icon {
+            font-size: 44px;
+            opacity: 0.55;
+        }
+
+        .loc-photo-placeholder-text {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Known For banner */
+        .loc-known-for {
+            background: linear-gradient(135deg, rgba(229, 185, 90, 0.08), rgba(255, 107, 157, 0.06));
+            border: 1px solid rgba(229, 185, 90, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #d8d0c8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .loc-known-for::before {
+            content: "✨";
+            margin-right: 7px;
+        }
+
+        /* Info grid sections */
+        .loc-info-section {
+            margin-bottom: 18px;
+        }
+
+        .loc-info-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .loc-info-list li {
+            font-size: 12.5px;
+            color: #c0bcd0;
+            padding-left: 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .loc-info-list.highlights li::before {
+            content: "📍";
+            position: absolute;
+            left: 0;
+            font-size: 10px;
+            top: 2px;
+        }
+
+        .loc-info-list.festivals li::before {
+            content: "🎎";
+            position: absolute;
+            left: 0;
+            font-size: 10px;
+            top: 2px;
+        }
+
+        
+
+        @media (max-width: 600px) {
+            .loc-photo-gallery[data-count="3"] {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 140px 85px;
+            }
+            .loc-photo-gallery[data-count="3"] .loc-photo-item:first-child {
+                grid-column: 1 / span 2;
+                grid-row: 1;
+            }
+
+            .loc-photo-gallery[data-count="4"] {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: 140px 80px;
+            }
+            .loc-photo-gallery[data-count="4"] .loc-photo-item:first-child {
+                grid-column: 1 / span 3;
+                grid-row: 1;
+            }
+
+            .loc-photo-gallery[data-count="5"] {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 140px 80px 80px;
+            }
+            .loc-photo-gallery[data-count="5"] .loc-photo-item:first-child {
+                grid-column: 1 / span 2;
+                grid-row: 1;
+            }
+        }
+        
+        @media (max-width: 950px) {
+            .explore-container.panel-open {
+                grid-template-columns: 1fr;
+            }
+            .map-stage-card {
+                min-height: 480px;
+                padding: 15px;
+            }
+            .vocab-mini-grid {
+                grid-template-columns: 1fr;
+            }
+            
+        }
+    </style>
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html" class="active">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+        <div class="nav-user-area" id="navUserArea">
+            <!-- Audio / Sound Toggle Button -->
+            <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+                🔊
+            </button>
+
+            <!-- Sakura Drifting Effect Button (Desktop) -->
+            <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+                🌸
+            </button>
+
+            <!-- Desktop Traveler Profile Pill -->
+            
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+                <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+                <div class="user-pill-info">
+                    <span class="user-pill-name" id="userPillName">Guest</span>
+                    <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Profile Button -->
+            <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+                <span id="mobileAvatarIcon">🦊</span>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+</nav>
+
+<!-- MAIN EXPLORE PAGE -->
+<main class="page">
+
+    <!-- EXPLORE HEADER -->
+    <header class="explore-header">
+        <div class="eyebrow" style="justify-content: center;">GEOGRAPHICAL CULTURE & LANGUAGE EXPLORER</div>
+        <h1 class="explore-title">
+            <span>🗾</span> EXPLORE JAPAN
+        </h1>
+        <p class="explore-subtitle">
+            Discover Japan through its places, food, culture and language. Click any geographical location marker on the map to explore.
+        </p>
+    </header>
+
+    <!-- FILTER BUTTONS -->
+    <div class="map-filter-bar">
+        <button class="map-filter-chip active" onclick="filterMapCategory('all', this)">
+            🗾 All Locations (10)
+        </button>
+        <button class="map-filter-chip" onclick="filterMapCategory('culture', this)">
+            ⛩️ Ancient Shrines & Culture
+        </button>
+        <button class="map-filter-chip" onclick="filterMapCategory('food', this)">
+            🍜 Street Food & Ramen
+        </button>
+        <button class="map-filter-chip" onclick="filterMapCategory('historical', this)">
+            🏯 Castles & Heritage
+        </button>
+        <button class="map-filter-chip" onclick="filterMapCategory('metropolis', this)">
+            🏙️ Megacity & Port
+        </button>
+        <button class="map-filter-chip" onclick="filterMapCategory('nature', this)">
+            🌸 Snow & Coral Nature
+        </button>
+    </div>
+
+    <!-- MAIN MAP WORKSPACE -->
+    <div class="explore-container" id="exploreContainer">
+        
+        <!-- LEFT/MAIN: JAPAN SVG MAP STAGE -->
+        <section class="map-stage-card">
+            <div class="map-watermark">日本国</div>
+
+            <!-- HOVER TOOLTIP -->
+            <div class="map-hover-tooltip" id="mapTooltip">
+                <div class="tooltip-kanji" id="ttKanji">京都</div>
+                <div class="tooltip-en" id="ttEn">Kyoto</div>
+                <div class="tooltip-region" id="ttRegion">Kansai</div>
+            </div>
+
+            <!-- SVG MAP OF JAPAN -->
+            <div class="japan-svg-wrap">
+                <svg class="japan-map-svg" viewBox="0 0 1000 820" xmlns="http://www.w3.org/2000/svg">
+                    
+                    <!-- BACKGROUND SEAS / CURRENTS -->
+                    <rect x="0" y="0" width="1000" height="820" fill="transparent" />
+
+                    <!-- SUBTLE CARTOGRAPHIC GRID (Lat/Long guide lines) -->
+                    <g opacity="0.04" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 6">
+                        <line x1="200" y1="0" x2="200" y2="820" />
+                        <line x1="400" y1="0" x2="400" y2="820" />
+                        <line x1="600" y1="0" x2="600" y2="820" />
+                        <line x1="800" y1="0" x2="800" y2="820" />
+                        <line x1="0" y1="200" x2="1000" y2="200" />
+                        <line x1="0" y1="400" x2="1000" y2="400" />
+                        <line x1="0" y1="600" x2="1000" y2="600" />
+                    </g>
+
+                    <!-- REGION LABELS (Watermark style) -->
+                    <text x="790" y="110" class="region-text">HOKKAIDO</text>
+                    <text x="790" y="130" class="region-text-kanji">北海道</text>
+
+                    <text x="780" y="340" class="region-text">TOHOKU</text>
+                    <text x="780" y="360" class="region-text-kanji">東北</text>
+
+                    <text x="720" y="490" class="region-text">KANTO</text>
+                    <text x="720" y="510" class="region-text-kanji">関東</text>
+
+                    <text x="600" y="490" class="region-text">CHUBU</text>
+                    <text x="600" y="510" class="region-text-kanji">中部</text>
+
+                    <text x="500" y="525" class="region-text">KANSAI</text>
+                    <text x="500" y="545" class="region-text-kanji">近畿</text>
+
+                    <text x="390" y="535" class="region-text">CHUGOKU</text>
+                    <text x="390" y="555" class="region-text-kanji">中国</text>
+
+                    <text x="440" y="670" class="region-text">SHIKOKU</text>
+                    <text x="440" y="690" class="region-text-kanji">四国</text>
+
+                    <text x="270" y="670" class="region-text">KYUSHU</text>
+                    <text x="270" y="690" class="region-text-kanji">九州</text>
+
+                    <!-- OKINAWA INSET BOX (Southwest) -->
+                    <g id="okinawaInsetGroup">
+                        <rect x="35" y="595" width="195" height="195" class="okinawa-inset-box" />
+                        <text x="48" y="620" class="okinawa-inset-title">沖縄県 / Okinawa</text>
+                        <text x="48" y="635" class="okinawa-inset-sub">Ryukyu Archipelago</text>
+                    </g>
+
+                    <!-- PREFECTURES LAYER (47 authentic vector shapes) -->
+                    <g id="prefecturesGroup"></g>
+
+                    <!-- MARKERS LAYER (10 featured cities at exact coordinates) -->
+                    <g id="markersGroup"></g>
+                </svg>
+            </div>
+
+            <!-- INSTRUCTION NOTE -->
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 15px; display: flex; align-items: center; gap: 8px;">
+                <span>💡</span> Hover any prefecture or pin to explore • Click marker to inspect food, culture & Japanese vocabulary.
+            </div>
+        </section>
+
+        <!-- RIGHT: LOCATION DETAILS PANEL -->
+        <aside class="location-panel" id="locationPanel">
+            <button class="panel-close-btn" onclick="closeLocationPanel()" title="Close details">✕</button>
+
+            <div id="panelContent">
+                <!-- Injected dynamically from japanLocations database -->
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore Japan</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-copy">
+        <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+        <p>A personal journey project by Sai</p>
+            </div>
+        <div class="footer-social">
+        <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — Instagram brand icon -->
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with SaiKoto on LinkedIn" class="social-icon social-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — LinkedIn brand icon -->
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+            </svg>
+        </a>
+        <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on X (Twitter)" class="social-icon social-x">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — X (Twitter) brand icon -->
+                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+            </svg>
+        </a>
+        <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                <!-- Font Awesome Free 6.x — GitHub brand icon -->
+                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+        </a>
+    </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/japan_locations.js?v=2"></script>
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+
+<script>
+let activeLocationId = null;
+let activePrefectureId = null;
+let currentFilter = 'all';
+
+// Render 47 Prefectures
+function renderJapanMap() {
+    const prefGroup = document.getElementById('prefecturesGroup');
+    if (!prefGroup || typeof japanPrefectures === 'undefined') return;
+    prefGroup.innerHTML = '';
+
+    japanPrefectures.forEach(pref => {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('class', `prefecture-path ${pref.hasLocation ? 'has-location' : ''}`);
+        path.setAttribute('id', `pref-${pref.id}`);
+        path.setAttribute('d', pref.path);
+        path.setAttribute('data-id', pref.id);
+
+        // Hover events for prefecture tooltip
+        path.addEventListener('mouseenter', (e) => {
+            if (!activeLocationId) {
+                showPrefectureTooltip(pref, e);
+            }
+        });
+
+        path.addEventListener('mouseleave', () => {
+            hideTooltip();
+        });
+
+        // Click prefecture
+        path.addEventListener('click', () => {
+            if (pref.locationId) {
+                selectLocation(pref.locationId);
+            } else {
+                selectPrefecture(pref.id);
+            }
+        });
+
+        prefGroup.appendChild(path);
+    });
+}
+
+// Render City Markers on the SVG map
+function renderMapMarkers() {
+    const group = document.getElementById('markersGroup');
+    if (!group || typeof japanCityCoords === 'undefined' || typeof japanLocations === 'undefined') return;
+    group.innerHTML = '';
+
+    japanCityCoords.forEach(cityCoord => {
+        const loc = japanLocations.find(l => l.id === cityCoord.id);
+        if (!loc) return;
+
+        // Filtering affects city/location markers only - map stays visible
+        const isVisible = (currentFilter === 'all') || (loc.category === currentFilter);
+        if (!isVisible) return;
+
+        const isActive = (activeLocationId === loc.id);
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', `map-marker ${isActive ? 'active' : ''}`);
+        g.setAttribute('id', `marker-${loc.id}`);
+        g.setAttribute('transform', `translate(${cityCoord.x}, ${cityCoord.y})`);
+
+        // Pulsing radar ring
+        const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pulse.setAttribute('class', 'marker-pulse');
+        pulse.setAttribute('cx', '0');
+        pulse.setAttribute('cy', '0');
+        pulse.setAttribute('r', '11');
+
+        // Pin base circle
+        const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pin.setAttribute('class', 'marker-pin-circle');
+        pin.setAttribute('cx', '0');
+        pin.setAttribute('cy', '0');
+        pin.setAttribute('r', '12');
+
+        // Pin emoji icon
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        icon.setAttribute('class', 'marker-icon-text');
+        icon.setAttribute('x', '0');
+        icon.setAttribute('y', '0');
+        icon.textContent = loc.icon;
+
+        // Smart collision-free label positioning
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('class', 'marker-label-tag');
+
+        let lx = 0, ly = 23, anchor = 'middle';
+        switch (cityCoord.labelPos) {
+            case 'top':
+                lx = 0; ly = -16; anchor = 'middle'; break;
+            case 'right':
+                lx = 16; ly = -2; anchor = 'start'; break;
+            case 'bottom-right':
+                lx = 16; ly = 13; anchor = 'start'; break;
+            case 'bottom-left':
+                lx = -16; ly = 13; anchor = 'end'; break;
+            case 'bottom':
+                lx = 0; ly = 23; anchor = 'middle'; break;
+            case 'top-left':
+                lx = -16; ly = -6; anchor = 'end'; break;
+            case 'left':
+                lx = -16; ly = 4; anchor = 'end'; break;
+        }
+
+        label.setAttribute('x', lx);
+        label.setAttribute('y', ly);
+        label.setAttribute('text-anchor', anchor);
+        label.textContent = loc.name;
+
+        g.appendChild(pulse);
+        g.appendChild(pin);
+        g.appendChild(icon);
+        g.appendChild(label);
+
+        // Hover events for tooltip
+        g.addEventListener('mouseenter', (e) => {
+            e.stopPropagation();
+            showTooltip(loc, cityCoord.x, cityCoord.y);
+        });
+        g.addEventListener('mouseleave', hideTooltip);
+
+        // Click event to open details
+        g.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectLocation(loc.id);
+        });
+
+        group.appendChild(g);
+    });
+}
+
+function highlightPrefecture(prefId) {
+    document.querySelectorAll('.prefecture-path').forEach(p => p.classList.remove('active'));
+    if (prefId) {
+        const activePath = document.getElementById(`pref-${prefId}`);
+        if (activePath) activePath.classList.add('active');
+    }
+}
+
+function showTooltip(loc, cx, cy) {
+    const tt = document.getElementById('mapTooltip');
+    const svgWrap = document.querySelector('.japan-svg-wrap');
+    const svgRect = svgWrap.getBoundingClientRect();
+
+    const scaleX = svgRect.width / 1000;
+    const scaleY = svgRect.height / 820;
+
+    const left = cx * scaleX;
+    const top = cy * scaleY;
+
+    document.getElementById('ttKanji').textContent = loc.japanese;
+    document.getElementById('ttEn').textContent = loc.name;
+    document.getElementById('ttRegion').textContent = `${loc.region} Region • ${loc.category.toUpperCase()}`;
+    
+    let hintEl = document.getElementById('ttHint');
+    if (!hintEl) {
+        hintEl = document.createElement('div');
+        hintEl.id = 'ttHint';
+        hintEl.className = 'tooltip-hint';
+        tt.appendChild(hintEl);
+    }
+    hintEl.textContent = '📍 Click to explore places, food & vocabulary';
+
+    tt.style.left = `${left}px`;
+    tt.style.top = `${top - 14}px`;
+    tt.style.display = 'block';
+}
+
+function showPrefectureTooltip(pref, e) {
+    const tt = document.getElementById('mapTooltip');
+    const svgWrap = document.querySelector('.japan-svg-wrap');
+    const svgRect = svgWrap.getBoundingClientRect();
+
+    const cx = pref.center.x || (e.clientX - svgRect.left);
+    const cy = pref.center.y || (e.clientY - svgRect.top);
+
+    const scaleX = svgRect.width / 1000;
+    const scaleY = svgRect.height / 820;
+
+    const left = cx * scaleX;
+    const top = cy * scaleY;
+
+    document.getElementById('ttKanji').textContent = pref.nameJa;
+    document.getElementById('ttEn').textContent = pref.name;
+    document.getElementById('ttRegion').textContent = `${pref.region} Region • ${pref.regionJa}`;
+
+    let hintEl = document.getElementById('ttHint');
+    if (!hintEl) {
+        hintEl = document.createElement('div');
+        hintEl.id = 'ttHint';
+        hintEl.className = 'tooltip-hint';
+        tt.appendChild(hintEl);
+    }
+    hintEl.textContent = pref.hasLocation 
+        ? `📍 Featured: ${pref.name} • Click to inspect` 
+        : `More information about ${pref.name} is coming soon.`;
+
+    tt.style.left = `${left}px`;
+    tt.style.top = `${top - 14}px`;
+    tt.style.display = 'block';
+}
+
+function hideTooltip() {
+    document.getElementById('mapTooltip').style.display = 'none';
+}
+
+function selectLocation(id) {
+    const loc = japanLocations.find(l => l.id === id);
+    if (!loc) return;
+
+    activeLocationId = id;
+    const pref = japanPrefectures.find(p => p.locationId === id);
+    activePrefectureId = pref ? pref.id : null;
+    
+    highlightPrefecture(activePrefectureId);
+    renderMapMarkers();
+
+    // Open side panel
+    const container = document.getElementById('exploreContainer');
+    const panel = document.getElementById('locationPanel');
+    const content = document.getElementById('panelContent');
+
+    container.classList.add('panel-open');
+    panel.style.display = 'flex';
+
+    // Pronounce city name with Japanese TTS
+    if (window.saiAudio) {
+        window.saiAudio.speak(loc.japanese);
+    }
+
+    content.innerHTML = `
+        <div>
+            <!-- RESTORED LOCATION PHOTO GALLERY -->
+            ${(() => {
+                const photos = loc.images || loc.photos || (loc.image ? [{ src: loc.image, caption: loc.name }] : []);
+                if (!photos.length) {
+                    return `
+                        <div class="loc-photo-placeholder">
+                            <div class="loc-photo-placeholder-icon">${loc.icon}</div>
+                            <div class="loc-photo-placeholder-text">${loc.name}</div>
+                        </div>`;
+                }
+                return `
+                    <div class="loc-photo-gallery" id="locPhotoGallery" data-count="${photos.length}" aria-label="Photos of ${loc.name}">
+                        ${photos.map((photo, index) => `
+                            <div class="loc-photo-item ${index === 0 ? 'active' : ''}"
+                                 onclick="switchLocPhoto(${index})"
+                                 onkeydown="if(event.key==='Enter'||event.key===' ')switchLocPhoto(${index})"
+                                 tabindex="0"
+                                 role="button"
+                                 aria-label="${(photo.caption || photo.label || photo.alt || loc.name).replace(/"/g, '&quot;')}"
+                                 title="${(photo.caption || photo.label || photo.alt || loc.name).replace(/"/g, '&quot;')}">
+                                <img src="${photo.src}"
+                                     alt="${(photo.caption || photo.alt || loc.name).replace(/"/g, '&quot;')}"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.src=this.src.replace(/\\.(webp|jpg|jpeg)/, '.svg')">
+                                <span class="loc-photo-caption">${photo.caption || photo.label || photo.alt || loc.name}</span>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            })()}
+
+            <div class="loc-header-badge">
+                <span>${loc.icon}</span> ${loc.region} Region
+            </div>
+
+            <div class="loc-title-row">
+                <span class="loc-kanji">${loc.japanese}</span>
+                <span class="loc-name-en">${loc.name}</span>
+                <button class="btn-speak-icon" onclick="speakText('${loc.japanese}')" title="Pronounce ${loc.name}">🔊</button>
+            </div>
+            <div class="loc-reading">${loc.reading} • ${loc.romaji}</div>
+
+            <p class="loc-description">
+                ${loc.description}
+            </p>
+
+            <!-- KNOWN FOR -->
+            ${loc.knownFor ? `<div class="loc-known-for">${loc.knownFor}</div>` : ''}
+
+            <!-- PLACES TO SEE -->
+            <div class="loc-subheading">📍 Places to See</div>
+            <ul class="loc-info-list highlights loc-info-section">
+                ${(loc.highlights || loc.famousPlaces || []).map(p => `<li>${p}</li>`).join('')}
+            </ul>
+
+            <!-- FOOD -->
+            <div class="loc-subheading">🍜 Iconic Foods</div>
+            <div class="loc-chip-grid">
+                ${loc.foods.map(f => `<span class="loc-chip">${f}</span>`).join('')}
+            </div>
+
+            <!-- FESTIVALS & CULTURE -->
+            ${(loc.festivals && loc.festivals.length) ? `
+                <div class="loc-subheading">🎎 Festivals & Culture</div>
+                <ul class="loc-info-list festivals loc-info-section">
+                    ${loc.festivals.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+            ` : `
+                <!-- CULTURAL HIGHLIGHTS fallback -->
+                <div class="loc-subheading">🌸 Cultural Highlights</div>
+                <ul class="culture-list">
+                    ${loc.culture.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+            `}
+
+            <!-- 🇯🇵 LEARN JAPANESE -->
+            <div class="learn-japanese-box">
+                <div style="font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;">
+                    🇯🇵 LEARN JAPANESE • LOCAL ESSENTIALS
+                </div>
+
+                <div class="vocab-mini-grid">
+                    ${loc.vocabulary.map(v => `
+                        <div class="vocab-mini-card" onclick="speakText('${v.kanji}')" title="Click to hear speech">
+                            <div>
+                                <div class="vocab-mini-furi">${v.furigana}</div>
+                                <div class="vocab-mini-kanji">${v.kanji}</div>
+                            </div>
+                            <div class="vocab-mini-en">${v.meaning} 🔊</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="sentence-box">
+                    <div style="font-size: 10px; color: var(--gold); font-weight: 700; margin-bottom: 4px;">EXAMPLE SENTENCE</div>
+                    <div class="sentence-jp">${loc.exampleSentence.japanese} <button class="btn-speak-icon" onclick="speakText('${loc.exampleSentence.japanese}')">🔊</button></div>
+                    <div class="sentence-furi">${loc.exampleSentence.furigana}</div>
+                    <div class="sentence-en">"${loc.exampleSentence.english}"</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 10px;">
+            <a href="vocabulary.html" class="primary-btn" style="flex: 1;">Practice N5 Vocab →</a>
+            <button class="secondary-btn" onclick="closeLocationPanel()">Back to Map</button>
+        </div>
+    `;
+
+    // Smooth scroll panel into view on mobile
+    if (window.innerWidth <= 950) {
+        panel.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function selectPrefecture(prefId) {
+    const pref = japanPrefectures.find(p => p.id === prefId);
+    if (!pref) return;
+
+    if (pref.locationId) {
+        selectLocation(pref.locationId);
+        return;
+    }
+
+    activePrefectureId = prefId;
+    activeLocationId = null;
+    highlightPrefecture(prefId);
+    renderMapMarkers();
+
+    const container = document.getElementById('exploreContainer');
+    const panel = document.getElementById('locationPanel');
+    const content = document.getElementById('panelContent');
+
+    container.classList.add('panel-open');
+    panel.style.display = 'flex';
+
+    if (window.saiAudio) {
+        window.saiAudio.speak(pref.nameJa);
+    }
+
+    content.innerHTML = `
+        <div>
+            <div class="loc-header-badge">
+                <span>🗾</span> ${pref.region} Region • ${pref.regionJa}
+            </div>
+
+            <div class="loc-title-row">
+                <span class="loc-kanji">${pref.nameJa}</span>
+                <span class="loc-name-en">${pref.name}</span>
+                <button class="btn-speak-icon" onclick="speakText('${pref.nameJa}')" title="Pronounce ${pref.name}">🔊</button>
+            </div>
+            <div class="loc-reading">${pref.fullName} • Japan Prefecture #${pref.id}</div>
+
+            <div style="background: rgba(255, 107, 157, 0.08); border: 1px solid rgba(255, 107, 157, 0.25); border-radius: 16px; padding: 24px; margin: 25px 0; text-align: center;">
+                <div style="font-size: 28px; margin-bottom: 8px;">🗾</div>
+                <div style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px;">
+                    More information about ${pref.name} is coming soon.
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin: 0 auto; max-width: 330px; line-height: 1.5;">
+                    Detailed cultural and learning guides are currently available for our 10 featured destinations. Click any highlighted marker on the map to explore!
+                </p>
+            </div>
+
+            <div style="margin-top: 10px;">
+                <div style="font-size: 11px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">
+                    ✨ FEATURED DESTINATIONS
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    ${japanLocations.map(l => `
+                        <button class="map-filter-chip" style="font-size: 12px; padding: 6px 12px;" onclick="selectLocation('${l.id}')">
+                            ${l.icon} ${l.name}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 10px;">
+            <a href="vocabulary.html" class="primary-btn" style="flex: 1;">Practice N5 Vocab →</a>
+            <button class="secondary-btn" onclick="closeLocationPanel()">Back to Map</button>
+        </div>
+    `;
+
+    if (window.innerWidth <= 950) {
+        panel.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function closeLocationPanel() {
+    activeLocationId = null;
+    activePrefectureId = null;
+    highlightPrefecture(null);
+    const container = document.getElementById('exploreContainer');
+    const panel = document.getElementById('locationPanel');
+    container.classList.remove('panel-open');
+    panel.style.display = 'none';
+    renderMapMarkers();
+}
+
+function speakText(txt) {
+    if (window.saiAudio) {
+        window.saiAudio.speak(txt);
+    }
+}
+
+function switchLocPhoto(index) {
+    const gallery = document.getElementById('locPhotoGallery');
+    if (!gallery) return;
+    const items = gallery.querySelectorAll('.loc-photo-item');
+    if (items.length <= 1 || index === 0 || !items[index]) return;
+
+    const heroItem = items[0];
+    const clickedItem = items[index];
+
+    const heroImg = heroItem.querySelector('img');
+    const heroCap = heroItem.querySelector('.loc-photo-caption');
+    const clickedImg = clickedItem.querySelector('img');
+    const clickedCap = clickedItem.querySelector('.loc-photo-caption');
+
+    if (!heroImg || !clickedImg) return;
+
+    // Smooth opacity fade out
+    heroImg.style.opacity = '0';
+    clickedImg.style.opacity = '0';
+
+    setTimeout(() => {
+        // Swap attributes
+        const tempSrc = heroImg.src;
+        const tempAlt = heroImg.alt;
+        const tempCap = heroCap ? heroCap.textContent : '';
+
+        heroImg.src = clickedImg.src;
+        heroImg.alt = clickedImg.alt;
+        if (heroCap && clickedCap) heroCap.textContent = clickedCap.textContent;
+
+        clickedImg.src = tempSrc;
+        clickedImg.alt = tempAlt;
+        if (clickedCap) clickedCap.textContent = tempCap;
+
+        // Smooth opacity fade in
+        heroImg.style.opacity = '1';
+        clickedImg.style.opacity = '1';
+
+        // Pulse active highlight
+        items.forEach(it => it.classList.remove('active'));
+        heroItem.classList.add('active');
+    }, 160);
+}
+
+function filterMapCategory(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.map-filter-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMapMarkers();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderJapanMap();
+    renderMapMarkers();
+});
+</script>
+
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>

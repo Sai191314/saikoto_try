@@ -1,0 +1,454 @@
+/**
+ * SaiKoto Sensei Assistant — Canonical Character Assistant Controller
+ * ---------------------------------------------------------------------
+ * Official character assistant integration for SaiKoto Japanese learning platform.
+ * Features:
+ * - Uses the canonical character artwork (images/sensei/sensei_canonical.jpg)
+ * - Expression states: IDLE, LISTENING, THINKING, TALKING, HAPPY, CONFUSED
+ * - Context-aware tips and guidance for Kanji, Hiragana, Katakana, Vocab & Explore
+ * - Japanese pronunciation synthesis via window.saiAudio
+ * - Floating assistant widget with smooth animations and responsive mobile bottom sheet
+ */
+
+(function () {
+    'use strict';
+
+    const SENSEI_ARTWORK_SRC = 'images/sensei/sensei_canonical.jpg';
+
+    // State definitions with aura colors and descriptions
+    const STATES = {
+        idle: {
+            name: 'IDLE',
+            label: 'Sensei is Present',
+            auraColor: 'rgba(255, 107, 157, 0.28)',
+            pillClass: ''
+        },
+        listening: {
+            name: 'LISTENING',
+            label: 'Attentive',
+            auraColor: 'rgba(94, 229, 158, 0.35)',
+            pillClass: 'listening'
+        },
+        thinking: {
+            name: 'THINKING',
+            label: 'Contemplating',
+            auraColor: 'rgba(85, 234, 255, 0.4)',
+            pillClass: 'thinking'
+        },
+        talking: {
+            name: 'TALKING',
+            label: 'Speaking Wisdom',
+            auraColor: 'rgba(229, 185, 90, 0.45)',
+            pillClass: 'talking'
+        },
+        happy: {
+            name: 'HAPPY',
+            label: 'Pleased with You!',
+            auraColor: 'rgba(255, 107, 157, 0.55)',
+            pillClass: 'happy'
+        },
+        confused: {
+            name: 'CONFUSED',
+            label: 'Puzzled',
+            auraColor: 'rgba(255, 111, 138, 0.4)',
+            pillClass: 'confused'
+        }
+    };
+
+    // Page-specific wisdom & tips
+    const PAGE_TIPS = {
+        'kanji.html': [
+            {
+                jp: '一画一画、心を込めて。',
+                en: 'Draw each stroke with intention. Remember: horizontal strokes flow left-to-right, and vertical strokes flow top-to-bottom.',
+                action: 'stroke'
+            },
+            {
+                jp: '部首を見れば意味がわかる。',
+                en: 'Look closely at the radicals (部首). For example, 木 gives life to trees and forest characters, while 氵 brings water.',
+                action: 'radical'
+            },
+            {
+                jp: '毎日五文字で世界が変わる。',
+                en: 'Completing your Daily 5 Kanji every morning will unlock over 1,800 words before the year ends.',
+                action: 'daily'
+            }
+        ],
+        'hiragana.html': [
+            {
+                jp: '平仮名は水の流れのように。',
+                en: 'Hiragana curves should flow smoothly like water. Do not rush; keep your brush movement circular and relaxed.',
+                action: 'curve'
+            },
+            {
+                jp: '声に出して書いてみよう。',
+                en: 'Say each mora out loud as you trace it. Pairing vocal rhythm with muscle memory doubles retention speed.',
+                action: 'voice'
+            }
+        ],
+        'katakana.html': [
+            {
+                jp: '片仮名は刀の刃のように鋭く。',
+                en: 'Katakana glyphs are sharp like katana blades! Keep your corner angles crisp, distinct from soft Hiragana.',
+                action: 'sharp'
+            },
+            {
+                jp: 'シとツ、ソとンの違いに注意。',
+                en: 'Careful with シ (shi) and ツ (tsu)! Shi strokes flow upward from the left; Tsu strokes fall downward from the top.',
+                action: 'distinction'
+            }
+        ],
+        'vocabulary.html': [
+            {
+                jp: '言葉は文脈で生きる。',
+                en: 'Words truly come alive inside sentences. Always examine the sample phrase after learning any single word.',
+                action: 'context'
+            }
+        ],
+        'explore.html': [
+            {
+                jp: '旅をしながら言葉を覚える。',
+                en: 'Travel through Japan’s 47 prefectures. From Nara’s ancient sacred deer to Kyoto’s bamboo groves, culture breathes life into vocabulary.',
+                action: 'travel'
+            }
+        ],
+        'default': [
+            {
+                jp: '継続は力なり。',
+                en: 'Consistency is power (継続は力なり). Even five mindful minutes of Japanese today will take you forward.',
+                action: 'general'
+            },
+            {
+                jp: '静けさの中に学びがある。',
+                en: 'SaiKoto teaches the Silent Way. Observe, recognize the patterns, write, and recall.',
+                action: 'general'
+            }
+        ]
+    };
+
+    class SenseiAssistant {
+        constructor() {
+            this.currentState = 'idle';
+            this.isOpen = false;
+            this.activePage = this._detectPage();
+            this.dom = {};
+
+            this._initDOM();
+            this._bindEvents();
+            this._bindGlobalHooks();
+        }
+
+        _detectPage() {
+            const path = window.location.pathname;
+            const filename = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
+            return filename;
+        }
+
+        _initDOM() {
+            // 1. Floating button
+            const floatBtn = document.createElement('button');
+            floatBtn.type = 'button';
+            floatBtn.className = 'sensei-float-btn';
+            floatBtn.id = 'senseiFloatBtn';
+            floatBtn.setAttribute('aria-label', 'Consult SaiKoto Sensei');
+            floatBtn.innerHTML = `
+                <div class="sensei-float-pulse"></div>
+                <div class="sensei-float-avatar-wrap">
+                    <img src="${SENSEI_ARTWORK_SRC}" alt="SaiKoto Sensei" class="sensei-float-avatar-img">
+                </div>
+                <div class="sensei-float-status-dot" id="senseiFloatDot"></div>
+                <div class="sensei-float-tooltip" id="senseiFloatTooltip">
+                    🌸 Tap to consult Sensei
+                </div>
+            `;
+
+            // 2. Backdrop
+            const backdrop = document.createElement('div');
+            backdrop.className = 'sensei-panel-backdrop';
+            backdrop.id = 'senseiBackdrop';
+
+            // 3. Expanded Panel
+            const panel = document.createElement('div');
+            panel.className = 'sensei-panel';
+            panel.id = 'senseiPanel';
+            panel.setAttribute('role', 'dialog');
+            panel.setAttribute('aria-modal', 'true');
+            panel.setAttribute('aria-label', 'SaiKoto Sensei Assistant');
+
+            panel.innerHTML = `
+                <!-- HEADER -->
+                <div class="sensei-panel-header">
+                    <div class="sensei-panel-title-wrap">
+                        <span style="font-size: 18px;">⛩️</span>
+                        <div class="sensei-panel-title">SaiKoto Sensei • 先生</div>
+                        <span class="sensei-state-pill" id="senseiStatePill">IDLE</span>
+                    </div>
+                    <button type="button" class="sensei-panel-close" id="senseiCloseBtn" aria-label="Close Sensei panel">✕</button>
+                </div>
+
+                <!-- BODY -->
+                <div class="sensei-panel-body">
+                    <!-- CANONICAL ARTWORK PORTRAIT STAGE -->
+                    <div class="sensei-portrait-stage" id="senseiStage" data-state="idle">
+                        <div class="sensei-stage-aura-glow" id="senseiAura"></div>
+                        <img src="${SENSEI_ARTWORK_SRC}" alt="SaiKoto Sensei Canonical Artwork" class="sensei-canonical-img" id="senseiImg">
+                        <div class="sensei-stage-vignette"></div>
+                    </div>
+
+                    <!-- SPEECH / GUIDANCE BUBBLE -->
+                    <div class="sensei-speech-bubble" id="senseiBubble">
+                        <div class="sensei-speech-jp">
+                            <span id="senseiJpText">こんにちは！今日も一緒に学びましょう。</span>
+                            <button type="button" class="sensei-listen-btn" id="senseiSpeakBtn" title="Listen to Japanese">🔊 Speak</button>
+                        </div>
+                        <div class="sensei-speech-text" id="senseiEnText">
+                            Welcome! I am your silent study companion. Practice handwriting, explore culture, and build your Japanese fluency one stroke at a time.
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE ACTIONS -->
+                    <div class="sensei-actions-grid">
+                        <button type="button" class="sensei-action-btn" id="btnAskTip">
+                            <span>💡</span> <span>Learning Wisdom</span>
+                        </button>
+                        <button type="button" class="sensei-action-btn" id="btnStrokeTip">
+                            <span>✍️</span> <span>Handwriting Tip</span>
+                        </button>
+                        <button type="button" class="sensei-action-btn" id="btnGreeting">
+                            <span>🌸</span> <span>Hear Greeting</span>
+                        </button>
+                        <button type="button" class="sensei-action-btn" id="btnEncourage">
+                            <span>🔥</span> <span>Sensei Cheer</span>
+                        </button>
+                    </div>
+
+                    <!-- EXPRESSION STATE SELECTOR (PHASE 1 TESTING) -->
+                    <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-top: 4px;">
+                        Sensei States (Phase 1 Inspection)
+                    </div>
+                    <div class="sensei-states-row">
+                        <button type="button" class="sensei-state-tag active" data-state="idle">IDLE</button>
+                        <button type="button" class="sensei-state-tag" data-state="listening">LISTENING</button>
+                        <button type="button" class="sensei-state-tag" data-state="thinking">THINKING</button>
+                        <button type="button" class="sensei-state-tag" data-state="talking">TALKING</button>
+                        <button type="button" class="sensei-state-tag" data-state="happy">HAPPY</button>
+                        <button type="button" class="sensei-state-tag" data-state="confused">CONFUSED</button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(floatBtn);
+            document.body.appendChild(backdrop);
+            document.body.appendChild(panel);
+
+            this.dom.floatBtn = floatBtn;
+            this.dom.floatDot = floatBtn.querySelector('#senseiFloatDot');
+            this.dom.backdrop = backdrop;
+            this.dom.panel = panel;
+            this.dom.closeBtn = panel.querySelector('#senseiCloseBtn');
+            this.dom.stage = panel.querySelector('#senseiStage');
+            this.dom.aura = panel.querySelector('#senseiAura');
+            this.dom.statePill = panel.querySelector('#senseiStatePill');
+            this.dom.jpText = panel.querySelector('#senseiJpText');
+            this.dom.enText = panel.querySelector('#senseiEnText');
+            this.dom.speakBtn = panel.querySelector('#senseiSpeakBtn');
+            this.dom.btnAskTip = panel.querySelector('#btnAskTip');
+            this.dom.btnStrokeTip = panel.querySelector('#btnStrokeTip');
+            this.dom.btnGreeting = panel.querySelector('#btnGreeting');
+            this.dom.btnEncourage = panel.querySelector('#btnEncourage');
+            this.dom.stateTags = panel.querySelectorAll('.sensei-state-tag');
+
+            // Initial contextual advice
+            this.giveContextualTip();
+        }
+
+        _bindEvents() {
+            this.dom.floatBtn.addEventListener('click', () => this.togglePanel());
+            this.dom.closeBtn.addEventListener('click', () => this.closePanel());
+            this.dom.backdrop.addEventListener('click', () => this.closePanel());
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && this.isOpen) {
+                    this.closePanel();
+                }
+            });
+
+            // Action buttons
+            this.dom.btnAskTip.addEventListener('click', () => {
+                this.giveContextualTip(true);
+            });
+
+            this.dom.btnStrokeTip.addEventListener('click', () => {
+                this.say(
+                    '筆順とバランスが美しさの鍵。',
+                    '<strong>Handwriting Rule:</strong> Write horizontal strokes left-to-right, vertical strokes top-to-bottom. If a character has a box (like 口 or 国), draw the left side, then top-right corner, fill the inside, and close the bottom last!',
+                    'talking'
+                );
+            });
+
+            this.dom.btnGreeting.addEventListener('click', () => {
+                const hour = new Date().getHours();
+                let jp = 'こんにちは！';
+                let en = 'Konnichiwa! Welcome back to SaiKoto. Ready for today\'s practice?';
+                if (hour < 11) {
+                    jp = 'おはようございます！';
+                    en = 'Good morning (おはようございます)! Early morning study builds lasting memory.';
+                } else if (hour >= 18) {
+                    jp = 'こんばんは！お疲れ様です。';
+                    en = 'Good evening (こんばんは)! A great time to review your streak and relax.';
+                }
+                this.say(jp, en, 'talking', true);
+            });
+
+            this.dom.btnEncourage.addEventListener('click', () => {
+                const cheers = [
+                    { jp: '素晴らしい！よく頑張っていますね。', en: 'Subarashii! You are making genuine progress. Keep this flame alive!' },
+                    { jp: '千里の道も一歩から。', en: 'A journey of a thousand miles begins with a single step (千里の道も一歩から).' },
+                    { jp: 'その調子！漢字も仮名もあなたの味方です。', en: 'That\'s the spirit! Every character you write becomes a permanent friend.' }
+                ];
+                const choice = cheers[Math.floor(Math.random() * cheers.length)];
+                this.say(choice.jp, choice.en, 'happy', true);
+            });
+
+            this.dom.speakBtn.addEventListener('click', () => {
+                const text = this.dom.jpText.textContent;
+                this.speak(text);
+            });
+
+            // Expression tester tags
+            this.dom.stateTags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    const st = tag.getAttribute('data-state');
+                    this.setState(st);
+                });
+            });
+        }
+
+        _bindGlobalHooks() {
+            // Hook into handwriting recognizer events if available
+            window.addEventListener('saiHandwritingResult', (e) => {
+                const res = e.detail;
+                if (!res) return;
+                if (res.status === 'high') {
+                    this.say(
+                        `お見事！見事な「${res.character}」です。`,
+                        `Marvelous calligraphy! Your character <strong>${res.character}</strong> was recognized with ${res.score}% accuracy. +10 XP awarded!`,
+                        'happy',
+                        false
+                    );
+                } else if (res.status === 'medium') {
+                    this.say(
+                        `惜しい！もう少しです。`,
+                        `Very close on <strong>${res.character}</strong> (${res.score}%). Check your stroke balance and give it another try!`,
+                        'thinking',
+                        false
+                    );
+                } else if (res.status === 'low') {
+                    this.say(
+                        `もう一度、手本を見て書いてみよう。`,
+                        `Study the reference guide for <strong>${res.character}</strong> and trace carefully. You can do this!`,
+                        'listening',
+                        false
+                    );
+                }
+            });
+        }
+
+        /* ── SENSEI STATE SWITCHER ────────────────────────────────────────── */
+
+        setState(stateName, durationMs) {
+            const targetState = STATES[stateName.toLowerCase()] ? stateName.toLowerCase() : 'idle';
+            this.currentState = targetState;
+            const def = STATES[targetState];
+
+            // Update stage attribute
+            this.dom.stage.setAttribute('data-state', targetState);
+
+            // Update state pill
+            this.dom.statePill.textContent = def.name;
+            this.dom.statePill.className = 'sensei-state-pill ' + (def.pillClass || '');
+
+            // Update aura glow
+            this.dom.aura.style.background = `radial-gradient(circle, ${def.auraColor} 0%, transparent 70%)`;
+
+            // Update floating button status dot
+            this.dom.floatDot.className = 'sensei-float-status-dot ' + (def.pillClass || '');
+
+            // Update state selector row
+            this.dom.stateTags.forEach(t => {
+                t.classList.toggle('active', t.getAttribute('data-state') === targetState);
+            });
+
+            // Optional auto-revert
+            if (durationMs && durationMs > 0 && targetState !== 'idle') {
+                clearTimeout(this._stateTimer);
+                this._stateTimer = setTimeout(() => {
+                    this.setState('idle');
+                }, durationMs);
+            }
+        }
+
+        /* ── SPEECH & DIALOGUE ────────────────────────────────────────────── */
+
+        say(jpText, enText, state = 'talking', autoSpeak = false) {
+            this.dom.jpText.textContent = jpText;
+            this.dom.enText.innerHTML = enText;
+
+            const duration = Math.min(8000, Math.max(3000, jpText.length * 350));
+            this.setState(state || 'talking', duration);
+
+            if (autoSpeak) {
+                this.speak(jpText);
+            }
+        }
+
+        speak(text) {
+            if (window.saiAudio && typeof window.saiAudio.speak === 'function') {
+                this.setState('talking', 3500);
+                window.saiAudio.speak(text);
+            }
+        }
+
+        giveContextualTip(forceRandom = false) {
+            const page = this.activePage;
+            const pool = PAGE_TIPS[page] || PAGE_TIPS['default'];
+            const tip = pool[Math.floor(Math.random() * pool.length)];
+
+            this.say(tip.jp, tip.en, 'idle', false);
+        }
+
+        /* ── PANEL TOGGLE ─────────────────────────────────────────────────── */
+
+        togglePanel() {
+            if (this.isOpen) this.closePanel();
+            else this.openPanel();
+        }
+
+        openPanel() {
+            this.isOpen = true;
+            this.dom.backdrop.classList.add('active');
+            this.dom.panel.classList.add('active');
+            this.dom.floatBtn.style.opacity = '0.4';
+            this.dom.closeBtn.focus();
+        }
+
+        closePanel() {
+            this.isOpen = false;
+            this.dom.backdrop.classList.remove('active');
+            this.dom.panel.classList.remove('active');
+            this.dom.floatBtn.style.opacity = '1';
+        }
+    }
+
+    // Auto-initialize when DOM is ready
+    function initSensei() {
+        if (window.saiKotoSensei) return;
+        window.saiKotoSensei = new SenseiAssistant();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSensei);
+    } else {
+        initSensei();
+    }
+})();

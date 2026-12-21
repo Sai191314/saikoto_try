@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070d">
+    <title>JLPT Study — Official N5 Master Learning Hub | SaiKoto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/sensei_assistant.css">
+    <link rel="stylesheet" href="assets/jlpt_study.css">
+</head>
+<body class="preloader-active">
+<!-- PRELOADER -->
+<div id="saikotoPreloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <img src="assets/logo.jpg" alt="SaiKoto">
+        </div>
+        <div class="preloader-tagline">Learn Japanese the Silent Way</div>
+        <div class="preloader-spinner"></div>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="SaiKoto">
+        <span class="logo-text">SaiKoto</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="curriculum.html">CURRICULUM ⛩️</a>
+        <a href="explore.html">EXPLORE 🗾</a>
+        <a href="hiragana.html">HIRAGANA</a>
+        <a href="katakana.html">KATAKANA</a>
+        <a href="kanji.html">KANJI</a>
+                <div class="nav-item-dropdown" id="jlptStudyDropdown">
+            <a href="jlpt-study.html" class="nav-link-dropdown-trigger active" id="navJlptStudy" aria-haspopup="true" aria-expanded="false">
+                JLPT STUDY <span class="dropdown-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu" role="menu" aria-label="JLPT Study Navigation">
+                <div class="nav-dropdown-hierarchy-header">
+                    <span class="hierarchy-badge">JLPT STUDY</span>
+                    <span class="hierarchy-sep">›</span>
+                    <span class="hierarchy-level">JLPT N5</span>
+                    <span class="hierarchy-desc">8 Categories</span>
+                </div>
+                <div class="nav-dropdown-grid">
+                    <a href="vocabulary.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📚</span>
+                        <span class="dd-info">
+                            <strong>Vocabulary</strong>
+                            <small>750 Essential N5 Words</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#verbs" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⚡</span>
+                        <span class="dd-info">
+                            <strong>Verbs</strong>
+                            <small>157 Actions & Conjugations</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#adjectives" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🌸</span>
+                        <span class="dd-info">
+                            <strong>Adjectives</strong>
+                            <small>53 い & な Descriptors</small>
+                        </span>
+                    </a>
+                    <a href="kanji.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🈳</span>
+                        <span class="dd-info">
+                            <strong>Kanji</strong>
+                            <small>103 Characters & Compounds</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#grammar" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">⛩️</span>
+                        <span class="dd-info">
+                            <strong>Grammar</strong>
+                            <small>10 Structural Blueprints</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#counters" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🔢</span>
+                        <span class="dd-info">
+                            <strong>Counters & Expressions</strong>
+                            <small>82 Units & Daily Phrases</small>
+                        </span>
+                    </a>
+                    <a href="jlpt-study.html#listening" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">🎧</span>
+                        <span class="dd-info">
+                            <strong>Listening & Reading</strong>
+                            <small>Task Dialogues & Realia</small>
+                        </span>
+                    </a>
+                    <a href="practice.html" class="nav-dropdown-link" role="menuitem">
+                        <span class="dd-icon">📝</span>
+                        <span class="dd-info">
+                            <strong>Practice Tests</strong>
+                            <small>Timed JLPT Simulations</small>
+                        </span>
+                    </a>
+                </div>
+                <div class="nav-dropdown-footer">
+                    <a href="jlpt-study.html" class="nav-dropdown-hub-btn">Open JLPT Study Dashboard →</a>
+                </div>
+            </div>
+        </div>
+        <a href="practice.html">PRACTICE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="profile.html">PROFILE</a>
+    </div>
+
+    <div class="nav-user-area" id="navUserArea">
+        <button class="nav-control-btn sound-control-btn" id="audioToggleBtn" type="button" title="Toggle Japanese Audio & Sounds" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleAudioUI(this)" aria-label="Toggle Audio">
+            🔊
+        </button>
+        <button class="nav-control-btn sakura-control-btn" id="sakuraToggleBtn" type="button" title="Toggle Falling Sakura Petals" onclick="if(window.saiKotoAuth) saiKotoAuth.toggleSakuraUI(this)" aria-label="Toggle Sakura Petals">
+            🌸
+        </button>
+        
+
+<div class="user-pill desktop-user-pill" id="userPill" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Open Traveler Profile" role="button" tabindex="0">
+            <span class="user-avatar-icon" id="userPillAvatar">🦊</span>
+            <div class="user-pill-info">
+                <span class="user-pill-name" id="userPillName">Guest</span>
+                <span class="user-pill-level" id="userPillLevel">Lv.1 • 🔥 1</span>
+            </div>
+        </div>
+        <button class="nav-control-btn mobile-profile-btn" id="mobileProfileBtn" type="button" onclick="if(window.saiKotoAuth) saiKotoAuth.openProfileModal()" title="Traveler Profile" aria-label="Open Traveler Profile">
+            <span id="mobileAvatarIcon">🦊</span>
+        </button>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<main class="page">
+
+    <!-- BREADCRUMB HIERARCHY -->
+    <nav class="jlpt-breadcrumb" aria-label="Breadcrumb Navigation">
+        <a href="jlpt-study.html">JLPT STUDY</a>
+        <span class="bc-sep">›</span>
+        <a href="jlpt-study.html#all">JLPT N5</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-target" id="bcActiveCategory">All Categories Overview</span>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header" style="text-align: left; margin-bottom: 26px;">
+        <div class="eyebrow">LEARN / JLPT / ARCHITECTURE</div>
+        <h1>JLPT Study Hub ⛩️</h1>
+        <p>Comprehensive preparation syllabus for the Japanese Language Proficiency Test. Systematic mastery across 8 essential competencies from core vocabulary to timed mock exam simulations.</p>
+    </header>
+
+    <!-- LEVEL SELECTOR TABS -->
+    <div class="jlpt-level-bar" id="jlptLevelBar">
+        <button class="level-tab active" id="tab-n5" onclick="SaiJlptStudy.switchCategory('all')">
+            JLPT N5
+            <span class="tab-badge">8 Core Categories • Active</span>
+        </button>
+        <button class="level-tab locked" id="tab-n4" title="JLPT N4 Roadmap in development">
+            JLPT N4
+            <span class="tab-badge">Coming Soon</span>
+        </button>
+        <button class="level-tab locked" id="tab-n3" title="JLPT N3 Roadmap in development">
+            JLPT N3
+            <span class="tab-badge">Coming Soon</span>
+        </button>
+        <button class="level-tab locked" id="tab-n2" title="JLPT N2 Roadmap in development">
+            JLPT N2
+            <span class="tab-badge">Coming Soon</span>
+        </button>
+        <button class="level-tab locked" id="tab-n1" title="JLPT N1 Roadmap in development">
+            JLPT N1
+            <span class="tab-badge">Coming Soon</span>
+        </button>
+    </div>
+
+    <!-- READINESS GAUGE OVERVIEW CARD -->
+    <section class="readiness-card">
+        <div class="readiness-gauge-side">
+            <div class="radial-gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 140 140">
+                    <defs>
+                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff6b9d" />
+                            <stop offset="100%" stop-color="#e5b95a" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="gauge-bg" cx="70" cy="70" r="58" />
+                    <circle class="gauge-fill" id="gaugeCircleFill" cx="70" cy="70" r="58" stroke-dasharray="364.4" stroke-dashoffset="364.4" />
+                </svg>
+                <div class="gauge-inner-text">
+                    <span class="gauge-percentage" id="overallReadinessPercent">0%</span>
+                    <span class="gauge-sub">Readiness</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="readiness-details-side">
+            <div class="readiness-header">
+                <h2>JLPT N5 Master Readiness Matrix</h2>
+                <p>Live readiness calculated across all 8 official syllabus categories: Vocabulary, Verbs, Adjectives, Kanji, Grammar Blueprints, Counters & Expressions, Listening Dialogues, and Practice Drills.</p>
+            </div>
+            <div class="readiness-metrics-grid">
+                <div class="r-metric-box">
+                    <div class="r-metric-val" id="statTotalVocabMastered">0</div>
+                    <div class="r-metric-lbl">Words Mastered</div>
+                </div>
+                <div class="r-metric-box">
+                    <div class="r-metric-val" id="statTotalKanjiMastered">0</div>
+                    <div class="r-metric-lbl">Kanji Learned</div>
+                </div>
+                <div class="r-metric-box">
+                    <div class="r-metric-val" id="statTotalGrammarMastered">0</div>
+                    <div class="r-metric-lbl">Grammar Blueprints</div>
+                </div>
+                <div class="r-metric-box">
+                    <div class="r-metric-val" id="statBestMockScore">--</div>
+                    <div class="r-metric-lbl">Best Mock Score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORY FILTER / SWITCHER BAR -->
+    <div class="category-switcher-bar" id="categorySwitcherBar">
+        <button class="cat-nav-pill active" data-target="all" onclick="SaiJlptStudy.switchCategory('all')">
+            <span>🧭</span> All Categories Overview <span class="pill-count">8</span>
+        </button>
+        <button class="cat-nav-pill" data-target="vocabulary" onclick="SaiJlptStudy.switchCategory('vocabulary')">
+            <span>📚</span> 1. Vocabulary
+        </button>
+        <button class="cat-nav-pill" data-target="verbs" onclick="SaiJlptStudy.switchCategory('verbs')">
+            <span>⚡</span> 2. Verbs
+        </button>
+        <button class="cat-nav-pill" data-target="adjectives" onclick="SaiJlptStudy.switchCategory('adjectives')">
+            <span>🌸</span> 3. Adjectives
+        </button>
+        <button class="cat-nav-pill" data-target="kanji" onclick="SaiJlptStudy.switchCategory('kanji')">
+            <span>🈳</span> 4. Kanji
+        </button>
+        <button class="cat-nav-pill" data-target="grammar" onclick="SaiJlptStudy.switchCategory('grammar')">
+            <span>⛩️</span> 5. Grammar
+        </button>
+        <button class="cat-nav-pill" data-target="counters" onclick="SaiJlptStudy.switchCategory('counters')">
+            <span>🔢</span> 6. Counters & Expressions
+        </button>
+        <button class="cat-nav-pill" data-target="listening" onclick="SaiJlptStudy.switchCategory('listening')">
+            <span>🎧</span> 7. Listening & Reading
+        </button>
+        <button class="cat-nav-pill" data-target="practice" onclick="SaiJlptStudy.switchCategory('practice')">
+            <span>📝</span> 8. Practice Tests
+        </button>
+    </div>
+
+    <!-- ── 8 CATEGORIES OVERVIEW GRID ──────────────────────── -->
+    <section class="jlpt-categories-grid" id="categoriesOverviewGrid">
+
+        <!-- 1. VOCABULARY -->
+        <div class="cat-card" id="card-cat-vocab">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 01 • N5</span>
+                    <span class="cat-num">01 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">📚</span>
+                    <h3 class="cat-title">Vocabulary</h3>
+                </div>
+                <p class="cat-desc">489 essential N5 everyday nouns, adverbs, and core words with furigana reading, romaji, and native audio speech.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">N5 Core Lexicon</span>
+                        <span class="cat-prog-val" id="progLabelVocab">0 / 489 Mastered</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillVocab" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">Nouns</span>
+                    <span class="cat-tag">Adverbs</span>
+                    <span class="cat-tag">Audio TTS</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('vocabulary')">
+                        Study Words ➔
+                    </button>
+                    <a href="vocabulary.html" class="cat-btn-lab" title="Launch Dictionary & Flashcards">Full Lab ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. VERBS -->
+        <div class="cat-card" id="card-cat-verbs">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 02 • N5</span>
+                    <span class="cat-num">02 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">⚡</span>
+                    <h3 class="cat-title">Verbs</h3>
+                </div>
+                <p class="cat-desc">157 action verbs categorized by Group 1 (Godan), Group 2 (Ichidan), and Group 3 (Irregular) with Masu, Te, and Nai forms.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">Verb Conjugations</span>
+                        <span class="cat-prog-val" id="progLabelVerbs">0 / 157 Mastered</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillVerbs" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">Group 1 (Godan)</span>
+                    <span class="cat-tag">Group 2 (Ichidan)</span>
+                    <span class="cat-tag">Te-form</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('verbs')">
+                        Study Verbs ➔
+                    </button>
+                    <a href="vocabulary.html?category=Verb" class="cat-btn-lab" title="Filter Verbs in Vocab Lab">Full Lab ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ADJECTIVES -->
+        <div class="cat-card" id="card-cat-adjectives">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 03 • N5</span>
+                    <span class="cat-num">03 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">🌸</span>
+                    <h3 class="cat-title">Adjectives</h3>
+                </div>
+                <p class="cat-desc">53 essential い-adjectives and な-adjectives with past (~かった / でした) and negative (~くない) inflection rules.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">Adjective Inflection</span>
+                        <span class="cat-prog-val" id="progLabelAdjectives">0 / 53 Mastered</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillAdjectives" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">い-Adjectives</span>
+                    <span class="cat-tag">な-Adjectives</span>
+                    <span class="cat-tag">Past & Negative</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('adjectives')">
+                        Study Adjectives ➔
+                    </button>
+                    <a href="vocabulary.html?category=Adjective" class="cat-btn-lab" title="Filter Adjectives in Vocab Lab">Full Lab ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. KANJI -->
+        <div class="cat-card" id="card-cat-kanji">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 04 • N5</span>
+                    <span class="cat-num">04 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">🈳</span>
+                    <h3 class="cat-title">Kanji</h3>
+                </div>
+                <p class="cat-desc">122 foundational N5 characters with stroke orders, On/Kun readings, and 59 real-world compound combinations (日本, 電車, etc.).</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">N5 Kanji Mastery</span>
+                        <span class="cat-prog-val" id="progLabelKanji">0 / 122 Mastered</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillKanji" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">122 Characters</span>
+                    <span class="cat-tag">On / Kun</span>
+                    <span class="cat-tag">59 Compounds</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('kanji')">
+                        Study Kanji ➔
+                    </button>
+                    <a href="kanji.html" class="cat-btn-lab" title="Open Full Kanji Lab">Full Lab ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. GRAMMAR -->
+        <div class="cat-card" id="card-cat-grammar">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 05 • N5</span>
+                    <span class="cat-num">05 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">⛩️</span>
+                    <h3 class="cat-title">Grammar</h3>
+                </div>
+                <p class="cat-desc">10 essential N5 structural blueprints: particle nuances (は vs が, に vs で), sentence order (SOV), polite forms, and te-form connections.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">Structural Blueprints</span>
+                        <span class="cat-prog-val" id="progLabelGrammar">0 / 10 Blueprints</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillGrammar" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">Particles</span>
+                    <span class="cat-tag">SOV Structure</span>
+                    <span class="cat-tag">Quick Checks</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('grammar')">
+                        Study Grammar ➔
+                    </button>
+                    <a href="curriculum.html" class="cat-btn-lab" title="Open Complete Curriculum">Curriculum ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. COUNTERS & EXPRESSIONS -->
+        <div class="cat-card" id="card-cat-counters">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 06 • N5</span>
+                    <span class="cat-num">06 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">🔢</span>
+                    <h3 class="cat-title">Counters & Expressions</h3>
+                </div>
+                <p class="cat-desc">32 Japanese counters (つ, 人, 本, 枚, 匹, 冊) and 50 essential greetings, polite requests, and conversational phrases.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">Counters & Phrases</span>
+                        <span class="cat-prog-val" id="progLabelCounters">0 / 82 Mastered</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillCounters" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">Numbers 1-10</span>
+                    <span class="cat-tag">Counting Units</span>
+                    <span class="cat-tag">50 Expressions</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" style="flex:1;" onclick="SaiJlptStudy.switchCategory('counters')">
+                        Study Counters & Phrases ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. LISTENING & READING -->
+        <div class="cat-card" id="card-cat-listening">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 07 • N5</span>
+                    <span class="cat-num">07 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">🎧</span>
+                    <h3 class="cat-title">Listening & Reading</h3>
+                </div>
+                <p class="cat-desc">Real-world task scenarios: Convenience store, train station announcements, asking directions, and notice board realia.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">Realia Scenarios</span>
+                        <span class="cat-prog-val" id="progLabelListening">0 / 4 Scenarios</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillListening" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">Audio Speech</span>
+                    <span class="cat-tag">Transcripts</span>
+                    <span class="cat-tag">Comprehension</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('listening')">
+                        Listen & Read ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. PRACTICE TESTS -->
+        <div class="cat-card" id="card-cat-practice">
+            <div class="cat-card-top">
+                <div class="cat-meta-row">
+                    <span class="cat-badge">CATEGORY 08 • N5</span>
+                    <span class="cat-num">08 / 08</span>
+                </div>
+                <div class="cat-icon-title">
+                    <span class="cat-icon">📝</span>
+                    <h3 class="cat-title">Practice Tests</h3>
+                </div>
+                <p class="cat-desc">Full JLPT N5 simulated exam matrix with Language Knowledge, Grammar, and Reading under timed scoring conditions.</p>
+            </div>
+            <div>
+                <div class="cat-progress-wrap">
+                    <div class="cat-progress-labels">
+                        <span class="cat-prog-title">Exam Simulation Score</span>
+                        <span class="cat-prog-val" id="progLabelPractice">Readiness: 0%</span>
+                    </div>
+                    <div class="cat-progress-bar">
+                        <div class="cat-progress-fill" id="progFillPractice" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="cat-tags">
+                    <span class="cat-tag">Diagnostic Drill</span>
+                    <span class="cat-tag">Timed Arena</span>
+                    <span class="cat-tag">Scorecard</span>
+                </div>
+                <div class="cat-actions">
+                    <button type="button" class="cat-btn-study" onclick="SaiJlptStudy.switchCategory('practice')">
+                        Diagnostic Drill ➔
+                    </button>
+                    <a href="practice.html" class="cat-btn-lab" title="Launch Practice Arena">Full Exam ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 1: VOCABULARY ─────────────────── -->
+    <section class="category-dedicated-section" id="sec-vocabulary">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 01</span>
+                <h2 class="sec-title">📚 Vocabulary & Core Lexicon</h2>
+                <p class="sec-subtitle">489 core everyday nouns, adverbs, and foundational words. Audio speech synthesis with instant mastery toggle.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <div class="sec-sub-filter">
+            <div class="search-box" style="max-width:400px; flex:1;">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search vocabulary by Kanji, Furigana, or English..." oninput="SaiJlptStudy.handleVocabSearch(this.value)">
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="vocab-count-badge" id="vocabFilteredCountBadge">489 Words</span>
+                <a href="vocabulary.html" class="primary-btn" style="padding:9px 18px; font-size:12px;">Launch Full Vocab Lab ↗</a>
+            </div>
+        </div>
+
+        <div class="items-card-grid" id="vocabItemsGrid">
+            <!-- Rendered dynamically -->
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 2: VERBS ──────────────────────── -->
+    <section class="category-dedicated-section" id="sec-verbs">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 02</span>
+                <h2 class="sec-title">⚡ Verbs & Conjugation Patterns</h2>
+                <p class="sec-subtitle">126 action verbs across Group 1 (Godan), Group 2 (Ichidan), and Group 3 (Irregular). Study polite Masu, connecting Te, and plain Nai forms.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <!-- Cheat Sheet Conjugation Rules -->
+        <div class="cheat-rule-box">
+            <div class="cheat-title">
+                <span>⛩️</span> N5 Verb Group Rules & Conjugation Architecture
+            </div>
+            <div class="cheat-grid">
+                <div class="cheat-col">
+                    <strong>Group 1: 五段 (Godan / U-verbs)</strong>
+                    <small>Stem vowel shifts: 行く ➔ 行きます / 飲<strong>む</strong> ➔ 飲<strong>み</strong>ます. In Te-form, ends in って, んで, いて (飲んで, 行って).</small>
+                </div>
+                <div class="cheat-col">
+                    <strong>Group 2: 一段 (Ichidan / Ru-verbs)</strong>
+                    <small>Ends in -iru or -eru sound. Simply drop る and attach suffix: 食べ<strong>る</strong> ➔ 食べ<strong>ます</strong> / 食べ<strong>て</strong> / 食べ<strong>ない</strong>.</small>
+                </div>
+                <div class="cheat-col">
+                    <strong>Group 3: 不規則 (Irregular)</strong>
+                    <small>Only two essential verbs: <strong>する</strong> (to do ➔ します / して / しない) and <strong>来る</strong> (to come ➔ きます / きて / こない).</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="sec-sub-filter">
+            <div class="filter-pills" id="verbFilterPills">
+                <button class="filter-pill active" onclick="SaiJlptStudy.setVerbFilter('all', this)">All Verbs (157)</button>
+                <button class="filter-pill" onclick="SaiJlptStudy.setVerbFilter('group1', this)">Group 1 Godan</button>
+                <button class="filter-pill" onclick="SaiJlptStudy.setVerbFilter('group2', this)">Group 2 Ichidan</button>
+                <button class="filter-pill" onclick="SaiJlptStudy.setVerbFilter('group3', this)">Group 3 する・くる</button>
+            </div>
+            <span class="vocab-count-badge" id="verbsCountBadge">157 Verbs</span>
+        </div>
+
+        <div class="items-card-grid" id="verbsItemsGrid">
+            <!-- Rendered dynamically -->
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 3: ADJECTIVES ─────────────────── -->
+    <section class="category-dedicated-section" id="sec-adjectives">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 03</span>
+                <h2 class="sec-title">🌸 Adjectives (い-Adjectives & な-Adjectives)</h2>
+                <p class="sec-subtitle">53 essential descriptors. Learn present polite, negative, and past inflection patterns for both adjective families.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <!-- Cheat Sheet Adjective Rules -->
+        <div class="cheat-rule-box">
+            <div class="cheat-title">
+                <span>💡</span> Adjective Inflection Blueprint
+            </div>
+            <div class="cheat-grid">
+                <div class="cheat-col">
+                    <strong>い-Adjectives (形容詞)</strong>
+                    <small>Stem + <strong>い</strong> (大きい). Negative: drop い ➔ <strong>〜くないです</strong> (大きくない). Past: drop い ➔ <strong>〜かったです</strong> (大きかった).</small>
+                </div>
+                <div class="cheat-col">
+                    <strong>な-Adjectives (形容動詞)</strong>
+                    <small>Base + <strong>な</strong> before nouns (静か<strong>な</strong>町). Negative: <strong>〜ではありません</strong>. Past: <strong>〜でした</strong> (静かでした).</small>
+                </div>
+                <div class="cheat-col">
+                    <strong>Special Case: いい (Good)</strong>
+                    <small>Conjugates off the historical stem <strong>よい</strong>: Negative is <strong>よくない</strong>, Past is <strong>よかった</strong> (never イクナイ).</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="sec-sub-filter">
+            <div class="filter-pills" id="adjFilterPills">
+                <button class="filter-pill active" onclick="SaiJlptStudy.setAdjFilter('all', this)">All Adjectives (53)</button>
+                <button class="filter-pill" onclick="SaiJlptStudy.setAdjFilter('i', this)">い-Adjectives</button>
+                <button class="filter-pill" onclick="SaiJlptStudy.setAdjFilter('na', this)">な-Adjectives</button>
+            </div>
+            <span class="vocab-count-badge" id="adjectivesCountBadge">53 Adjectives</span>
+        </div>
+
+        <div class="items-card-grid" id="adjectivesItemsGrid">
+            <!-- Rendered dynamically -->
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 4: KANJI ──────────────────────── -->
+    <section class="category-dedicated-section" id="sec-kanji">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 04</span>
+                <h2 class="sec-title">🈳 Kanji Ideograms & Compound Combinations</h2>
+                <p class="sec-subtitle">122 foundational characters covering Numbers, People, Family, Time, Days, Directions, Places, and Nature with 59 compound combinations.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <div style="background: rgba(229,185,90,0.08); border:1px solid rgba(229,185,90,0.25); border-radius:14px; padding:20px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <div>
+                <h3 style="color:#FAF7F2; margin:0 0 4px 0; font-size:18px;">Dedicated Kanji & Vocabulary Lab</h3>
+                <p style="color:var(--text-muted); font-size:13px; margin:0;">Access the interactive stroke order canvas, recognition engine, and multi-kanji combination explorer.</p>
+            </div>
+            <a href="kanji.html" class="primary-btn" style="padding:10px 22px; font-size:13px;">Open Full Kanji Lab ↗</a>
+        </div>
+
+        <div style="font-size:11px; font-weight:800; color:var(--gold-light); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:12px;">High-Frequency N5 Kanji Compounds (熟語)</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; margin-bottom:24px;">
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+                <div style="font-size:24px; font-weight:800; color:#fff;">日本 <small style="font-size:12px; color:var(--sakura-pink); font-weight:600;">(にほん)</small></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Japan [日: Sun + 本: Origin]</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+                <div style="font-size:24px; font-weight:800; color:#fff;">日本語 <small style="font-size:12px; color:var(--sakura-pink); font-weight:600;">(にほんご)</small></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Japanese Language [日本: Japan + 語: Speech]</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+                <div style="font-size:24px; font-weight:800; color:#fff;">学校 <small style="font-size:12px; color:var(--sakura-pink); font-weight:600;">(がっこう)</small></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">School [学: Study + 校: Facility]</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+                <div style="font-size:24px; font-weight:800; color:#fff;">電車 <small style="font-size:12px; color:var(--sakura-pink); font-weight:600;">(でんしゃ)</small></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Electric Train [電: Electricity + 車: Vehicle]</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+                <div style="font-size:24px; font-weight:800; color:#fff;">千円 <small style="font-size:12px; color:var(--sakura-pink); font-weight:600;">(せんえん)</small></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">1,000 Yen [千: Thousand + 円: Yen/Circle]</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+                <div style="font-size:24px; font-weight:800; color:#fff;">先生 <small style="font-size:12px; color:var(--sakura-pink); font-weight:600;">(せんせい)</small></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Teacher / Master [先: Ahead + 生: Born]</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 5: GRAMMAR ────────────────────── -->
+    <section class="category-dedicated-section" id="sec-grammar">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 05</span>
+                <h2 class="sec-title">⛩️ Grammar & Particle Blueprints</h2>
+                <p class="sec-subtitle">10 core structural rules governing the JLPT N5 examination. Master particle roles, verb tenses, and connecting forms with authentic examples and interactive quick checks.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <div class="grammar-list" id="grammarBlueprintsList">
+            <!-- Rendered dynamically -->
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 6: COUNTERS & EXPRESSIONS ──────── -->
+    <section class="category-dedicated-section" id="sec-counters">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 06</span>
+                <h2 class="sec-title">🔢 Counters & Daily Expressions</h2>
+                <p class="sec-subtitle">Master the essential Japanese numerical counting units and 50 everyday situational expressions with native voice pronunciations.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <!-- ── HERO SECTION ── -->
+        <div class="hero-section">
+            <div class="hero-torii">⛩️</div>
+            <div class="hero-content">
+                <h1 class="hero-title">Counters & Daily Expressions</h1>
+                <p class="hero-subtitle">Master the essential Japanese counters (1–10) and 50 everyday situational expressions with native voice pronunciations.</p>
+            </div>
+            <div class="hero-temple">🏯</div>
+            <div class="hero-divider"></div>
+            <div class="hero-sakura">🌸</div>
+        </div>
+
+        <!-- ── COUNTERS CARD ── -->
+        <div class="counters-card">
+            <div class="card-header">
+                <h2 class="card-title">Japanese Counters (1–10)</h2>
+                <div class="counter-filters" id="counterFilterBar">
+                    <!-- Filter buttons rendered dynamically -->
+                </div>
+            </div>
+
+            <div class="counters-table-wrap">
+                <table class="counters-table">
+                    <thead id="countersTableHead"></thead>
+                    <tbody id="countersTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card-footer-actions">
+                <button class="view-all-btn" onclick="SaiJlptStudy.renderCountersSection()">View All 6 Counters →</button>
+            </div>
+
+            <div class="learning-tip">
+                <span class="tip-icon">💡</span>
+                <span class="tip-text">Tip: Counters change pronunciation. Learn the patterns!</span>
+            </div>
+        </div>
+
+        <!-- ── EXPRESSIONS CARD ── -->
+        <div class="expressions-card">
+            <div class="card-header">
+                <h2 class="card-title">50 Essential Japanese Expressions</h2>
+                <div class="expr-filters">
+                    <div class="expr-search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="exprSearchInput" placeholder="Search expressions by Japanese, reading, romaji, or meaning..." oninput="SaiJlptStudy.renderCountersSection()">
+                    </div>
+                    <div class="expr-category-filters" id="exprFilterBar">
+                        <!-- Category filter buttons rendered dynamically -->
+                    </div>
+                </div>
+                <div class="expr-count-badge">
+                    <span class="count-number" id="exprCountBadge">50</span> Expressions
+                </div>
+            </div>
+
+            <div class="expr-categories-grid" id="expressionsGrid">
+                <!-- Expression category cards rendered dynamically -->
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ── SENSEI MASCOT ── -->
+    <div class="sensei-mascot" id="senseiMascot">
+        <div class="sensei-bubble">
+            がんばってね！
+            <span class="bubble-sub">(Ganbatte ne!)</span>
+        </div>
+        <div class="sensei-avatar">🦊</div>
+    </div>
+
+</main>
+
+    <!-- ── DEDICATED SECTION 7: LISTENING & READING ────────── -->
+    <section class="category-dedicated-section" id="sec-listening">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 07</span>
+                <h2 class="sec-title">🎧 Listening Dialogues & Reading Realia</h2>
+                <p class="sec-subtitle">Task-based communicative scenarios testing real-world Japanese comprehension: Convenience store transactions, train transfers, directions, and flyers.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <div class="listening-scenarios-grid" id="listeningScenariosGrid">
+            <!-- Rendered dynamically -->
+        </div>
+    </section>
+
+    <!-- ── DEDICATED SECTION 8: PRACTICE TESTS ─────────────── -->
+    <section class="category-dedicated-section" id="sec-practice">
+        <div class="sec-header">
+            <div class="sec-title-wrap">
+                <span class="sec-eyebrow">JLPT N5 SYLLABUS • CATEGORY 08</span>
+                <h2 class="sec-title">📝 Practice Tests & Exam Simulation</h2>
+                <p class="sec-subtitle">Official JLPT N5 test architecture, 5-question diagnostic drill, and direct launcher to the full timed Practice Arena.</p>
+            </div>
+            <button type="button" class="sec-back-btn" onclick="SaiJlptStudy.switchCategory('all')">
+                ← All Categories
+            </button>
+        </div>
+
+        <!-- Exam Overview Grid -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:28px;">
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px;">
+                <div style="color:var(--gold-light); font-size:11px; font-weight:800; letter-spacing:1px;">SECTION 1</div>
+                <div style="color:#fff; font-size:16px; font-weight:800; margin:4px 0;">Language Knowledge</div>
+                <div style="color:var(--text-muted); font-size:12px;">Kanji Reading, Orthography, Contextual Vocabulary (25 Min • 60 Pts)</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px;">
+                <div style="color:var(--gold-light); font-size:11px; font-weight:800; letter-spacing:1px;">SECTION 2</div>
+                <div style="color:#fff; font-size:16px; font-weight:800; margin:4px 0;">Grammar & Reading</div>
+                <div style="color:var(--text-muted); font-size:12px;">Particles, Sentence Unscramble, Passage Comprehension (50 Min • 60 Pts)</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px;">
+                <div style="color:var(--gold-light); font-size:11px; font-weight:800; letter-spacing:1px;">SECTION 3</div>
+                <div style="color:#fff; font-size:16px; font-weight:800; margin:4px 0;">Task-Based Listening</div>
+                <div style="color:var(--text-muted); font-size:12px;">Task-based Audio Dialogues, Quick Responses (30 Min • 60 Pts)</div>
+            </div>
+            <div style="background:rgba(229,185,90,0.08); border:1px solid rgba(229,185,90,0.25); border-radius:12px; padding:16px;">
+                <div style="color:var(--gold); font-size:11px; font-weight:800; letter-spacing:1px;">PASSING CRITERIA</div>
+                <div style="color:#fff; font-size:16px; font-weight:800; margin:4px 0;">Total ≥ 80 / 180 Pts</div>
+                <div style="color:var(--text-muted); font-size:12px;">Sectional minimum: ≥ 19 / 60 points in each section to pass.</div>
+            </div>
+        </div>
+
+        <!-- 5-Question Diagnostic Drill -->
+        <div style="font-size:12px; font-weight:800; color:var(--gold-light); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">5-Question Diagnostic Readiness Drill</div>
+        <div id="diagnosticQuestionsContainer">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <div id="diagFinalScoreDisplay" style="display:none; text-align:center; padding:20px; background:rgba(229,185,90,0.12); border:1px solid rgba(229,185,90,0.3); border-radius:14px; margin-bottom:24px;"></div>
+
+        <div style="text-align:center; margin-top:28px;">
+            <a href="practice.html" class="primary-btn" style="padding:14px 36px; font-size:14px; letter-spacing:0.5px;">
+                ⚔️ Launch Full Timed Practice Exam (Practice Arena) →
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="saikoto-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="SaiKoto">
+                <span class="logo-text">SaiKoto</span>
+            </div>
+            <p class="footer-tagline">Learn Japanese the Silent Way</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="curriculum.html">Curriculum ⛩️</a>
+            <a href="explore.html">Explore Japan</a>
+            <a href="hiragana.html">Hiragana</a>
+            <a href="katakana.html">Katakana</a>
+            <a href="kanji.html">Kanji</a>
+            <a href="jlpt-study.html">JLPT Study</a>
+            <a href="practice.html">Practice</a>
+            <a href="about.html">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-decoration">
+            <span class="footer-decoration-text">⭐ Keep Learning! You're doing great! ✨</span>
+        </div>
+        <div class="footer-bottom-copy">
+            <p>© 2026 SaiKoto • Built with care for Japanese learners</p>
+            <p>A personal journey project by Sai</p>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/_sai_1934?cplk=N3BmcWhheWNxbGJi" target="_blank" rel="noopener noreferrer" aria-label="Follow SaiKoto on Instagram" class="social-icon social-instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                    <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+                </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/sai-adkar?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Connect with Sai on LinkedIn" class="social-icon social-linkedin">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+                    <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/>
+                </svg>
+            </a>
+            <a href="https://x.com/SaiTrades1919" target="_blank" rel="noopener noreferrer" aria-label="Follow Sai on X" class="social-icon social-x">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                    <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/Sai191314" target="_blank" rel="noopener noreferrer" aria-label="View SaiKoto on GitHub" class="social-icon social-github">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true" focusable="false">
+                    <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="assets/vocab_n5.js"></script>
+<script src="assets/sakura.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/achievements.js"></script>
+<script src="assets/mobile_nav.js"></script>
+<script src="assets/sensei_assistant.js"></script>
+<script src="assets/jlpt_study.js"></script>
+
+
+<script>
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('saikotoPreloader');
+        if (preloader) {
+            preloader.classList.add('preloader-fade-out');
+            setTimeout(() => preloader.remove(), 700);
+            document.body.classList.remove('preloader-active');
+        }
+    });
+</script>
+</body>
+</html>
