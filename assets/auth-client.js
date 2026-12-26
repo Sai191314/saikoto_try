@@ -13,7 +13,17 @@
 (function (window) {
   'use strict';
 
-  var API_BASE = (window.SAIKOTO_AUTH_API || 'http://localhost:3001').replace(/\/+$/, '');
+  function getApiBase() {
+    if (typeof window.SAIKOTO_AUTH_API === 'string') {
+      return window.SAIKOTO_AUTH_API.trim().replace(/\/+$/, '');
+    }
+    var host = (window.location && window.location.hostname) || '';
+    var protocol = (window.location && window.location.protocol) || '';
+    var isLocal = protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '';
+    return isLocal ? 'http://localhost:3001' : '';
+  }
+
+  var API_BASE = getApiBase();
   var TOKEN_KEY = 'saikoto_jwt_access_token';
   var accessToken = null;
 
@@ -22,6 +32,10 @@
    * sends/receives the HttpOnly refresh cookie (credentials: 'include').
    */
   async function request(path, options) {
+    var apiBase = getApiBase();
+    if (!apiBase) {
+      throw new Error('Auth API URL is not configured (set window.SAIKOTO_AUTH_API in assets/config.js).');
+    }
     options = options || {};
     var headers = { 'Content-Type': 'application/json' };
     var key;
@@ -34,7 +48,7 @@
       headers.Authorization = 'Bearer ' + accessToken;
     }
 
-    var res = await fetch(API_BASE + path, {
+    var res = await fetch(apiBase + path, {
       method: options.method || 'GET',
       headers: headers,
       body: options.body ? JSON.stringify(options.body) : undefined,

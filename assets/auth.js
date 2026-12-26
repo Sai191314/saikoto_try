@@ -223,11 +223,37 @@ class SaiKotoAuth {
         return plainPassword === storedPassword;
     }
 
+    getAuthApiBase() {
+        if (typeof window.SAIKOTO_AUTH_API === 'string') {
+            return window.SAIKOTO_AUTH_API.trim().replace(/\/+$/, '');
+        }
+        const host = (window.location && window.location.hostname) || '';
+        const protocol = (window.location && window.location.protocol) || '';
+        const isLocal = protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '';
+        return isLocal ? 'http://localhost:3001' : '';
+    }
+
+    storeJwtToken(token) {
+        if (window.saiKotoAuthClient && typeof window.saiKotoAuthClient.setToken === 'function') {
+            window.saiKotoAuthClient.setToken(token || null);
+        }
+        try {
+            if (token) {
+                sessionStorage.setItem('saikoto_jwt_access_token', token);
+            } else {
+                sessionStorage.removeItem('saikoto_jwt_access_token');
+            }
+        } catch (e) {}
+    }
+
     async syncRegistrationWithServer({ fullName, email, username, password, guestPayload }) {
-        const apiBase = (window.SAIKOTO_AUTH_API || 'http://localhost:3001').replace(/\/+$/, '');
+        const apiBase = this.getAuthApiBase();
+        if (!apiBase) {
+            return { reached: false, ok: true, migrationVerified: false };
+        }
         try {
             const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timer = controller ? setTimeout(() => controller.abort(), 1800) : null;
+            const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
             const regRes = await fetch(`${apiBase}/auth/register`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -255,9 +281,7 @@ class SaiKotoAuth {
             const loginData = await loginRes.json().catch(() => ({}));
             if (loginRes.ok && loginData.accessToken) {
                 accessToken = loginData.accessToken;
-                if (window.saiKotoAuthClient && typeof window.saiKotoAuthClient.setToken === 'function') {
-                    window.saiKotoAuthClient.setToken(accessToken);
-                }
+                this.storeJwtToken(accessToken);
             }
 
             let migrationVerified = false;
@@ -287,6 +311,46 @@ class SaiKotoAuth {
         } catch (err) {
             // Backend microservice offline/unreachable — local persistence remains authoritative
             return { reached: false, ok: true, migrationVerified: false };
+        }
+    }
+
+    async syncLoginWithServer(identifier, password) {
+        const apiBase = this.getAuthApiBase();
+        if (!apiBase) {
+            return { reached: false };
+        }
+        try {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
+            const res = await fetch(`${apiBase}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                signal: controller ? controller.signal : undefined,
+                body: JSON.stringify({ emailOrUsername: identifier, password }),
+            });
+            if (timer) clearTimeout(timer);
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                return {
+                    reached: true,
+                    ok: false,
+                    status: res.status,
+                    message: data.message || 'Invalid email/username or password.',
+                };
+            }
+            if (data.accessToken) {
+                this.storeJwtToken(data.accessToken);
+            }
+            return {
+                reached: true,
+                ok: true,
+                user: data.user || null,
+                accessToken: data.accessToken || null,
+            };
+        } catch (err) {
+            return { reached: false };
         }
     }
 
@@ -579,6 +643,41 @@ class SaiKotoAuth {
             }
         }
 
+        const serverLogin = await this.syncLoginWithServer(String(identifier || '').trim(), password);
+        if (serverLogin.reached) {
+            if (serverLogin.ok && serverLogin.user) {
+                const srv = serverLogin.user;
+                const srvKey = String(srv.username || needle).toLowerCase();
+                const passwordHash = await hashPassword(password);
+                if (!matchedUser) {
+                    matchedUser = this.createNewUserTemplate(
+                        srv.username,
+                        passwordHash,
+                        'kitsune',
+                        false,
+                        srv.fullName || srv.username,
+                        srv.email || ''
+                    );
+                    matchedKey = srvKey;
+                } else {
+                    matchedUser.password = passwordHash;
+                    if (srv.fullName) matchedUser.fullName = srv.fullName;
+                    if (srv.email) matchedUser.email = srv.email;
+                }
+                matchedUser.serverVerified = true;
+                matchedUser.serverUserId = srv.id;
+                matchedUser.role = srv.role || 'user';
+                users[matchedKey] = matchedUser;
+                this.saveUsers(users);
+            } else if (!serverLogin.ok) {
+                // Allow purely local prototype accounts (never synced to server) to continue working offline
+                const isLocalOnlyAccount = matchedUser && !matchedUser.serverVerified;
+                if (!isLocalOnlyAccount) {
+                    return { success: false, message: serverLogin.message || 'Invalid email/username or password.' };
+                }
+            }
+        }
+
         if (!matchedUser) {
             return { success: false, message: 'Account not found. Check your username/email or create an account.' };
         }
@@ -615,6 +714,22 @@ class SaiKotoAuth {
     }
 
     logout() {
+        const apiBase = this.getAuthApiBase();
+        let token = null;
+        try {
+            token = (window.saiKotoAuthClient && window.saiKotoAuthClient.getToken()) || sessionStorage.getItem('saikoto_jwt_access_token');
+        } catch (e) {}
+        if (apiBase && token && typeof fetch === 'function') {
+            fetch(`${apiBase}/auth/logout`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                },
+                credentials: 'include',
+            }).catch(() => {});
+        }
+        this.storeJwtToken(null);
         this.loginAsGuest();
         this.showToast('Logged out to Guest profile');
     }

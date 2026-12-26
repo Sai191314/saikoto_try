@@ -1,0 +1,52 @@
+services:
+  # 1. Node.js / Express Authentication Microservice
+  - type: web
+    name: saikoto-auth-service
+    runtime: node
+    plan: free
+    rootDir: auth-service
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /auth/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_TTL
+        value: 15m
+      - key: REFRESH_TOKEN_TTL
+        value: 7d
+      - key: COOKIE_NAME
+        value: saikoto_refresh_token
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: None
+      - key: CORS_ORIGIN
+        sync: false
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "900000"
+      - key: RATE_LIMIT_MAX
+        value: "50"
+      - key: AUTH_STRICT_LIMIT_MAX
+        value: "15"
+
+  # 2. Static Frontend Platform
+  - type: web
+    name: saikoto-frontend
+    runtime: static
+    rootDir: .
+    buildCommand: echo "Static site ready"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

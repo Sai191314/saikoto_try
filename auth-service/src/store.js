@@ -36,26 +36,36 @@ function hashPassword(password) {
       return reject(new Error('INVALID_PASSWORD'));
     }
     const salt = crypto.randomBytes(16);
-    const memory = config.ARGON2_MEMORY_KIB;
-    const passes = config.ARGON2_PASSES;
-    const parallelism = config.ARGON2_PARALLELISM;
-    const tagLength = config.ARGON2_TAG_LENGTH;
 
-    crypto.argon2(
-      'argon2id',
-      {
-        message: Buffer.from(password, 'utf8'),
-        nonce: salt,
-        memory,
-        passes,
-        parallelism,
-        tagLength,
-      },
-      (err, derivedKey) => {
-        if (err) return reject(err);
-        resolve(`argon2id$m=${memory},t=${passes},p=${parallelism}$${salt.toString('hex')}$${derivedKey.toString('hex')}`);
-      }
-    );
+    if (typeof crypto.argon2 === 'function') {
+      const memory = config.ARGON2_MEMORY_KIB;
+      const passes = config.ARGON2_PASSES;
+      const parallelism = config.ARGON2_PARALLELISM;
+      const tagLength = config.ARGON2_TAG_LENGTH;
+
+      return crypto.argon2(
+        'argon2id',
+        {
+          message: Buffer.from(password, 'utf8'),
+          nonce: salt,
+          memory,
+          passes,
+          parallelism,
+          tagLength,
+        },
+        (err, derivedKey) => {
+          if (err) return reject(err);
+          resolve(`argon2id$m=${memory},t=${passes},p=${parallelism}$${salt.toString('hex')}$${derivedKey.toString('hex')}`);
+        }
+      );
+    }
+
+    // Fallback for Node < 24.7 where crypto.argon2 is unavailable
+    const saltHex = salt.toString('hex');
+    crypto.scrypt(password, saltHex, 64, (err, derivedKey) => {
+      if (err) return reject(err);
+      resolve(`scrypt$16$${saltHex}$${derivedKey.toString('hex')}`);
+    });
   });
 }
 
@@ -68,6 +78,9 @@ function verifyPassword(password, stored) {
 
     // Argon2id format: argon2id$m=...,t=...,p=...$<saltHex>$<hashHex>
     if (parts.length === 4 && parts[0] === 'argon2id') {
+      if (typeof crypto.argon2 !== 'function') {
+        return reject(new Error('ARGON2_UNSUPPORTED_RUNTIME'));
+      }
       const paramMap = Object.create(null);
       for (const pair of parts[1].split(',')) {
         const [k, v] = pair.split('=');
@@ -115,6 +128,9 @@ function verifyPassword(password, stored) {
 }
 
 async function upgradePasswordHashIfNeeded(id, plainPassword, currentStoredHash) {
+  if (typeof crypto.argon2 !== 'function') {
+    return;
+  }
   if (typeof currentStoredHash === 'string' && currentStoredHash.startsWith('argon2id$')) {
     return;
   }

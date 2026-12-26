@@ -64,7 +64,7 @@ module.exports = {
   COOKIE_NAME: process.env.COOKIE_NAME || 'saikoto_refresh_token',
   COOKIE_DOMAIN: process.env.COOKIE_DOMAIN || undefined,
   COOKIE_SECURE: process.env.COOKIE_SECURE === 'true' || IS_PRODUCTION,
-  COOKIE_SAMESITE: process.env.COOKIE_SAMESITE || 'Lax',
+  COOKIE_SAMESITE: process.env.COOKIE_SAMESITE || (IS_PRODUCTION ? 'None' : 'Lax'),
 
   RATE_LIMIT_WINDOW_MS: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10),
   RATE_LIMIT_MAX: parseInt(process.env.RATE_LIMIT_MAX || '20', 10),
